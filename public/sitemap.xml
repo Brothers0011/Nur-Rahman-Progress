@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <url>
+        <loc>https://nur-rahman.com/</loc>
+        <lastmod>2026-04-20</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://nur-rahman.com/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nur-rahman.com/?lang=en"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://nur-rahman.com/?lang=tr"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://nur-rahman.com/?lang=de"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://nur-rahman.com/?lang=ru"/>
+    </url>
+    <url>
+        <loc>https://nur-rahman.com/about</loc>
+        <lastmod>2026-04-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://nur-rahman.com/about"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nur-rahman.com/about?lang=en"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://nur-rahman.com/about?lang=tr"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://nur-rahman.com/about?lang=de"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://nur-rahman.com/about?lang=ru"/>
+    </url>
+    <url>
+        <loc>https://nur-rahman.com/courses</loc>
+        <lastmod>2026-04-20</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://nur-rahman.com/courses"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nur-rahman.com/courses?lang=en"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://nur-rahman.com/courses?lang=tr"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://nur-rahman.com/courses?lang=de"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://nur-rahman.com/courses?lang=ru"/>
+    </url>
+    <url>
+        <loc>https://nur-rahman.com/radio</loc>
+        <lastmod>2026-04-20</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://nur-rahman.com/radio"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nur-rahman.com/radio?lang=en"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://nur-rahman.com/radio?lang=tr"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://nur-rahman.com/radio?lang=de"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://nur-rahman.com/radio?lang=ru"/>
+    </url>
+    <url>
+        <loc>https://nur-rahman.com/educational-radio</loc>
+        <lastmod>2026-04-20</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://nur-rahman.com/educational-radio"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nur-rahman.com/educational-radio?lang=en"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://nur-rahman.com/educational-radio?lang=tr"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://nur-rahman.com/educational-radio?lang=de"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://nur-rahman.com/educational-radio?lang=ru"/>
+    </url>
+    <url>
+        <loc>https://nur-rahman.com/e-learning</loc>
+        <lastmod>2026-04-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://nur-rahman.com/e-learning"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nur-rahman.com/e-learning?lang=en"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://nur-rahman.com/e-learning?lang=tr"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://nur-rahman.com/e-learning?lang=de"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://nur-rahman.com/e-learning?lang=ru"/>
+    </url>
+    <url>
+        <loc>https://nur-rahman.com/jumaa</loc>
+        <lastmod>2026-04-20</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://nur-rahman.com/jumaa"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nur-rahman.com/jumaa?lang=en"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://nur-rahman.com/jumaa?lang=tr"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://nur-rahman.com/jumaa?lang=de"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://nur-rahman.com/jumaa?lang=ru"/>
+    </url>
+</urlset>

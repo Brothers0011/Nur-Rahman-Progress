@@ -1,0 +1,610 @@
+@import './performance.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===================================================================
+   رموز نظام التصميم للنظام الإلكتروني (لوحة التحكم فقط).
+   الليلي: القيم الحالية للموقع كما هي، وأُضيفت رموز جديدة (surface-2, gold, tag, success ...) تحتاجها الأقسام.
+   النهاري: صنف html.nr-light على الموقع كله، يضيفه ThemeProvider (src/hooks/useTheme.tsx) حسب اختيار المستخدم،
+   والافتراضي ليلي كما كان.
+   =================================================================== */
+@layer base {
+  :root {
+    --surface-2: 215 25% 16%;
+    --primary-soft: 175 30% 17%;
+    --gold: 42 70% 58%;
+    --tag: 17 35% 62%;
+    --tag-foreground: 215 25% 10%;
+    --success: 146 45% 52%;
+    --success-foreground: 215 25% 10%;
+    --warning: 38 80% 60%;
+    --warning-foreground: 215 25% 10%;
+    --danger: 0 84% 62%;
+    --danger-foreground: 0 0% 100%;
+    --info: 198 60% 62%;
+    --info-foreground: 215 25% 10%;
+    --whatsapp: 141 55% 45%;
+    --whatsapp-foreground: 215 25% 10%;
+    --grade-excellent: 146 45% 58%;
+    --grade-excellent-bg: 152 20% 16%;
+    --grade-vgood: 172 40% 58%;
+    --grade-vgood-bg: 175 22% 16%;
+    --grade-good: 213 55% 68%;
+    --grade-good-bg: 213 22% 18%;
+    --grade-pass: 38 70% 60%;
+    --grade-pass-bg: 42 18% 17%;
+    --grade-redo: 4 65% 68%;
+    --grade-redo-bg: 353 16% 18%;
+    --overlay: 0 0% 0%;
+    --qr-bg: 0 0% 100%;
+    --shadow-e1: 0 1px 2px hsl(0 0% 0% / 0.25);
+    --shadow-e2: 0 10px 30px -14px hsl(0 0% 0% / 0.45);
+    --shadow-e3: 0 24px 60px -20px hsl(0 0% 0% / 0.55);
+    --shadow-paper: 0 1px 2px hsl(0 0% 0% / 0.25);
+  }
+
+  /* النمط النهاري: "الكراسة" (ورق دافئ، حبر كحلي، فيروزي، ذهبي، طوبي) */
+  html.nr-light {
+    color-scheme: only light !important;
+
+    --background: 42 35.7% 94.5%;
+    --foreground: 207.7 27.7% 18.4%;
+    --card: 0 0% 100%;
+    --card-foreground: 207.7 27.7% 18.4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 207.7 27.7% 18.4%;
+    --surface-2: 41.5 61.9% 95.9%;
+    --border: 40 29.3% 83.9%;
+    --input: 40.7 24.1% 77.3%;
+    --ring: 174.1 48.3% 28.8%;
+    --muted: 41.2 33.3% 90.6%;
+    --muted-foreground: 210 11.8% 40%;
+    --secondary: 41.2 33.3% 90.6%;
+    --secondary-foreground: 207.7 27.7% 18.4%;
+    --accent: 172.5 34.8% 91%;
+    --accent-foreground: 173.9 48% 24.1%;
+    --primary: 174.1 48.3% 28.8%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 172.5 34.8% 91%;
+    --gold: 40.6 50.7% 40.6%;
+    --tag: 13.1 38% 44.9%;
+    --tag-foreground: 0 0% 100%;
+    --success: 134.4 31.6% 31%;
+    --success-foreground: 0 0% 100%;
+    --warning: 37 68.3% 32.2%;
+    --warning-foreground: 0 0% 100%;
+    --danger: 5 57.9% 41%;
+    --danger-foreground: 0 0% 100%;
+    --destructive: 5 57.9% 41%;
+    --destructive-foreground: 0 0% 100%;
+    --info: 193.9 45.1% 30%;
+    --info-foreground: 0 0% 100%;
+    --whatsapp: 142.4 45.4% 35.9%;
+    --whatsapp-foreground: 0 0% 100%;
+    --grade-excellent: 135 39% 30.2%;
+    --grade-excellent-bg: 132.9 33.3% 91.8%;
+    --grade-vgood: 194 60% 29.4%;
+    --grade-vgood-bg: 193.3 42.9% 91.8%;
+    --grade-good: 208.7 59.2% 29.8%;
+    --grade-good-bg: 210 46.7% 94.1%;
+    --grade-pass: 37 68.3% 32.2%;
+    --grade-pass-bg: 40 80.5% 92%;
+    --grade-redo: 8.6 37.9% 39.8%;
+    --grade-redo-bg: 8.6 53.8% 92.4%;
+    --logo-color: 37.4 62% 36.1%;
+    --language-indicator: 155 60% 28%;
+    --navbar-bg: 0 0% 100%;
+    --navbar-border: 40 29.3% 83.9%;
+
+    --shadow-e1: 0 1px 2px hsl(208 30% 20% / 0.08);
+    --shadow-e2: 0 10px 30px -12px hsl(208 30% 20% / 0.18);
+    --shadow-e3: 0 24px 60px -24px hsl(208 30% 20% / 0.22);
+    --shadow-paper: 0 4px 0 hsl(var(--border));
+    --gradient-hero: linear-gradient(160deg, hsl(42 40% 96%), hsl(40 22% 91%));
+    --shadow-navbar: 0 6px 24px -10px hsl(208 30% 20% / 0.18);
+    --pattern-opacity: 0.07;
+  }
+
+  html.nr-light,
+  html.nr-light body {
+    color-scheme: only light !important;
+  }
+  html.nr-light body {
+    background-color: #F6F3EC !important;
+  }
+  /* عناصر مكتوبة بألوان ثابتة للنمط الليلي، تُصحَّح في النهاري */
+  html.nr-light select:not([class*="bg-"]),
+  html.nr-light select option,
+  html.nr-light .select-radio-style option {
+    background-color: hsl(var(--card));
+    color: hsl(var(--foreground));
+  }
+  html.nr-light select:not([class*="text-"]) {
+    color: hsl(var(--foreground));
+  }
+
+  /* شاشات قديمة كُتبت بطبقات شفافة بيضاء/سوداء تناسب الليلي فقط: تُترجم في النهاري إلى رموز الكراسة */
+  html.nr-light .bg-white\/5,
+  html.nr-light .bg-white\/10,
+  html.nr-light .bg-black\/10,
+  html.nr-light .bg-black\/20,
+  html.nr-light .bg-black\/25,
+  html.nr-light .bg-gray-800,
+  html.nr-light .bg-gray-900\/30 {
+    background-color: hsl(var(--surface-2));
+  }
+  html.nr-light .border-white\/5,
+  html.nr-light .border-white\/10,
+  html.nr-light .border-white\/20,
+  html.nr-light .border-white\/30 {
+    border-color: hsl(var(--border));
+  }
+  html.nr-light .hover\:bg-white\/5:hover,
+  html.nr-light .hover\:bg-white\/10:hover,
+  html.nr-light .hover\:bg-white\/20:hover {
+    background-color: hsl(var(--muted));
+  }
+  html.nr-light .hover\:text-white:hover:not([class*="hover:bg-destructive"]):not([class*="hover:bg-primary"]) {
+    color: hsl(var(--foreground));
+  }
+  html.nr-light .hover\:border-white\/10:hover,
+  html.nr-light .hover\:border-white\/20:hover {
+    border-color: hsl(var(--input));
+  }
+  html.nr-light .text-gray-400,
+  html.nr-light .text-gray-500 {
+    color: hsl(var(--muted-foreground));
+  }
+  html.nr-light .select-radio-style {
+    background-color: hsl(var(--surface-2));
+    border-color: hsl(var(--border));
+  }
+  html.nr-light input[type="range"].audio-progress-slider {
+    background: hsl(var(--border));
+  }
+  /* ألوان فاتحة مكتوبة للخلفية الليلية في الصفحات العامة: تُغمَّق في النهاري لتبقى مقروءة */
+  html.nr-light .text-emerald-400,
+  html.nr-light .text-green-400,
+  html.nr-light .text-green-300 {
+    color: hsl(158 64% 28%);
+  }
+  html.nr-light .text-cyan-400 {
+    color: hsl(192 82% 30%);
+  }
+  html.nr-light .text-blue-400 {
+    color: hsl(217 70% 42%);
+  }
+  html.nr-light .text-yellow-400,
+  html.nr-light .text-amber-400,
+  html.nr-light .text-amber-300 {
+    color: hsl(32 85% 34%);
+  }
+}
+
+/* Golden Theme Design System */
+
+@layer base {
+  :root {
+    color-scheme: only dark !important;
+    forced-color-adjust: none !important;
+    -webkit-forced-color-adjust: none !important;
+    /* One Theme - Deep "Rahman" (Night) Mode */
+    --background: 215 25% 10%;
+    --foreground: 210 20% 98%;
+
+    /* Logo color - Rich Gold (kept from original root if needed, or check if dark had it. Dark didn't have it, so keep original or adjust? Original light had --logo-color: 42 75% 55%; keyframes uses it? class .logo-color uses it. Dark mode probably used the same golden or default? I will keep the golden color as it was in root, it looks nice on dark too usually) */
+    --logo-color: 42 75% 55%;
+
+    --card: 215 25% 13%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 215 25% 13%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 175 50% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 215 25% 18%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 215 25% 18%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 175 20% 20%;
+    --accent-foreground: 175 50% 50%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 215 25% 20%;
+    --input: 215 25% 20%;
+    --ring: 175 50% 50%;
+
+    --radius: 1rem;
+
+    --navbar-bg: 215 25% 10%;
+    --navbar-border: 215 25% 20%;
+
+    --gradient-golden: linear-gradient(135deg, hsl(155 60% 40%), hsl(155 70% 30%));
+    --gradient-hero: linear-gradient(135deg, hsl(215 25% 10%), hsl(215 25% 8%));
+
+    --shadow-golden: 0 10px 30px -10px hsl(155 60% 35% / 0.25);
+    --shadow-navbar: 0 4px 20px -4px hsl(0 0% 0% / 0.4);
+
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --pattern-rotation: 0deg;
+    --pattern-opacity: 0.05;
+
+    /* Golden vars from original root, might be useful */
+    --golden: 155 60% 35%;
+    --golden-light: 155 50% 60%;
+    --golden-dark: 155 70% 25%;
+    --golden-muted: 155 30% 90%;
+    --language-indicator: 155 60% 45%;
+  }
+}
+
+@font-face {
+  font-family: 'UthmanicHafs_Primary';
+  src: url('https://verses.quran.foundation/fonts/quran/hafs/uthmanic_hafs/UthmanicHafs1Ver18.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'UthmanicHafs_Fallback';
+  src: url('https://cdn.jsdelivr.net/gh/mustafa0x/quranic-fonts@master/fonts/UthmanicHafs1Ver18.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+/* Base font family that will be updated via JS variable if needed, or used as default */
+:root {
+  --quran-font: 'UthmanicHafs_Primary';
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: only dark !important;
+    forced-color-adjust: none !important;
+    transition: direction 0.5s ease;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    color-scheme: only dark !important;
+    forced-color-adjust: none !important;
+    -webkit-forced-color-adjust: none !important;
+    @apply bg-background text-foreground font-ibm;
+    background-color: #0a0e14 !important; /* Force true black background */
+    font-feature-settings: "rlig" 1, "calt" 1;
+    transition: font-family 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    /* تحسين الأداء */
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: none;
+  }
+
+  * {
+    forced-color-adjust: none !important;
+    -webkit-forced-color-adjust: none !important;
+  }
+
+  /* Signal to browsers like Samsung Internet that we have a native dark theme */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: only dark !important;
+    }
+    body {
+      background-color: #0a0e14 !important;
+    }
+  }
+
+
+
+  .font-amiri {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+  }
+
+  .font-playfair {
+    font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif;
+  }
+
+  /* (أُزيل content-visibility عن الصور: كان يؤخر رسمها فتظهر متقطعة بعد بقية الصفحة) */
+
+  /* تحسين الأداء للعناصر المتحركة */
+  .animate-fade-in,
+  .animate-slide-down,
+  .animate-scale-up {
+    /* will-change: transform, opacity; - Disabled for Safari performance */
+  }
+
+  /* إزالة will-change بعد انتهاء الحركة */
+  .animate-fade-in:not(:hover),
+  .animate-slide-down:not(:hover),
+  .animate-scale-up:not(:hover) {
+    /* will-change: auto; */
+  }
+}
+
+@layer components {
+  .navbar-blur {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: hsl(var(--navbar-bg) / 0.8);
+  }
+
+  .navbar-blur svg,
+  .navbar-blur button svg {
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    image-rendering: crisp-edges;
+  }
+
+  .navbar-blur button,
+  .navbar-blur [role="button"] {
+    isolation: isolate;
+    filter: blur(0);
+    -webkit-filter: blur(0);
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+  }
+
+  /* Disable backdrop-filter on iOS for better stability during transitions */
+  .is-ios .navbar-blur {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: hsl(var(--navbar-bg)) !important;
+  }
+
+  .golden-gradient {
+    background: var(--gradient-golden);
+  }
+
+  .logo-color {
+    color: hsl(var(--logo-color));
+  }
+
+  .hero-gradient {
+    background: var(--gradient-hero);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Disable heavy pattern on iOS to prevent GPU hangs */
+  .is-ios .hero-gradient::before {
+    display: none !important;
+  }
+
+  .hero-gradient::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+      radial-gradient(circle at 20% 20%, hsl(var(--primary) / var(--pattern-opacity)) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, hsl(var(--primary) / var(--pattern-opacity)) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, hsl(var(--primary) / calc(var(--pattern-opacity) * 0.6)) 0%, transparent 50%);
+    background-size: 400px 400px, 600px 600px, 800px 800px;
+    animation: islamic-pattern 120s linear infinite; /* Slowed down for Safari stability */
+    pointer-events: none;
+    z-index: 0;
+    transform: translate3d(0, 0, 0); /* Still using 3D to trigger GPU but without heavy will-change layer */
+    -webkit-transform: translate3d(0, 0, 0);
+  }
+
+  .shadow-golden {
+    box-shadow: var(--shadow-golden);
+  }
+
+  .shadow-navbar {
+    box-shadow: var(--shadow-navbar);
+  }
+
+  /* Animations */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-down {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes islamic-pattern {
+
+    0%,
+    100% {
+      transform: rotate(0deg) scale(1);
+    }
+
+    33% {
+      transform: rotate(120deg) scale(1.1);
+    }
+
+    66% {
+      transform: rotate(240deg) scale(0.9);
+    }
+  }
+
+  @keyframes glow {
+    0%, 100% {
+      box-shadow: 0 0 5px hsl(var(--primary) / 0.2);
+      border-color: hsl(var(--primary) / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.6);
+      border-color: hsl(var(--primary) / 0.8);
+    }
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  .animate-slide-down {
+    animation: slide-down 0.3s ease-out forwards;
+  }
+
+  /* Safari Render Fixes */
+  [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: blur(var(--tw-backdrop-blur));
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Language transition utilities */
+@layer utilities {
+  .transition-language {
+    transition: font-family 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), direction 0.5s ease;
+  }
+
+  .text-language {
+    color: hsl(var(--language-indicator));
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-up {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease forwards;
+}
+
+/* عناصر الصفحة تظهر معاً دفعة واحدة: لا تأخير متدرج بينها (كان يُكتب inline في style) */
+.animate-fade-in {
+  animation-delay: 0s !important;
+}
+
+.animate-scale-up {
+  animation: scale-up 0.3s ease forwards;
+}
+
+/* Custom Green Audio Progress Slider */
+input[type="range"].audio-progress-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.15);
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+input[type="range"].audio-progress-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #10b981; /* Emeral Green */
+  border: 2px solid #ffffff;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].audio-progress-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+  background: #059669;
+}
+
+input[type="range"].audio-progress-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #10b981;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+/* Radio-style Select Dropdown standard */
+select {
+  @apply bg-zinc-900 text-white;
+}
+
+select option {
+  @apply bg-zinc-900 text-white py-2;
+}
+
+.select-radio-style {
+  @apply bg-white/5 text-foreground p-3 rounded-xl border border-white/10 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer;
+}
+
+.select-radio-style option {
+  @apply bg-zinc-900 text-white py-2;
+}
+
+/* القائمة السفلية للهاتف والتابلت (MobileBottomNav): تترك مكانها أسفل الصفحة */
+@media (max-width: 1023px) {
+  body.has-bottom-nav {
+    --nr-bottom-nav-h: calc(5.25rem + env(safe-area-inset-bottom));
+    padding-bottom: var(--nr-bottom-nav-h);
+  }
+  body.has-system-nav {
+    --nr-bottom-nav-h: calc(5.25rem + env(safe-area-inset-bottom));
+  }
+  /* شريط المشغّل في صفحة الإذاعة التعليمية يعلو القائمة السفلية بدل أن يختفي تحتها */
+  body.has-bottom-nav [data-edu-radio-bar],
+  body.has-bottom-nav .fixed.bottom-0.left-0.right-0.border-t {
+    bottom: var(--nr-bottom-nav-h);
+  }
+}

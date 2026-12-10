@@ -1,0 +1,84 @@
+{
+  "name": "مؤسسة نور الرحمن - قرآن وعلوم شرعية",
+  "short_name": "نور الرحمن",
+  "description": "مؤسسة تعليمية لتعليم القرآن الكريم والعلوم الشرعية ببرامج تربوية حديثة",
+  "start_url": "/?lang=ar",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "background_color": "#0a0e14",
+  "theme_color": "#14b8a6",
+  "icons": [
+    {
+      "src": "/media/Logo.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/Logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/Logo.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/media/Logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "الرئيسية",
+      "short_name": "الرئيسية",
+      "description": "الذهاب للصفحة الرئيسية",
+      "url": "/",
+      "icons": [{ "src": "/media/Logo.webp", "sizes": "192x192" }]
+    },
+    {
+      "name": "إذاعة نور الرحمن",
+      "short_name": "الإذاعة",
+      "description": "الاستماع لإذاعة نور الرحمن",
+      "url": "/radio",
+      "icons": [{ "src": "/media/Logo.webp", "sizes": "192x192" }]
+    },
+    {
+      "name": "نظام التعليم",
+      "short_name": "التعليم",
+      "description": "الدخول لنظام التعليم الإلكتروني",
+      "url": "/e-learning",
+      "icons": [{ "src": "/media/Logo.webp", "sizes": "192x192" }]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/media/Embed-image.webp",
+      "sizes": "1280x720",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "نور الرحمن - الواجهة الرئيسية"
+    },
+    {
+      "src": "/media/Embed-image.webp",
+      "sizes": "720x1280",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "نور الرحمن - تطبيق الموبايل"
+    }
+  ],
+  "orientation": "portrait",
+  "categories": [
+    "education",
+    "religion",
+    "lifestyle"
+  ],
+  "id": "com.nurrahman.app",
+  "lang": "ar-SA",
+  "dir": "rtl"
+}

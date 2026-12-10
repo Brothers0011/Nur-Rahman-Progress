@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ar" dir="rtl" style="color-scheme: only dark;">
+
+<head>
+  <meta charset="UTF-8" />
+  <script type="text/javascript">
+    // Mandatory domain redirect to the new .com domain
+    if (window.location.hostname === 'nur-rahman.vercel.app') {
+      try {
+        const url = new URL('https://nur-rahman.com');
+        url.pathname = window.location.pathname;
+        url.search = window.location.search;
+        
+        // Final safety check to ensure the origin is indeed our expected domain
+        if (url.origin === 'https://nur-rahman.com') {
+          window.location.replace(url.href);
+        }
+      } catch (e) {
+        window.location.replace('https://nur-rahman.com');
+      }
+    }
+    // Block browser from forcing alternative color schemes
+    document.documentElement.style.setProperty('color-scheme', 'only dark');
+    document.documentElement.style.setProperty('forced-color-adjust', 'none');
+    // النمط النهاري المحفوظ يُطبَّق قبل ظهور الصفحة حتى لا تومض ليلية (انظر src/hooks/useTheme.tsx)
+    try {
+      if (localStorage.getItem('nr-theme-choice') === 'light') document.documentElement.classList.add('nr-light');
+    } catch (e) {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>مؤسسة نور الرحمن</title>
+  <meta name="color-scheme" content="only dark" />
+  <meta name="supported-color-schemes" content="dark" />
+  <meta name="theme-color" content="#0a0e14" />
+  <link rel="manifest" href="/manifest.webmanifest">
+
+  <!-- Preload Critical Assets -->
+  <link rel="preload" href="/media/Nur-Rahman-md.webp" as="image" type="image/webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Primary Meta Tags -->
+  <meta name="author" content="Nur Rahman Foundation" />
+  <meta name="description" content="مؤسسة نور الرحمن: مركز تربوي متخصص في تحفيظ القرآن الكريم وتعليم التجويد والعلوم الشرعية ببيئة تعليمية متطورة ونشاطات هادفة تجمع بين العلم والمتعة للجيل الصاعد في إسطنبول" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="مؤسسة نور الرحمن" />
+  <meta property="og:description" content="مؤسسة نور الرحمن: مركز تربوي متخصص في تحفيظ القرآن الكريم وتعليم التجويد والعلوم الشرعية ببيئة تعليمية متطورة ونشاطات هادفة تجمع بين العلم والمتعة للجيل الصاعد في إسطنبول" />
+  <meta property="og:type" content="website" />
+
+  <!-- App Settings -->
+  <meta name="theme-color" content="#14b8a6" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="نور الرحمن" />
+
+  <!-- Security Headers -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+
+  <!-- Fonts -->
+  <!-- Fonts Preload -->
+  <link rel="preload" href="https://verses.quran.foundation/fonts/quran/hafs/uthmanic_hafs/UthmanicHafs1Ver18.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/webp" sizes="32x32" href="/media/Logo.webp" />
+  <link rel="icon" type="image/webp" sizes="192x192" href="/media/Logo.webp" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/media/Logo.webp" />
+  <link rel="apple-touch-startup-image" href="/media/Nur-Rahman.webp" />
+
+  <style>
+    #pwa-splash {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #0a0e14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      transition: opacity 0.5s ease;
+    }
+    .splash-container {
+      position: relative;
+      width: 166px;
+      height: 166px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .splash-ring {
+      position: absolute;
+      inset: -10px;
+      border: 2px solid transparent;
+      border-top-color: #14b8a6;
+      border-radius: 50%;
+      animation: splash-spin 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      filter: drop-shadow(0 0 10px rgba(20, 184, 166, 0.4));
+    }
+    .splash-ring-inner {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(20, 184, 166, 0.1);
+      border-radius: 50%;
+    }
+    .splash-logo {
+      width: 154px;
+      height: 154px;
+      object-fit: contain;
+      animation: splash-pulse 3s ease-in-out infinite;
+      filter: brightness(1.1) drop-shadow(0 0 20px rgba(20, 184, 166, 0.2));
+    }
+    @keyframes splash-spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes splash-pulse {
+      0%, 100% { opacity: 0.9; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+  </style>
+
+  <noscript>
+    <style>
+      #root, #pwa-splash, .loader, .spinner, [class*="loader"], [id*="loader"] {
+        display: none !important;
+      }
+      body {
+        background-color: #0a0e14;
+        color: #e2e8f0;
+        font-family: 'IBM Plex Sans Arabic', 'Amiri', system-ui, sans-serif;
+        margin: 0;
+        padding: 16px;
+      }
+      .ns-container {
+        max-width: 750px;
+        margin: 40px auto;
+        padding: 36px 28px;
+        background: linear-gradient(145deg, #121820, #0d1116);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      }
+      .ns-header h1 {
+        color: #d4af37;
+        font-size: 2.2rem;
+        margin-top: 0;
+        margin-bottom: 16px;
+        text-align: center;
+      }
+      .ns-intro {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #cbd5e1;
+        margin-bottom: 28px;
+        text-align: justify;
+      }
+      .ns-services h3 {
+        color: #14b8a6;
+        font-size: 1.3rem;
+        margin-bottom: 16px;
+        border-bottom: 1px solid rgba(20, 184, 166, 0.2);
+        padding-bottom: 8px;
+      }
+      .ns-services ul {
+        list-style-type: none;
+        padding: 0;
+        margin: 0 0 28px 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+      .ns-services li {
+        background: rgba(20, 184, 166, 0.08);
+        border: 1px solid rgba(20, 184, 166, 0.2);
+        padding: 12px 16px;
+        border-radius: 12px;
+        color: #e2e8f0;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .ns-services li::before {
+        content: "✦";
+        color: #14b8a6;
+        font-size: 1.1rem;
+      }
+      .ns-notice {
+        background: rgba(20, 184, 166, 0.1);
+        border: 1px solid rgba(20, 184, 166, 0.25);
+        color: #2dd4bf;
+        padding: 16px;
+        border-radius: 12px;
+        text-align: center;
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+    </style>
+  </noscript>
+</head>
+
+<body>
+  <noscript>
+    <div class="ns-container">
+      <div class="ns-header">
+        <h1>مؤسسة نور الرحمن</h1>
+      </div>
+      <p class="ns-intro">
+        مؤسسة نور الرحمن: مركز تربوي متخصص في تحفيظ القرآن الكريم وتعليم التجويد والعلوم الشرعية ببيئة تعليمية متطورة ونشاطات هادفة تجمع بين العلم والمتعة للجيل الصاعد في إسطنبول.
+      </p>
+      <div class="ns-services">
+        <h3>الأقسام والخدمات الرئيسية:</h3>
+        <ul>
+          <li>تحفيظ القرآن الكريم</li>
+          <li>العلوم الشرعية والتجويد</li>
+          <li>البرامج والنشاطات التربوية</li>
+          <li>خطب الجمعة والإذاعة</li>
+        </ul>
+      </div>
+      <div class="ns-notice">
+        للحصول على التجربة التفاعلية الكاملة والاستفادة من جميع الميزات والخدمات المتاحة، يرجى تفعيل الجافا سكربت (JavaScript) في إعدادات متصفحك.
+      </div>
+    </div>
+  </noscript>
+
+  <div id="pwa-splash">
+    <div class="splash-container">
+      <div class="splash-ring-inner"></div>
+      <div class="splash-ring"></div>
+      <img src="/media/Nur-Rahman-md.webp" class="splash-logo" alt="Logo" />
+    </div>
+  </div>
+  <div id="root"></div>
+  <script>
+    // Remove splash screen once the app is loaded
+    window.addEventListener('load', () => {
+      const splash = document.getElementById('pwa-splash');
+      if (splash) {
+        splash.style.opacity = '0';
+        setTimeout(() => splash.remove(), 500);
+      }
+    });
+  </script>
+
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>

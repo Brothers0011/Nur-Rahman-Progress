@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/turbo-feed.xsl"?>
+<rss xmlns:yandex="http://news.yandex.ru" xmlns:media="http://search.yahoo.com/mrss/" xmlns:turbo="http://turbo.yandex.ru" version="2.0">
+    <channel>
+        <title>مؤسسة نور الرحمن لتعليم القرآن</title>
+        <link>https://nur-rahman.com/</link>
+        <description>مؤسسة تعليمية متخصصة في تحفيظ القرآن الكريم وتعليم أحكام التلاوة والتجويد والعلوم الشرعية بإسطنبول.</description>
+        <language>ar</language>
+        
+        <!-- الصفحة الرئيسية -->
+        <item turbo="true">
+            <link>https://nur-rahman.com/</link>
+            <title>نور الرحمن | أدب و علم من آي القرآن</title>
+            <author>مؤسسة نور الرحمن</author>
+            <pubDate>Wed, 28 Jan 2026 20:15:00 +0300</pubDate>
+            <turbo:content>
+                <![CDATA[
+                    <header>
+                        <h1>مؤسسة نور الرحمن لتعليم القرآن</h1>
+                        <figure>
+                            <img src="https://nur-rahman.com/media/Embed-image.webp" />
+                        </figure>
+                    </header>
+                    <p>مؤسسة تعليمية متخصصة في تحفيظ القرآن الكريم وتعليم أحكام التلاوة والتجويد والعلوم الشرعية.</p>
+                    <p>نقدم دورات متخصصة للأطفال والكبار بأحدث الأساليب التقنية والتربوية في قلب إسطنبول.</p>
+                    <button formaction="https://nur-rahman.com/courses" data-background-color="#14b8a6" data-color="white">استعرض دوراتنا</button>
+                ]]>
+            </turbo:content>
+        </item>
+
+        <!-- صفحة من نحن -->
+        <item turbo="true">
+            <link>https://nur-rahman.com/about</link>
+            <title>من نحن - مؤسسة نور الرحمن</title>
+            <pubDate>Wed, 28 Jan 2026 20:15:00 +0300</pubDate>
+            <turbo:content>
+                <![CDATA[
+                    <header>
+                        <h1>تعرف على مؤسسة نور الرحمن</h1>
+                    </header>
+                    <p>تعد مؤسسة نور الرحمن منارةً رائدة ونموذجاً يحتذى به في تحفيظ القرآن الكريم وعلوم التجويد والعلوم الشرعية في إسطنبول.</p>
+                    <p>نعمل تحت إشراف نخبة من المشايخ والمدرسين المجازين لتأسيس جيل متصل بكتاب الله.</p>
+                    <button formaction="https://nur-rahman.com/about" data-background-color="#14b8a6" data-color="white">اقرأ المزيد عن المؤسسة</button>
+                ]]>
+            </turbo:content>
+        </item>
+
+        <!-- صفحة الدورات -->
+        <item turbo="true">
+            <link>https://nur-rahman.com/courses</link>
+            <title>دوراتنا التعليمية - نور الرحمن</title>
+            <pubDate>Wed, 28 Jan 2026 20:15:00 +0300</pubDate>
+            <turbo:content>
+                <![CDATA[
+                    <header>
+                        <h1>الدورات التعليمية في مؤسسة نور الرحمن</h1>
+                    </header>
+                    <p>اكتشف مجموعتنا المتنوعة من الدروس والعلوم الشرعية المصممة لتناسب جميع المستويات.</p>
+                    <ul>
+                        <li>دورة تحفيظ القرآن الكريم</li>
+                        <li>دورة أحكام التجويد وإتقان التلاوة</li>
+                        <li>دورة العلوم الشرعية والقيم الإسلامية</li>
+                    </ul>
+                    <button formaction="https://nur-rahman.com/e-learning" data-background-color="#14b8a6" data-color="white">سجل الآن</button>
+                ]]>
+            </turbo:content>
+        </item>
+
+        <!-- صفحة النظام الإلكتروني -->
+        <item turbo="true">
+            <link>https://nur-rahman.com/e-learning</link>
+            <title>النظام الإلكتروني - بوابة الطالب والمعلم</title>
+            <pubDate>Wed, 28 Jan 2026 20:15:00 +0300</pubDate>
+            <turbo:content>
+                <![CDATA[
+                    <header>
+                        <h1>بوابة نور الرحمن التعليمية</h1>
+                    </header>
+                    <p>نظام إلكتروني متكامل يتيح للطلاب متابعة واجباتهم وحفظهم، وللمعلمين إدارة الحلقات الدراسية بكفاءة عالية، ولأولياء الأمور متابعة تقدم أبنائهم.</p>
+                    <button formaction="https://nur-rahman.com/e-learning" data-background-color="#14b8a6" data-color="white">دخول النظام</button>
+                ]]>
+            </turbo:content>
+        </item>
+
+        <!-- صفحة الإذاعة -->
+        <item turbo="true">
+            <link>https://nur-rahman.com/radio</link>
+            <title>إذاعة نور الرحمن للقرآن الكريم</title>
+            <pubDate>Wed, 28 Jan 2026 20:15:00 +0300</pubDate>
+            <turbo:content>
+                <![CDATA[
+                    <header>
+                        <h1>استمع إلى إذاعة نور الرحمن</h1>
+                    </header>
+                    <p>بث مباشر لتلاوات عطرة من الذكر الحكيم بأصوات نخبة من القراء المشهورين على مدار الساعة.</p>
+                    <button formaction="https://nur-rahman.com/radio" data-background-color="#14b8a6" data-color="white">استمع الآن</button>
+                ]]>
+            </turbo:content>
+        </item>
+        <!-- سياسة الخصوصية -->
+        <item turbo="true">
+            <link>https://nur-rahman.com/privacy-policy.html</link>
+            <title>سياسة الخصوصية - نور الرحمن</title>
+            <pubDate>Wed, 29 Jan 2026 20:15:00 +0300</pubDate>
+            <turbo:content>
+                <![CDATA[
+                    <header>
+                        <h1>سياسة الخصوصية</h1>
+                    </header>
+                    <p>في مؤسسة نور الرحمن، نعتبر الخصوصية "أمانة" نلتزم بحمايتها بكل دقة ومسؤولية.</p>
+                    <p>توضح هذه السياسة كيفية جمع واستخدام وحماية بياناتكم لضمان تجربة تعليمية آمنة.</p>
+                    <button formaction="https://nur-rahman.com/privacy-policy.html" data-background-color="#14b8a6" data-color="white">قراءة السياسة كاملة</button>
+                ]]>
+            </turbo:content>
+        </item>
+    </channel>
+</rss>

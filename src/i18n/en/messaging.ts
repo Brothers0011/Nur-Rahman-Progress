@@ -1,0 +1,43 @@
+import type { FullDict } from '../types';
+
+// مركز الإرسال لأولياء الأمور. docs/MESSAGES_CENTER.md
+const messaging: FullDict<'messaging'> = {
+  msgCenterTitle: 'Send center',
+  msgCenterDesc: 'A ready message for each parent. Tap "Send" and WhatsApp opens with the message written.',
+  msgTabAccounts: 'Accounts',
+  msgTabReports: 'Reports',
+  msgTabLesson: 'Private lesson',
+  msgAllClasses: 'All classes',
+  msgSendWhatsapp: 'Send',
+  msgSendNext: 'Send next',
+  msgCopy: 'Copy',
+  msgCopied: 'Message copied',
+  msgCopyFailed: 'Could not copy',
+  msgShow: 'Show message',
+  msgHide: 'Hide message',
+  msgSent: 'Sent',
+  msgNoPhone: 'No number: you pick the chat',
+  msgNoParent: 'No parent account',
+  msgNoParentHint: 'Create the account first from "Class accounts" in Students.',
+  msgPasswordChanged: 'Changed the password, so it is sent without one',
+  msgProgress: '{done} of {total} sent',
+  msgAllDone: 'All messages sent. May Allah bless you.',
+  msgNoFamilies: 'No students in this class',
+  msgNoClasses: 'You have no classes yet. The site admin adds them for you.',
+  msgLoadError: 'Could not load the data',
+  msgLoadingReports: 'Preparing the reports...',
+  msgLessonLinkLabel: 'Your fixed lesson link (Zoom or Google Meet)',
+  msgLessonLinkHint: 'Save it once on this device, then send it to any parent with one tap.',
+  msgLessonLinkInvalid: 'Enter a full link starting with https://',
+  msgSaveLink: 'Save',
+  msgAddPhone: 'Parent WhatsApp number',
+  msgLinkSaved: 'Link saved',
+  msgLessonWhen: 'When? (optional, e.g. at five o\'clock)',
+  msgPickStudent: 'Choose the student',
+  msgSearchStudent: 'Search for a student...',
+  msgNeedLink: 'Save the lesson link first',
+  msgSendLessonLink: 'Send the lesson link to the parent',
+  msgAutoNote: 'Fully automatic sending (without tapping) needs WhatsApp Business, set up by the site admin.',
+};
+
+export default messaging;

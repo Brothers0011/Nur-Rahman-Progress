@@ -1,0 +1,43 @@
+import type { FullDict } from '../types';
+
+// مركز الإرسال لأولياء الأمور. docs/MESSAGES_CENTER.md
+const messaging: FullDict<'messaging'> = {
+  msgCenterTitle: 'Gönderim merkezi',
+  msgCenterDesc: 'Her veli için hazır bir mesaj. "Gönder"e dokunun, WhatsApp mesaj yazılı olarak açılır.',
+  msgTabAccounts: 'Hesaplar',
+  msgTabReports: 'Raporlar',
+  msgTabLesson: 'Özel ders',
+  msgAllClasses: 'Tüm halkalar',
+  msgSendWhatsapp: 'Gönder',
+  msgSendNext: 'Sıradakini gönder',
+  msgCopy: 'Kopyala',
+  msgCopied: 'Mesaj kopyalandı',
+  msgCopyFailed: 'Kopyalanamadı',
+  msgShow: 'Mesajı göster',
+  msgHide: 'Mesajı gizle',
+  msgSent: 'Gönderildi',
+  msgNoPhone: 'Numara yok: sohbeti siz seçersiniz',
+  msgNoParent: 'Veli hesabı yok',
+  msgNoParentHint: 'Önce Öğrenciler bölümündeki "Halka hesapları"ndan hesap oluşturun.',
+  msgPasswordChanged: 'Şifresini değiştirdi, bu yüzden şifresiz gönderilir',
+  msgProgress: '{total} mesajdan {done} gönderildi',
+  msgAllDone: 'Tüm mesajlar gönderildi. Allah razı olsun.',
+  msgNoFamilies: 'Bu halkada öğrenci yok',
+  msgNoClasses: 'Henüz halkanız yok. Site yöneticisi sizin için ekler.',
+  msgLoadError: 'Veriler yüklenemedi',
+  msgLoadingReports: 'Raporlar hazırlanıyor...',
+  msgLessonLinkLabel: 'Sabit ders bağlantınız (Zoom veya Google Meet)',
+  msgLessonLinkHint: 'Bu cihaza bir kez kaydedin, sonra tek dokunuşla herhangi bir veliye gönderin.',
+  msgLessonLinkInvalid: 'https:// ile başlayan tam bir bağlantı yazın',
+  msgSaveLink: 'Kaydet',
+  msgAddPhone: 'Velinin WhatsApp numarası',
+  msgLinkSaved: 'Bağlantı kaydedildi',
+  msgLessonWhen: 'Ne zaman? (isteğe bağlı, örn. saat beşte)',
+  msgPickStudent: 'Öğrenciyi seçin',
+  msgSearchStudent: 'Öğrenci ara...',
+  msgNeedLink: 'Önce ders bağlantısını kaydedin',
+  msgSendLessonLink: 'Ders bağlantısını veliye gönder',
+  msgAutoNote: 'Tam otomatik gönderim (dokunmadan) WhatsApp Business gerektirir ve site yöneticisi tarafından kurulur.',
+};
+
+export default messaging;

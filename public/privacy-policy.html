@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سياسة الخصوصية | مؤسسة نور الرحمن</title>
+    <meta name="robots" content="index, follow" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0e14;
+            --card: #121820;
+            --primary: #14b8a6;
+            --gold: #d4af37;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Amiri', serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        .header {
+            padding: 40px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--card), #0a0e14);
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+
+        .lang-switcher {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            direction: rtl !important;
+            flex-wrap: wrap;
+        }
+
+        .lang-btn {
+            padding: 8px 16px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 600px) {
+            .lang-switcher {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                justify-content: flex-start;
+                padding-bottom: 15px;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .lang-switcher::-webkit-scrollbar {
+                display: none;
+            }
+
+            .lang-btn {
+                flex: 0 0 auto;
+                font-size: 0.85rem;
+                padding: 6px 14px;
+            }
+        }
+
+        /* Hidden Radio Logic */
+        .lang-radio {
+            display: none;
+        }
+
+        .lang-en,
+        .lang-tr,
+        .lang-de,
+        .lang-ru {
+            display: none;
+        }
+
+        /* Arabic Selected */
+        #radio-ar:checked~.container {
+            direction: rtl;
+            text-align: right;
+        }
+
+        #radio-ar:checked~.container .lang-ar {
+            display: inline !important;
+        }
+
+        #radio-ar:checked~.container .lang-btn[for="radio-ar"] {
+            background: var(--primary);
+            color: #000;
+            font-weight: bold;
+        }
+
+        #radio-ar:checked~.container .content ul {
+            padding-right: 20px;
+            padding-left: 0;
+        }
+
+        /* English Selected */
+        #radio-en:checked~.container {
+            direction: ltr;
+            text-align: left;
+        }
+
+        #radio-en:checked~.container .lang-ar {
+            display: none !important;
+        }
+
+        #radio-en:checked~.container .lang-en {
+            display: inline !important;
+        }
+
+        #radio-en:checked~.container .lang-btn[for="radio-en"] {
+            background: var(--primary);
+            color: #000;
+            font-weight: bold;
+        }
+
+        #radio-en:checked~.container .content ul {
+            padding-left: 20px;
+            padding-right: 0;
+        }
+
+        #radio-en:checked~.container body {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Turkish Selected */
+        #radio-tr:checked~.container {
+            direction: ltr;
+            text-align: left;
+        }
+
+        #radio-tr:checked~.container .lang-ar {
+            display: none !important;
+        }
+
+        #radio-tr:checked~.container .lang-tr {
+            display: inline !important;
+        }
+
+        #radio-tr:checked~.container .lang-btn[for="radio-tr"] {
+            background: var(--primary);
+            color: #000;
+            font-weight: bold;
+        }
+
+        #radio-tr:checked~.container .content ul {
+            padding-left: 20px;
+            padding-right: 0;
+        }
+
+        /* German Selected */
+        #radio-de:checked~.container {
+            direction: ltr;
+            text-align: left;
+        }
+
+        #radio-de:checked~.container .lang-ar {
+            display: none !important;
+        }
+
+        #radio-de:checked~.container .lang-de {
+            display: inline !important;
+        }
+
+        #radio-de:checked~.container .lang-btn[for="radio-de"] {
+            background: var(--primary);
+            color: #000;
+            font-weight: bold;
+        }
+
+        #radio-de:checked~.container .content ul {
+            padding-left: 20px;
+            padding-right: 0;
+        }
+
+        /* Russian Selected */
+        #radio-ru:checked~.container {
+            direction: ltr;
+            text-align: left;
+        }
+
+        #radio-ru:checked~.container .lang-ar {
+            display: none !important;
+        }
+
+        #radio-ru:checked~.container .lang-ru {
+            display: inline !important;
+        }
+
+        #radio-ru:checked~.container .lang-btn[for="radio-ru"] {
+            background: var(--primary);
+            color: #000;
+            font-weight: bold;
+        }
+
+        #radio-ru:checked~.container .content ul {
+            padding-left: 20px;
+            padding-right: 0;
+        }
+
+        .content {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            font-size: 1.1rem;
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        p,
+        ul {
+            margin-bottom: 20px;
+            color: var(--text-muted);
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 60px 20px 5px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            opacity: 0.6;
+            letter-spacing: 0.5px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        .footer a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .footer a:hover {
+            color: var(--gold);
+            text-decoration: underline;
+        }
+
+        .footer-separator {
+            color: var(--border);
+        }
+    </style>
+</head>
+
+<body>
+    <input type="radio" id="radio-ar" name="lang-select" class="lang-radio" checked="checked" />
+    <input type="radio" id="radio-en" name="lang-select" class="lang-radio" />
+    <input type="radio" id="radio-tr" name="lang-select" class="lang-radio" />
+    <input type="radio" id="radio-de" name="lang-select" class="lang-radio" />
+    <input type="radio" id="radio-ru" name="lang-select" class="lang-radio" />
+
+    <div class="container">
+        <div class="header">
+            <div class="lang-switcher">
+                <label for="radio-ar" class="lang-btn">العربية</label>
+                <label for="radio-en" class="lang-btn">English</label>
+                <label for="radio-tr" class="lang-btn">Türkçe</label>
+                <label for="radio-de" class="lang-btn">Deutsch</label>
+                <label for="radio-ru" class="lang-btn">Русский</label>
+            </div>
+            <h1 style="color: var(--gold); margin-top: 15px;">
+                <span class="lang-ar" style="font-family: 'Amiri', serif;">سياسة الخصوصية</span>
+                <span class="lang-en" style="font-family: 'Playfair Display', serif;">Privacy Policy</span>
+                <span class="lang-tr" style="font-family: 'Playfair Display', serif;">Gizlilik Politikası</span>
+                <span class="lang-de" style="font-family: 'Playfair Display', serif;">Datenschutzrichtlinie</span>
+                <span class="lang-ru" style="font-family: 'Playfair Display', serif;">Политика конфиденциальности</span>
+            </h1>
+            <p style="color: var(--text-muted);">
+                <span class="lang-ar">آخر تحديث: 20 أبريل 2026</span>
+                <span class="lang-en">Last Updated: April 20, 2026</span>
+                <span class="lang-tr">Son Güncelleme: 20 Nisan 2026</span>
+                <span class="lang-de">Letzte Aktualisierung: 20. April 2026</span>
+                <span class="lang-ru">Последнее обновление: 20 апреля 2026 г.</span>
+            </p>
+        </div>
+
+        <div class="content">
+            <!-- Arabic Content -->
+            <div class="lang-ar">
+                <p>تُعد هذه الوثيقة "اتفاقية سياسة الخصوصية" وثيقة قانونية تنظم العلاقة بين <strong>مؤسسة نور الرحمن</strong> للتعليم القرآني وبين مستخدمي منصتها الرقمية. إن ولوجكم إلى الموقع أو استخدامكم لخدماتنا يُعد إقراراً صريحاً منكم بالاطلاع والقبول بكافة البنود الواردة أدناه، والتي صِيغت لضمان أعلى معايير الشفافية والحماية القانونية للطرفين.</p>
+
+                <h2>1. الإطار القانوني والموافقة</h2>
+                <p>تلتزم مؤسسة نور الرحمن بحماية خصوصية مستخدميها وفق الأطر المهنية المعمول بها. باستمرارك في تصفح الموقع، فإنك تمنح المؤسسة موافقتك على معالجة البيانات بالقدر الضروري واللازم لتقديم الخدمة التعليمية وحماية أمن المنصة.</p>
+
+                <h2>2. تصنيفات البيانات المجموعة</h2>
+                <p>تنقسم البيانات التي نتعامل معها إلى فئتين رئيسيتين:</p>
+                <ul>
+                    <li><strong>أولاً: البيانات التعريفية المباشرة:</strong> وتشمل كافة المعلومات التي يقدمها المستخدم طواعية عند التسجيل (مثل الاسم، العمر، بيانات التواصل، السجل الأكاديمي). يتم التعامل مع هذه البيانات كأمانة مهنية وتُستخدم حصراً للأغراض التعليمية والإدارية المباشرة.</li>
+                    <li><strong>ثانياً: البيانات التقنية والتشغيلية:</strong> يقوم نظامنا تلقائياً وبشكل دوري بجمع بيانات غير شخصية تتعلق بطبيعة الاستخدام (مثل نوع المتصفح، نظام التشغيل، سجلات الوصول الزمني). هذه البيانات ضرورية لضمان استمرارية الخدمة وتحسين تجربة المستخدم.</li>
+                </ul>
+
+                <h2>3. حماية البنية التحتية وخدمات Cloudflare</h2>
+                <p>لضمان استقرار الخوادم وحماية الموقع من الهجمات السيبرانية (مثل DDoS)، نستعين بخدمات <strong>Cloudflare</strong> كمزود خارجي للبنية التحتية الأمنية. يقر المستخدم بأن Cloudflare قد تقوم بمعالجة بعض البيانات التقنية (مثل عنوان IP) لأغراض أمنية بحتة. تخضع هذه المعالجة لسياسة الخصوصية الخاصة بـ Cloudflare، ولا تتحمل المؤسسة أي تبعات قانونية تنشأ عن سياسات الخصوصية الخاصة بالمزودين الخارجيين.</p>
+
+                <h2>4. حدود المسؤولية (إبراء الذمة المهنية)</h2>
+                <p>تبذل مؤسسة نور الرحمن "عناية الرجل الحريص" والجهود التقنية المعيارية لحماية البيانات، ومع ذلك:</p>
+                <ul>
+                    <li>يقر المستخدم بأن البيئة الرقمية ليست محصنة بشكل مطلق ضد المخاطر، ويوافق على استخدام الموقع على مسؤوليته الشخصية فيما يتعلق بالمخاطر الخارجة عن السيطرة الإرادية للمؤسسة.</li>
+                    <li>تُخلي المؤسسة مسؤوليتها القانونية عن أي أضرار ناتجة عن "القوة القاهرة"، أو الهجمات السيبرانية المتقدمة، أو أي تسريب ناتج عن إهمال المستخدم في الحفاظ على سرية بيانات دخوله.</li>
+                    <li>لا تضمن المؤسسة خلو الموقع من الأخطاء التقنية العارضة أو الانقطاع المؤقت في الخدمة، ولا تتحمل أي مسؤولية عن أي تبعات قانونية أو مالية قد تترتب على ذلك.</li>
+                </ul>
+
+                <h2>5. مشاركة البيانات والامتثال القانوني</h2>
+                <p>نحن لا نقوم ببيع أو تأجير البيانات لأي أغراض تجارية. تقتصر مشاركة البيانات على الحالات التي يقتضيها القانون، أو تنفيذ أوامر قضائية ملزمة، أو في حالة الضرورة القصوى لحماية حقوق وممتلكات المؤسسة أو سلامة المستخدمين.</p>
+
+                <h2>6. حقوق المستخدم والضوابط الإدارية</h2>
+                <p>للمستخدم الحق في طلب الاطلاع على بياناته أو تحديثها. وفي حالة طلب حذف البيانات، تلتزم المؤسسة بحذف البيانات الشخصية المباشرة مع الاحتفاظ بالسجلات التشغيلية والمالية والأمنية التي تفرضها الأنظمة الرقابية أو تقتضيها سلامة قاعدة البيانات الداخلية، وذلك لفترات زمنية محددة وفقاً لسياسات الأرشفة والامتثال.</p>
+
+                <h2>7. التعديلات القانونية</h2>
+                <p>تحتفظ المؤسسة بكامل الحق في تعديل بنود هذه السياسة في أي وقت لضمان مواكبة التشريعات القانونية والتطورات التقنية. تُعد التعديلات سارية المفعول فور نشرها على هذه الصفحة.</p>
+
+                <h2>التواصل الرسمي</h2>
+                <p>لأي استفسارات قانونية أو تقنية تتعلق بالخصوصية، يمكنكم التواصل معنا عبر القنوات الرسمية الموضحة في صفحة <a href="https://nur-rahman.com/about" style="color: var(--primary);">من نحن</a>.</p>
+                <p style="text-align: center; font-style: italic;">هذه الوثيقة ملزمة قانوناً وتحكم كافة جوانب الخصوصية في مؤسسة نور الرحمن.</p>
+            </div>
+
+            <!-- English Content -->
+            <div class="lang-en" style="font-family: 'Playfair Display', serif;">
+                <p>This "Privacy Policy Agreement" is a legal document that governs the relationship between <strong>Noor Rahman Foundation</strong> for Quranic Education and its digital platform users. Your access to the site or use of our services constitutes an explicit acknowledgment and acceptance of all terms outlined below, drafted to ensure the highest standards of transparency and legal protection for both parties.</p>
+
+                <h2>1. Legal Framework and Consent</h2>
+                <p>Noor Rahman Foundation is committed to protecting the privacy of its users within professional frameworks. By continuing to browse the site, you grant the Foundation consent to process data to the extent necessary for providing educational services and securing the platform.</p>
+
+                <h2>2. Data Collection Categories</h2>
+                <p>The data we manage is categorized into two main groups:</p>
+                <ul>
+                    <li><strong>Direct Identifiable Data:</strong> Includes all information voluntarily provided by the user during registration (e.g., name, age, contact details, academic record). This data is handled with professional integrity and used exclusively for direct educational and administrative purposes.</li>
+                    <li><strong>Technical and Operational Data:</strong> Our system automatically and periodically collects non-personal data related to usage (e.g., browser type, operating system, access logs). This data is essential for ensuring service continuity and improving user experience.</li>
+                </ul>
+
+                <h2>3. Infrastructure Security and Cloudflare Services</h2>
+                <p>To ensure server stability and protect the site from cyber-attacks (e.g., DDoS), we utilize <strong>Cloudflare</strong> as a third-party security infrastructure provider. The user acknowledges that Cloudflare may process certain technical data (e.g., IP address) for security purposes. Such processing is subject to Cloudflare's Privacy Policy, and the Foundation assumes no legal liability arising from the privacy policies of external providers.</p>
+
+                <h2>4. Limitation of Liability (Professional Indemnity)</h2>
+                <p>Noor Rahman Foundation exercises "due diligence" and standard technical efforts to protect data; however:</p>
+                <ul>
+                    <li>The user acknowledges that the digital environment is not absolutely immune to risks and agrees to use the site at their own risk regarding threats beyond the Foundation's voluntary control.</li>
+                    <li>The Foundation disclaims all legal liability for any damages resulting from "Force Majeure," advanced cyber-attacks, or any leaks caused by the user's negligence in maintaining the confidentiality of their login credentials.</li>
+                    <li>The Foundation does not guarantee that the site will be free from accidental technical errors or temporary service interruptions and assumes no responsibility for any legal or financial consequences resulting therefrom.</li>
+                </ul>
+
+                <h2>5. Data Sharing and Legal Compliance</h2>
+                <p>We do not sell or rent data for any commercial purposes. Data sharing is strictly limited to cases required by law, the execution of binding judicial orders, or in cases of absolute necessity to protect the Foundation's rights and property or the safety of users.</p>
+
+                <h2>6. User Rights and Administrative Controls</h2>
+                <p>Users have the right to request access to or update their data. Upon a request for data deletion, the Foundation commits to deleting direct personal data while retaining operational, financial, and security logs required by regulatory systems or necessary for the integrity of the internal database, for specific periods in accordance with archiving and compliance policies.</p>
+
+                <h2>7. Legal Amendments</h2>
+                <p>The Foundation reserves the right to amend the terms of this policy at any time to ensure alignment with legal legislation and technical developments. Amendments are effective immediately upon posting on this page.</p>
+
+                <h2>Official Contact</h2>
+                <p>For any legal or technical inquiries regarding privacy, please contact us through the official channels listed on the <a href="https://nur-rahman.com/about" style="color: var(--primary);">About Us</a> page.</p>
+                <p style="text-align: center; font-style: italic;">This document is legally binding and governs all aspects of privacy at Noor Rahman Foundation.</p>
+            </div>
+
+            <!-- Turkish Content -->
+            <div class="lang-tr" style="font-family: 'Playfair Display', serif;">
+                <p>Bu "Gizlilik Politikası Sözleşmesi", <strong>Noor Rahman Kuran Eğitim Vakfı</strong> ile dijital platform kullanıcıları arasındaki ilişkiyi düzenleyen yasal bir belgedir. Siteye erişiminiz veya hizmetlerimizi kullanımınız, her iki taraf için de en yüksek şeffaflık ve yasal koruma standartlarını sağlamak amacıyla hazırlanan aşağıda belirtilen tüm şartları açıkça okuduğunuz ve kabul ettiğiniz anlamına gelir.</p>
+
+                <h2>1. Yasal Çerçeve ve Onay</h2>
+                <p>Noor Rahman Vakfı, kullanıcılarının gizliliğini mesleki çerçeveler dahilinde korumayı taahhüt eder. Siteye göz atmaya devam ederek, eğitim hizmetlerinin sunulması ve platformun güvenliğinin sağlanması için gerekli olduğu ölçüدة verilerin işlenmesine Vakfa onay vermiş olursunuz.</p>
+
+                <h2>2. Veri Toplama Kategorileri</h2>
+                <p>Yönettiğimiz veriler iki ana gruba ayrılmaktadır:</p>
+                <ul>
+                    <li><strong>Doğrudan Tanımlayıcı Veriler:</strong> Kayıt sırasında kullanıcı tarafından gönüllü olarak sağlanan tüm bilgileri içerir (örn. isim, yaş, iletişim bilgileri, akademik kayıt). Bu veriler mesleki dürüstlükle ele alınır ve yalnızca doğrudan eğitim ve idari amaçlar için kullanılır.</li>
+                    <li><strong>Teknik ve Operasyonel Veriler:</strong> Sistemimiz, kullanımla ilgili kişisel olmayan verileri (örn. tarayıcı türü, işletim sistemi, erişim günlükleri) otomatik ve periyodik olarak toplar. Bu veriler, hizmet sürekliliğini sağlamak ve kullanıcı deneyimini iyileştirmek için gereklidir.</li>
+                </ul>
+
+                <h2>3. Altyapı Güvenliği ve Cloudflare Hizmetleri</h2>
+                <p>Sunucu istikrarını sağlamak ve siteyi siber saldırılardan (örn. DDoS) korumak için üçüncü taraf bir güvenlik altyapısı sağlayıcısı olarak <strong>Cloudflare</strong> hizmetlerini kullanmaktayız. Kullanıcı, Cloudflare'in güvenlik amaçlı olarak bazı teknik verileri (örn. IP adresi) işleyebileceğini kabul eder. Bu tür işlemler Cloudflare'in Gizlilik Politikasına tabidir ve Vakıf, harici sağlayıcıların gizlilik politikalarından kaynaklanan hiçbir yasal sorumluluk kabul etmez.</p>
+
+                <h2>4. Sorumluluğun Sınırlandırılması (Mesleki Muafiyet)</h2>
+                <p>Noor Rahman Vakfı, verileri korumak için "gerekli özeni" gösterir ve standart teknik çabaları sarf eder; ancak:</p>
+                <ul>
+                    <li>Kullanıcı, dijital ortamın risklere karşı mutlak olarak bağışık olmadığını kabul eder ve Vakfın iradesi dışındaki risklerle ilgili olarak siteyi kendi sorumluluğunda kullanmayı kabul eder.</li>
+                    <li>Vakıf, "Mücbir Sebep", gelişmiş siber saldırılar veya kullanıcının giriş bilgilerinin gizliliğini korumadaki ihmalinden kaynaklanan sızıntılardan kaynaklanan zararlar için hiçbir yasal sorumluluk kabul etmez.</li>
+                    <li>Vakıf, sitenin tesadüfi teknik hatalardan veya geçici hizmet kesintilerinden ari olacağını garanti etmez ve bunlardan kaynaklanabilecek hiçbir yasal veya mali sonuç için sorumluluk üstlenmez.</li>
+                </ul>
+
+                <h2>5. Veri Paylaşımı ve Yasal Uyumluluk</h2>
+                <p>Verileri herhangi bir ticari amaçla satmıyor veya kiralamıyoruz. Veri paylaşımı, yasaların gerektirdiği durumlar, bağlayıcı yargı kararlarının infazı veya Vakfın hak ve mülkiyetini veya kullanıcıların güvenliğini korumak için mutlak zorunluluk arz eden durumlarla sınırlıdır.</p>
+
+                <h2>6. Kullanıcı Hakları ve İdari Kontroller</h2>
+                <p>Kullanıcılar, verilerine erişme veya verilerini güncelleme talebinde bulunma hakkına sahiptir. Veri silme talebi üzerine Vakıf, doğrudan kişisel verileri silmeyi taahhüt eder; ancak denetim sistemleri tarafından zorunlu kılınan veya dahili veritabanının bütünlüğü için gerekli olan operasyonel, mali ve güvenlik günlüklerini, arşivleme ve uyum politikalarına uygun olarak belirli sürelerle saklar.</p>
+
+                <h2>7. Yasal Değişiklikler</h2>
+                <p>Vakıf, yasal mevzuat ve teknik gelişmelere uyum sağlamak amacıyla bu politikanın şartlarını istediği zaman değiştirme hakkını saklı tutar. Değişiklikler, bu sayfada yayınlandığı andan itibaren geçerlidir.</p>
+
+                <h2>Resmi İletişim</h2>
+                <p>Gizlilikle ilgili her türlü yasal veya teknik sorunuz için lütfen <a href="https://nur-rahman.com/about" style="color: var(--primary);">Hakkımızda</a> sayfasında belirtilen resmi kanallar aracılığıyla bizimle iletişime geçin.</p>
+                <p style="text-align: center; font-style: italic;">Bu belge yasal olarak bağlayıcıdır ve Noor Rahman Vakfı'ndaki gizliliğin tüm yönlerini yönetir.</p>
+            </div>
+
+            <!-- German Content -->
+            <div class="lang-de" style="font-family: 'Playfair Display', serif;">
+                <p>Dieses "Datenschutzabkommen" ist ein rechtliches Dokument, das die Beziehung zwischen der <strong>Noor Rahman Stiftung</strong> für Koranbildung und den Nutzern ihrer digitalen Plattform regelt. Ihr Zugriff auf die Website oder die Nutzung unserer Dienste stellt eine ausdrückliche Anerkennung und Annahme aller unten aufgeführten Bedingungen dar, die erstellt wurden, um höchste Standards an Transparenz und rechtlichem Schutz für beide Parteien zu gewährleisten.</p>
+
+                <h2>1. Rechtlicher Rahmen und Einwilligung</h2>
+                <p>Die Noor Rahman Stiftung verpflichtet sich, die Privatsphäre ihrer Nutzer im Rahmen beruflicher Standards zu schützen. Durch die weitere Nutzung der Website erteilen Sie der Stiftung die Einwilligung, Daten in dem Maße zu verarbeiten, wie es für die Bereitstellung von Bildungsdiensten und die Sicherung der Plattform erforderlich ist.</p>
+
+                <h2>2. Kategorien der Datenerhebung</h2>
+                <p>Die von uns verwalteten Daten werden in zwei Hauptgruppen unterteilt:</p>
+                <ul>
+                    <li><strong>Direkt identifizierbare Daten:</strong> Umfasst alle Informationen, die der Nutzer bei der Registrierung freiwillig angibt (z. B. Name, Alter, Kontaktdaten, akademische Laufbahn). Diese Daten werden mit beruflicher Integrität behandelt und ausschließlich für direkte bildungsbezogene und administrative Zwecke verwendet.</li>
+                    <li><strong>Technische und operative Daten:</strong> Unser System erfasst automatisch und regelmäßig nicht-personenbezogene Daten zur Nutzung (z. B. Browsertyp, Betriebssystem, Zugriffsprotokolle). Diese Daten sind für die Sicherstellung der Dienstkontinuität und die Verbesserung der Nutzererfahrung unerlässlich.</li>
+                </ul>
+
+                <h2>3. Infrastruktursicherheit und Cloudflare-Dienste</h2>
+                <p>Um die Serverstabilität zu gewährleisten und die Website vor Cyberangriffen (z. B. DDoS) zu schützen, nutzen wir <strong>Cloudflare</strong> als externen Sicherheitsinfrastruktur-Anbieter. Der Nutzer erkennt an, dass Cloudflare bestimmte technische Daten (z. B. IP-Adresse) zu Sicherheitszwecken verarbeiten kann. Eine solche Verarbeitung unterliegt der Datenschutzrichtlinie von Cloudflare, und die Stiftung übernimmt keine rechtliche Haftung für die Datenschutzrichtlinien externer Anbieter.</p>
+
+                <h2>4. Haftungsbeschränkung (Berufliche Freistellung)</h2>
+                <p>Die Noor Rahman Stiftung wendet die "übliche Sorgfalt" und standardmäßige technische Anstrengungen zum Schutz der Daten an; jedoch:</p>
+                <ul>
+                    <li>Der Nutzer erkennt an, dass die digitale Umgebung nicht absolut gegen Risiken immun ist, und stimmt zu, die Website auf eigenes Risiko hinsichtlich Bedrohungen zu nutzen, die außerhalb der willentlichen Kontrolle der Stiftung liegen.</li>
+                    <li>Die Stiftung lehnt jede rechtliche Haftung für Schäden ab, die aus "Höherer Gewalt", fortgeschrittenen Cyberangriffen oder Lecks resultieren, die durch die Fahrlässigkeit des Nutzers bei der Geheimhaltung seiner Zugangsdaten verursacht wurden.</li>
+                    <li>Die Stiftung garantiert nicht, dass die Website frei von versehentlichen technischen Fehlern oder vorübergehenden Dienstunterbrechungen ist, und übernimmt keine Verantwortung für rechtliche oder finanzielle Folgen, die daraus resultieren.</li>
+                </ul>
+
+                <h2>5. Dateweitergabe und gesetzliche Compliance</h2>
+                <p>Wir verkaufen oder vermieten keine Daten für kommerzielle Zwecke. Die Weitergabe von Daten ist streng auf Fälle beschränkt, die gesetzlich vorgeschrieben sind, auf die Vollstreckung bindender gerichtlicher Anordnungen oder auf Fälle absoluter Notwendigkeit zum Schutz der Rechte und des Eigentums der Stiftung oder der Sicherheit der Nutzer.</p>
+
+                <h2>6. Nutzerrechte und administrative Kontrollen</h2>
+                <p>Nutzer haben das Recht, Auskunft über ihre Daten zu verlangen oder diese zu aktualisieren. Auf Antrag auf Datenlöschung verpflichtet sich die Stiftung, direkte personenbezogene Daten zu löschen, wobei operative, finanzielle und Sicherheitsprotokolle, die von Aufsichtssystemen gefordert werden oder für die Integrität der internen Datenbank erforderlich sind, für bestimmte Zeiträume gemäß den Archivierungs- und Compliance-Richtlinien aufbewahrt werden.</p>
+
+                <h2>7. Rechtliche Änderungen</h2>
+                <p>Die Stiftung behält sich das Recht vor, die Bedingungen dieser Richtlinie jederzeit zu ändern, um eine Anpassung an rechtliche Gesetzgebung und technische Entwicklungen zu gewährleisten. Änderungen werden sofort mit der Veröffentlichung auf dieser Seite wirksam.</p>
+
+                <h2>Offizieller Kontakt</h2>
+                <p>Bei rechtlichen oder technischen Fragen zum Datenschutz kontaktieren Sie uns bitte über die offiziellen Kanäle auf der <a href="https://nur-rahman.com/about" style="color: var(--primary);">Über uns</a> Seite.</p>
+                <p style="text-align: center; font-style: italic;">Dieses Dokument ist rechtlich bindend und regelt alle Aspekte des Datenschutzes in der Noor Rahman Stiftung.</p>
+            </div>
+
+            <!-- Russian Content -->
+            <div class="lang-ru" style="font-family: 'Playfair Display', serif;">
+                <p>Настоящее «Соглашение о политике конфиденциальности» является юридическим документом, регулирующим отношения между <strong>Фондом Нур Рахман</strong> и пользователями его цифровой платформы. Ваш доступ к сайту или использование наших услуг означает явное подтверждение и принятие всех условий, изложенных ниже, разработанных для обеспечения самых высоких стандартов прозрачности и юридической защиты для обеих сторон.</p>
+
+                <h2>1. Юридическая база и согласие</h2>
+                <p>Фонд Нур Рахман стремится защищать конфиденциальность своих пользователей в рамках профессиональных стандартов. Продолжая просматривать сайт, вы даете Фонду согласие на обработку данных в объеме, необходимом для предоставления образовательных услуг и обеспечения безопасности платформы.</p>
+
+                <h2>2. Категории сбора данных</h2>
+                <p>Данные, которыми мы управляем, делятся на две основные группы:</p>
+                <ul>
+                    <li><strong>Прямые идентифицируемые данные:</strong> Включают всю информацию, добровольно предоставленную пользователем при регистрации (например, имя, возраст, контактные данные, академическая история). Эти данные обрабатываются с соблюдением профессиональной этики и используются исключительно для образовательных и административных целей.</li>
+                    <li><strong>Технические и операционные данные:</strong> Наша система автоматически и периодически собирает неперсональные данные, связанные с использованием (например, тип браузера, операционная система, журналы доступа). Эти данные необходимы для обеспечения непрерывности обслуживания и улучшения пользовательского опыта.</li>
+                </ul>
+
+                <h2>3. Безопасность инфраструктуры и услуги Cloudflare</h2>
+                <p>Для обеспечения стабильности серверов и защиты сайта от кибератак (например, DDoS) мы используем <strong>Cloudflare</strong> в качестве стороннего поставщика инфраструктуры безопасности. Пользователь подтверждает, что Cloudflare может обрабатывать определенные технические данные (например, IP-адрес) в целях безопасности. Такая обработка регулируется Политикой конфиденциальности Cloudflare, и Фонд не несет юридической ответственности, возникающей в связи с политикой конфиденциальности внешних поставщиков.</p>
+
+                <h2>4. Ограничение ответственности (Профессиональное освобождение)</h2>
+                <p>Фонд Нур Рахман прилагает «надлежащее усердие» и стандартные технические усилия для защиты данных; однако:</p>
+                <ul>
+                    <li>Пользователь признает, что цифровая среда не защищена абсолютно от рисков, и соглашается использовать сайт на свой страх и риск в отношении угроз, находящихся вне контроля Фонда.</li>
+                    <li>Фонд отказывается от любой юридической ответственности за любой ущерб, возникший в результате «форс-мажорных обстоятельств», продвинутых кибератак или любых утечек, вызванных небрежностью пользователя в сохранении конфиденциальности своих учетных данных.</li>
+                    <li>Фонд не гарантирует отсутствие случайных технических ошибок или временных перебоев в обслуживании и не несет ответственности за любые юридические или финансовые последствия, возникшие в результате этого.</li>
+                </ul>
+
+                <h2>5. Обмен данными и соблюдение законодательства</h2>
+                <p>Мы не продаем и не сдаем данные в аренду в коммерческих целях. Передача данных строго ограничена случаями, предусмотренными законом, исполнением обязательных судебных приказов или в случаях крайней необходимости для защиты прав и собственности Фонда или безопасности пользователей.</p>
+
+                <h2>6. Права пользователей и административный контроль</h2>
+                <p>Пользователи имеют право запрашивать доступ к своим данным или их обновление. При запросе на удаление данных Фонд обязуется удалить прямые персональные данные, сохраняя при этом операционные, финансовые журналы и журналы безопасности, требуемые регулирующими системами или необходимые для целостности внутренней базы данных, в течение определенных периодов в соответствии с политикой архивирования.</p>
+
+                <h2>7. Юридические поправки</h2>
+                <p>Фонд оставляет за собой право изменять условия настоящей политики в любое время для обеспечения соответствия законодательству и техническим изменениям. Поправки вступают в силу немедленно после публикации на этой странице.</p>
+
+                <h2>Официальный контакт</h2>
+                <p>По любым юридическим или техническим вопросам, касающимся конфиденциальности, пожалуйста, свяжитесь с нами через официальные каналы, указанные на странице <a href="https://nur-rahman.com/about" style="color: var(--primary);">О нас</a>.</p>
+                <p style="text-align: center; font-style: italic;">Этот документ является юридически обязательным и регулирует все аспекты конфиденциальности в Фонде Нур Рахман.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <span class="lang-ar">جميع الحقوق محفوظة 2026 ©</span>
+            <span class="lang-en">All rights reserved © 2026</span>
+            <span class="lang-tr">Tüm hakları saklıdır © 2026</span>
+            <span class="lang-de">Alle Rechte vorbehalten © 2026</span>
+            <span class="lang-ru">Все права защищены © 2026</span>
+
+            <div style="margin-top: 15px; font-size: 0.85rem;">
+                <style>
+                    .footer-link {
+                        color: var(--text-muted);
+                        text-decoration: none;
+                        margin: 0 10px;
+                        transition: color 0.3s;
+                    }
+
+                    .footer-link:hover {
+                        color: var(--gold);
+                        text-decoration: underline;
+                    }
+                </style>
+
+                <span class="lang-ar">
+                    <a href="/privacy-policy.html" class="footer-link">سياسة الخصوصية</a> | <a href="/sitemap.xml"
+                        class="footer-link">خريطة الموقع</a>
+                </span>
+                <span class="lang-en">
+                    <a href="/privacy-policy.html" class="footer-link">Privacy Policy</a> | <a href="/sitemap.xml"
+                        class="footer-link">Sitemap</a>
+                </span>
+                <span class="lang-tr">
+                    <a href="/privacy-policy.html" class="footer-link">Gizlilik Politikası</a> | <a href="/sitemap.xml"
+                        class="footer-link">Site Haritası</a>
+                </span>
+                <span class="lang-de">
+                    <a href="/privacy-policy.html" class="footer-link">Datenschutz</a> | <a href="/sitemap.xml"
+                        class="footer-link">Seitenverzeichnis</a>
+                </span>
+                <span class="lang-ru">
+                    <a href="/privacy-policy.html" class="footer-link">Политика конфиденциальности</a> | <a
+                        href="/sitemap.xml" class="footer-link">Карта сайта</a>
+                </span>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
