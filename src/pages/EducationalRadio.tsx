@@ -620,8 +620,8 @@ const EducationalRadio = () => {
                 <main className="flex-1 pt-2 pb-4">
                     <div className="container mx-auto px-4 max-w-6xl">
                         <motion.div
-                            initial={{ opacity: 0, y: -20 }}
-                            animate={{ opacity: 1, y: 0 }}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
                             transition={{ duration: 0.6 }}
                             className="text-center mb-8"
                         >
@@ -629,8 +629,8 @@ const EducationalRadio = () => {
 
                         {/* Quran Page Display */}
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
                             transition={{ duration: 0.5 }}
                             className="mb-2"
                         >

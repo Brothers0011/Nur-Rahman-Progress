@@ -188,7 +188,6 @@ export const StudentProfile = ({ studentNumber }: Props) => {
 
         <PaperCard className="space-y-3" data-testid="old-review">
           <SectionTag icon={Clock3}>{t('profileOldReview')}</SectionTag>
-          <p className="text-meta text-muted-foreground">{t('profileOldReviewHint')}</p>
           {review.length === 0 ? (
             <p className="text-body text-muted-foreground">{t('profileOldReviewNone')}</p>
           ) : (

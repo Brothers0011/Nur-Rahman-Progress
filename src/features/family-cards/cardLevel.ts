@@ -1,10 +1,11 @@
 /**
  * مستوى بطاقة الطالب لكل حلقة صراحة (القرار ق12)، بدل تخمينه من اسم الحلقة. المالك: م7.
- * - بعد تطبيق 0002 (schemaFeatures.classSettings): class_settings.card_level في القاعدة.
+ * - بعد تطبيق 0002: class_settings.card_level في القاعدة. الموقع يكتشف وحده هل الجدول موجود (بلا VITE_SCHEMA_V2)،
+ *   فيعمل يوم يطبّقه المسؤول، ويراه ولي الأمر والمساعد والأجهزة الأخرى.
  * - قبله: على جهاز المعلم (localStorage)، والتخمين القديم من الاسم إن لم يُختر شيء.
  * الاختبار: tests/unit/family-home/cards.test.ts
  */
-import { schemaFeatures } from '@/lib/schemaFeatures';
+import { isMissingSchemaError } from '@/lib/schemaErrors';
 import type { CardLevel } from '@/utils/studentCardHtml';
 
 const KEY = 'nur-rahman.cardLevel';
@@ -44,15 +45,19 @@ const classId = async (className: string): Promise<string | null> => {
   return (data as any)?.[0]?.id ?? null;
 };
 
+/** null: لم نسأل بعد. false: الجدول غير موجود في هذه القاعدة، فلا نسأل مرة أخرى */
+let tableReady: boolean | null = null;
+
 export async function loadCardLevel(className: string): Promise<{ level: CardLevel; explicit: boolean }> {
   let saved: number | null = null;
-  if (schemaFeatures.classSettings) {
+  if (tableReady !== false) {
     try {
       const id = await classId(className);
       if (id) {
         const supabase = await db();
-        const { data } = await (supabase.from('class_settings' as any) as any).select('card_level').eq('class_id', id).limit(1);
-        saved = data?.[0]?.card_level ?? null;
+        const { data, error } = await (supabase.from('class_settings' as any) as any).select('card_level').eq('class_id', id).limit(1);
+        if (error) { if (isMissingSchemaError(error)) tableReady = false; }
+        else { tableReady = true; saved = data?.[0]?.card_level ?? null; }
       }
     } catch (e) { console.warn('card level load failed', e); }
   }
@@ -61,9 +66,11 @@ export async function loadCardLevel(className: string): Promise<{ level: CardLev
 
 export async function saveCardLevel(className: string, level: CardLevel): Promise<void> {
   cardLevelStore.set(className, level);
-  if (!schemaFeatures.classSettings) return;
+  if (tableReady === false) return;
   try {
     const id = await classId(className);
-    if (id) await ((await db()).from('class_settings' as any) as any).upsert({ class_id: id, card_level: level === 'level2' ? 2 : 1 });
+    if (!id) return;
+    const { error } = await ((await db()).from('class_settings' as any) as any).upsert({ class_id: id, card_level: level === 'level2' ? 2 : 1 }, { onConflict: 'class_id' });
+    if (error && isMissingSchemaError(error)) tableReady = false;
   } catch (e) { console.warn('card level save failed', e); }
 }

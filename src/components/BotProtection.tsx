@@ -34,8 +34,8 @@ const BotProtection = ({ children }: { children: React.ReactNode }) => {
             <div className="absolute bottom-1/4 -right-20 w-80 h-80 bg-primary/10 rounded-full blur-[120px] animate-pulse delay-1000"></div>
 
             <motion.div
-                initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
                 className="relative z-10 max-w-lg w-full px-6"
             >
                 <div className="bg-card/40 backdrop-blur-3xl border border-white/10 shadow-2xl rounded-[3rem] p-12 text-center overflow-hidden relative">

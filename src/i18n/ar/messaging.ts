@@ -1,7 +1,7 @@
 // مركز الإرسال لأولياء الأمور: الحسابات، والتقارير، ورابط الدرس الخاص. docs/MESSAGES_CENTER.md
 // العربية هي المصدر: كل مفتاح يُضاف هنا أولاً، ثم في en و tr.
 const messaging = {
-  msgCenterTitle: 'مركز الإرسال',
+  msgCenterTitle: 'رسائل الأهل',
   msgCenterDesc: 'رسالة جاهزة لكل ولي أمر. اضغط "إرسال" فيفتح واتساب والرسالة مكتوبة.',
   msgTabAccounts: 'الحسابات',
   msgTabReports: 'التقارير',

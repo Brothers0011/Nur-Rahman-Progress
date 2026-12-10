@@ -267,8 +267,8 @@ const Dashboard = () => {
       return (
         <motion.main
           key="dashboard-main"
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.06 } }}
           transition={{ duration: 0.16, ease: 'easeOut' }}
           className={`flex-1 pt-[104px] md:pt-[124px] pb-24 lg:pb-12`}

@@ -660,8 +660,8 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
         return (
             <div className="container mx-auto px-4 max-w-6xl py-6">
                 <motion.div
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
                     transition={{ duration: 0.4 }}
                 >
                     <Button
@@ -675,8 +675,8 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
                 </motion.div>
 
                 <motion.div
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
                     transition={{ duration: 0.6 }}
                     className="mb-6 md:mb-8"
                 >
@@ -701,7 +701,7 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
                         className={`mb-6 p-4 rounded-lg border-l-4 ${message.type === 'success'
                             ? 'bg-green-50 border-green-500 text-green-800 dark:bg-green-900/20 dark:text-green-300'
                             : 'bg-red-50 border-red-500 text-red-800 dark:bg-red-900/20 dark:text-red-300'
-                            } animate-in slide-in-from-top-2`}
+                            }`}
                     >
                         <p className="font-medium">{message.text}</p>
                     </div>
@@ -711,8 +711,8 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Name Card */}
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
                         transition={{ duration: 0.2 }}
                     >
                         {renderSettingCard(
@@ -726,8 +726,8 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
 
                     {/* Username Card */}
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
                         transition={{ duration: 0.2 }}
                     >
                         {renderSettingCard(
@@ -741,8 +741,8 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
 
                     {/* Password Card */}
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
                         transition={{ duration: 0.2 }}
                     >
                         {renderSettingCard(
@@ -756,8 +756,8 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
 
                     {/* Classes Card */}
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
                         transition={{ duration: 0.2 }}
                     >
                         {renderSettingCard(
@@ -1041,8 +1041,8 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
         return (
             <div className="container mx-auto px-4 max-w-6xl py-6">
                 <motion.div
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
                     transition={{ duration: 0.4 }}
                 >
                     <Button
@@ -1056,8 +1056,8 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
                 </motion.div>
 
                 <motion.div
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
                     transition={{ duration: 0.6 }}
                     className="mb-8"
                 >
@@ -1082,7 +1082,7 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
                         className={`mb-6 p-4 rounded-lg border-l-4 ${message.type === 'success'
                             ? 'bg-green-50 border-green-500 text-green-800 dark:bg-green-900/20 dark:text-green-300'
                             : 'bg-red-50 border-red-500 text-red-800 dark:bg-red-900/20 dark:text-red-300'
-                            } animate-in slide-in-from-top-2`}
+                            }`}
                     >
                         <p className="font-medium">{message.text}</p>
                     </div>
@@ -1092,7 +1092,7 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {studentData && (
                         <>
-                            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
+                            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
                                 {renderReadOnlyCard(
                                     t('fullNameLabel'),
                                     t('yourFullName'),
@@ -1101,7 +1101,7 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
                                 )}
                             </motion.div>
 
-                            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
+                            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
                                 {renderReadOnlyCard(
                                     t('username'),
                                     t('loginUsername'),
@@ -1110,7 +1110,7 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
                                 )}
                             </motion.div>
 
-                            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
+                            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
                                 {renderReadOnlyCard(
                                     t('ageLabel'),
                                     t('yourAge'),
@@ -1119,7 +1119,7 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
                                 )}
                             </motion.div>
 
-                            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
+                            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
                                 {renderReadOnlyCard(
                                     t('classLabel'),
                                     t('yourClassDesc'),
@@ -1128,7 +1128,7 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
                                 )}
                             </motion.div>
 
-                            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
+                            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
                                 {renderReadOnlyCard(
                                     t('studentNumberLabel'),
                                     t('yourID'),
@@ -1141,8 +1141,8 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
 
                     {/* بطاقة كلمة المرور للطالب */}
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
                         transition={{ duration: 0.2 }}
                         className="h-full"
                     >
@@ -1256,8 +1256,8 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
         return (
             <div className="container mx-auto px-4 max-w-6xl py-6">
                 <motion.div
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
                     transition={{ duration: 0.4 }}
                 >
                     <Button
@@ -1271,8 +1271,8 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
                 </motion.div>
 
                 <motion.div
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
                     transition={{ duration: 0.6 }}
                     className="mb-8"
                 >
@@ -1297,7 +1297,7 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
                         className={`mb-6 p-4 rounded-lg border-l-4 ${message.type === 'success'
                             ? 'bg-green-50 border-green-500 text-green-800 dark:bg-green-900/20 dark:text-green-300'
                             : 'bg-red-50 border-red-500 text-red-800 dark:bg-red-900/20 dark:text-red-300'
-                            } animate-in slide-in-from-top-2`}
+                            }`}
                     >
                         <p className="font-medium">{message.text}</p>
                     </div>
@@ -1306,8 +1306,8 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
                 {/* قسم اختيار الابن */}
                 {students.length > 0 && (
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
                         transition={{ duration: 0.2 }}
                     >
                         <Card className="mb-6 bg-gradient-to-br from-card to-card/50 backdrop-blur-sm border-border/30 shadow-lg">
@@ -1378,8 +1378,8 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
                 {/* بطاقات بيانات ولي الأمر */}
                 <div className="mb-8">
                     <motion.h2
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
                         transition={{ duration: 0.2 }}
                         className="text-2xl font-bold text-foreground mb-4 flex items-center gap-2"
                     >
@@ -1389,7 +1389,7 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
                         {parentData && (
                             <>
-                                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
+                                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
                                     {renderReadOnlyCard(
                                         t('name'),
                                         t('yourFullName'),
@@ -1398,7 +1398,7 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
                                     )}
                                 </motion.div>
 
-                                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
+                                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
                                     {renderReadOnlyCard(
                                         t('username'),
                                         t('loginUsername'),
@@ -1408,7 +1408,7 @@ const SettingsComponent: React.FC<SettingsComponentProps> = ({ user: initialUser
                                 </motion.div>
 
                                 {/* بطاقة كلمة المرور الخاصة بولي الأمر */}
-                                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
+                                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
                                     <Card className="bg-gradient-to-br from-card to-card/50 backdrop-blur-sm border-border/30 shadow-lg hover:shadow-xl transition-all h-full">
                                         <CardContent className="p-6 h-full flex flex-col">
                                             <div className="flex items-center justify-between mb-4">

@@ -79,8 +79,8 @@ const ELearning = () => {
         <div className="container mx-auto px-4">
           {/* Hero Section */}
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
             className="text-center mb-16 space-y-4"
           >
@@ -102,8 +102,8 @@ const ELearning = () => {
               return (
                 <motion.div
                   key={system.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   transition={{ duration: 0.3 }}
                   whileHover={{ y: -10 }}
                   className="group"

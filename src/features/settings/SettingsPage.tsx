@@ -24,7 +24,7 @@ const SettingsPage = ({ user, onBack }: Props) => {
   if (user?.type === 'student') return <StudentSettings user={user} onBack={onBack} />;
   if (user?.type === 'parent') return <ParentSettings user={user} onBack={onBack} />;
   return (
-    <SettingsFrame description={t('settingsDescription')} onBack={onBack}>
+    <SettingsFrame onBack={onBack}>
       <EmptyState icon={Settings} title={t('noSettingsAvailable')} />
     </SettingsFrame>
   );

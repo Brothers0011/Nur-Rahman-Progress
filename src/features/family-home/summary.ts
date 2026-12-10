@@ -4,6 +4,7 @@
  * التحميل من القاعدة في load.ts. الاختبارات: tests/unit/family-home/summary.test.ts
  * الشرح: docs/PARENT_PAGE.md
  */
+import { currentSemesterOf, inSemester as inCurrentSemester } from '@/domain/points';
 import { describeRecitation, describeSuggestion, suggestNextStart, type RecitationLike } from '../../domain/recitation.ts';
 import { isRetryMark } from '../../domain/marks.ts';
 import { RASHIDI_PAGES, isRashidi, dueExamForTrack, completedJuz, type DueExam } from '../../domain/tracks.ts';
@@ -158,8 +159,9 @@ export interface SummaryRows {
 
 /** يبني ملخص كل ابن من صفوف الجداول. now للاختبارات. */
 export const buildChildSummaries = (children: Child[], rows: SummaryRows, now: Date = new Date()): ChildSummary[] => {
-  const current = (rows.semesters || []).find((s: any) => s.is_current) || null;
-  const inSemester = (row: any) => !current || !row.semester_id || row.semester_id === current.id;
+  // قاعدة المجموع نفسها في البطاقتين (src/domain/points.ts)
+  const current = currentSemesterOf(rows.semesters);
+  const inSemester = (row: any) => inCurrentSemester(row, current);
   const todayStr = now.toISOString().slice(0, 10);
   const weekAgo = now.getTime() - 7 * DAY;
 

@@ -371,8 +371,8 @@ const Courses = () => {
         <div className="container mx-auto px-4 relative z-10">
           {/* Header Section */}
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
             className="text-center mb-20 max-w-3xl mx-auto"
           >
@@ -437,8 +437,8 @@ const Courses = () => {
                   return (
                     <motion.div
                       key={`${selectedAge}-${selectedType}-${course.id}`}
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
                       transition={{ duration: 0.4 }}
                       whileHover={{ y: -10 }}
                       className="group relative h-full"
@@ -518,8 +518,8 @@ const Courses = () => {
 
           {/* Bottom CTA Section */}
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             viewport={{ once: true, margin: "-100px" }}
             className="relative rounded-[3rem] overflow-hidden bg-gradient-to-br from-primary/20 via-primary/10 to-transparent border border-primary/20 p-12 text-center"

@@ -72,3 +72,11 @@ export const reportSentText = (lessonId: number | string, studentNumber: number)
 };
 export const markReportSent = (lessonId: number | string, studentNumber: number, text: string) =>
   writeJson(`${REPORT_PREFIX}${lessonId}.${studentNumber}`, text);
+
+const PIGGY_PREFIX = 'halaqa.piggy.';
+/** الطلاب الذين وُضعت نقاطهم في الحصالة في هذا الدرس (علامة للمعلم على جهازه فقط) */
+export const loadPiggyDone = (lessonId: number | string): number[] => {
+  const v = readJson(PIGGY_PREFIX + lessonId);
+  return Array.isArray(v) ? v.filter((n): n is number => typeof n === 'number') : [];
+};
+export const savePiggyDone = (lessonId: number | string, numbers: number[]) => writeJson(PIGGY_PREFIX + lessonId, numbers);

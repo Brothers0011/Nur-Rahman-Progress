@@ -7,7 +7,7 @@
  * - ملف الطالب: ?section=student&id=<رقم الطالب>
  * - السجل: ?section=lessons-log
  * - المزيد: ?section=more
- * - الحلقة: ?section=halaqa&lesson=<رقم الدرس>[&student=<رقم الطالب للتسميع الفردي>]
+ * - الحلقة: ?section=halaqa&lesson=<رقم الدرس>[&student=<رقم الطالب للتسميع الفردي>][&view=lesson لواجب الدرس]
  */
 import { useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -19,6 +19,8 @@ export type TeacherTab = (typeof TEACHER_TABS)[number];
 export const TAB_OF_SECTION: Record<string, TeacherTab> = {
   'my-students': 'my-students',
   student: 'my-students',
+  // الإحصائيات تخص الطلاب: تُفتح من "طلابي" ويبقى تبويبه مضيئاً
+  stats: 'my-students',
   'lessons-log': 'lessons-log',
   more: 'more',
 };
@@ -38,7 +40,7 @@ export const useTeacherNav = () => {
   return {
     go,
     today: () => go(null),
-    halaqa: (lessonId: number, student?: number | null) => go('halaqa', { lesson: lessonId, student }),
+    halaqa: (lessonId: number, student?: number | null, view?: 'lesson' | null) => go('halaqa', { lesson: lessonId, student, view }),
     student: (studentNumber: number) => go('student', { id: studentNumber }),
   };
 };

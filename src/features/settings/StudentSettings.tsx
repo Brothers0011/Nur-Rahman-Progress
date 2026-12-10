@@ -35,7 +35,7 @@ export const StudentSettings = ({ user, onBack }: { user: any; onBack: () => voi
   const age = ageOf(s?.birth_year);
 
   return (
-    <SettingsFrame description={t('viewYourAccountInfo')} onBack={onBack}>
+    <SettingsFrame onBack={onBack}>
       {failed && <ErrorState title={t('setLoadError')} onRetry={load} />}
       <SettingsSection title={t('setYourAccount')} icon={UserRound} testId="settings-account">
         <InfoRow icon={UserRound} label={t('fullNameLabel')} value={s ? `${s.first_name || ''} ${s.last_name || ''}`.trim() : user.name} />

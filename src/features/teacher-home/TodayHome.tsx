@@ -4,7 +4,7 @@
  * وتحتها ما يحتاجه يوم الحلقة: تسميع فردي، والأستاذ المساعد. والمساعد يرى هذه الشاشة وحدها.
  */
 import { useCallback, useEffect, useState } from 'react';
-import { BookOpenCheck, CheckCircle2, Loader2, Play, QrCode, StepForward, UserRound, Users } from 'lucide-react';
+import { BookOpenCheck, CheckCircle2, ClipboardCheck, Loader2, Play, QrCode, StepForward, UserRound, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { EmptyState, ErrorState, PageHeader } from '@/components/app';
@@ -12,7 +12,8 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/hooks/useAuth';
 import { useFormat, useT } from '@/hooks/useLanguage';
 import { useSemesters } from '@/hooks/useSemesters';
-import { isHelperUsername } from '@/utils/assistantAccess';
+import { helperUsernameFor, isHelperUsername } from '@/utils/assistantAccess';
+import { expireYesterdaysHelperLink } from '@/utils/helperRotation';
 import { IndividualPicker } from '@/features/teacher-session/IndividualPicker';
 import AssistantAccessDialog from '@/components/AssistantAccessDialog';
 import { notifiedAt } from '@/features/teacher-session/storage';
@@ -52,12 +53,18 @@ export const TodayHome = () => {
     load();
   }, [load]);
 
+  // رابط المساعد ينتهي مع نهاية يوم الحلقة: أول فتح في يوم جديد يغيّر كلمة المرور فيتوقف رابط الأمس
+  useEffect(() => {
+    if (isHelper || !user?.username || classNames.length === 0) return;
+    expireYesterdaysHelperLink(helperUsernameFor(user.username), classNames);
+  }, [isHelper, user?.username, classNames]);
+
   /** يفتح درس اليوم للحلقة (أو ينشئه)، ثم شاشة الحلقة. student للتسميع الفردي */
-  const start = async (className: string, student: number | null = null) => {
+  const start = async (className: string, student: number | null = null, view: 'lesson' | null = null) => {
     setStarting(className);
     try {
       const lesson = await findOrCreateTodayLesson(className, selectedSemesterId);
-      nav.halaqa(lesson.id, student);
+      nav.halaqa(lesson.id, student, view);
     } catch (e) {
       toast({
         title: t('todayStartError'),
@@ -76,7 +83,7 @@ export const TodayHome = () => {
         as="h1"
         icon={BookOpenCheck}
         title={name ? t('todayHello', { name }) : t('todayTitle')}
-        description={`${fmt.date(new Date(), 'long')} · ${t('todayHint')}`}
+        description={fmt.date(new Date(), 'long')}
       />
 
       {error ? (
@@ -85,20 +92,27 @@ export const TodayHome = () => {
         // هيكل بطاقات بنفس شكلها أثناء التحميل: الصفحة لا تقفز عند وصول البيانات
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3" role="status" aria-label={t('loading')}>
           {[0, 1, 2].map(i => (
-            <div key={i} className="flex flex-col gap-3 rounded-card border border-border/80 bg-surface-2 p-4 shadow-paper">
+            <div key={i} className="flex flex-col">
+            <div className={cn('flex flex-col gap-3 rounded-card border border-border/80 bg-surface-2 p-4 shadow-paper', !isHelper && 'rounded-b-none')}>
               <div className="flex items-center gap-3">
-                <div className="flex-1 space-y-2">
-                  <div className="h-5 w-2/3 animate-pulse rounded-md bg-muted" />
-                  <div className="h-4 w-20 animate-pulse rounded-full bg-muted" />
+                <div className="flex h-[52px] flex-1 flex-col justify-center gap-1.5">
+                  <div className="h-[22px] w-2/3 animate-pulse rounded-md bg-muted" />
+                  <div className="h-[22px] w-20 animate-pulse rounded-full bg-muted" />
                 </div>
                 <div className="h-11 w-20 animate-pulse rounded-full bg-muted" />
               </div>
               <div className="grid grid-cols-3 gap-2">
                 {[0, 1, 2].map(j => (
-                  <div key={j} className="h-[60px] animate-pulse rounded-xl bg-muted/70" />
+                  <div key={j} className="h-[62px] animate-pulse rounded-xl bg-muted/70" />
                 ))}
               </div>
-              <div className="h-1.5 animate-pulse rounded-full bg-muted" />
+              <div className="flex items-center gap-3">
+                <div className="h-1.5 flex-1 animate-pulse rounded-full bg-muted" />
+                <div className="h-[18px] w-10 animate-pulse rounded bg-muted/70" />
+              </div>
+            </div>
+            {/* نفس شريط "واجب الدرس" حتى لا تقفز البطاقة عند وصول البيانات */}
+            {!isHelper && <div className="-mt-px h-11 rounded-b-card border border-t-0 border-border/80 bg-background/40" />}
             </div>
           ))}
         </div>
@@ -120,18 +134,19 @@ export const TodayHome = () => {
             ];
             // البطاقة كلها زر واحد: ضغطة تفتح درس اليوم (أو تنشئه)، والمعلومات كلها ظاهرة بلا أزرار إضافية
             return (
+              <div key={p.className} className="flex h-full flex-col">
               <button
-                key={p.className}
                 type="button"
                 disabled={!!starting}
                 onClick={() => start(p.className)}
                 aria-label={`${actionLabel}: ${p.className}`}
                 data-testid="today-class"
                 className={cn(
-                  'group relative flex w-full flex-col gap-3 overflow-hidden rounded-card border border-border/80 bg-surface-2 p-4 text-start shadow-paper',
+                  'group relative flex w-full flex-1 flex-col gap-3 overflow-hidden rounded-card border border-border/80 bg-surface-2 p-4 text-start shadow-paper',
                   'transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-e2 active:translate-y-0 active:scale-[0.99]',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-wait',
                   !!starting && !busy && 'opacity-60',
+                  !isHelper && 'rounded-b-none',
                 )}
               >
                 {/* شريط الحالة على طرف البطاقة */}
@@ -142,7 +157,7 @@ export const TodayHome = () => {
                     status === 'ended' ? 'bg-success' : status === 'live' ? 'bg-primary' : 'bg-border',
                   )}
                 />
-                <div className="flex items-center gap-3">
+                <div className="flex min-h-[52px] items-center gap-3">
                   <div className="min-w-0 flex-1">
                     <h2 className="truncate font-display text-h3 font-bold text-foreground">{p.className}</h2>
                     <span
@@ -183,7 +198,7 @@ export const TodayHome = () => {
 
                 <dl className="grid grid-cols-3 gap-2">
                   {stats.map(st => (
-                    <div key={st.label} className="rounded-xl border border-border/60 bg-background/50 px-2 py-2 text-center">
+                    <div key={st.label} className="flex h-[62px] flex-col items-center justify-center rounded-xl border border-border/60 bg-background/50 px-2 text-center">
                       <dd className="font-display text-h3 font-extrabold tabular-nums text-foreground">{st.value}</dd>
                       <dt className="text-meta text-muted-foreground">{st.label}</dt>
                     </div>
@@ -207,6 +222,20 @@ export const TodayHome = () => {
                   <span className="shrink-0 text-meta font-semibold tabular-nums text-muted-foreground">{t('todayCompletion', { n: fmt.number(pct) })}</span>
                 </div>
               </button>
+              {/* واجب الدرس في شاشة مستقلة: شريط صغير ملتصق بأسفل البطاقة */}
+              {!isHelper && (
+                <button
+                  type="button"
+                  disabled={!!starting}
+                  onClick={() => start(p.className, null, 'lesson')}
+                  data-testid="today-lesson-homework"
+                  className="-mt-px flex h-11 w-full items-center justify-center gap-2 rounded-b-card border border-t-0 border-border/80 bg-background/40 text-label font-semibold text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary disabled:opacity-60"
+                >
+                  <ClipboardCheck className="h-4 w-4" aria-hidden />
+                  {t('todayLessonHomework')}
+                </button>
+              )}
+              </div>
             );
           })}
         </div>

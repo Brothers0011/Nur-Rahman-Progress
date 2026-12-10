@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Moon, Sun, Globe, Bell, Megaphone, CheckCircle2, Clock, Trash2, House } from 'lucide-react';
+import { Moon, Sun, Globe, Bell, Megaphone, CheckCircle2, Clock, Trash2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import MobileBottomNav from '@/components/MobileBottomNav';
@@ -33,15 +33,6 @@ const Navbar = ({ systemTabs }: { systemTabs?: SystemTab[] } = {}) => {
   const { user } = useAuth();
   const { notifications, unreadCount, markAsRead, markAllAsRead, clearAll, enableNotifications } = useNotifications();
   const location = useLocation();
-  // داخل النظام الإلكتروني: زر صغير واضح في طرف الشريط للعودة إلى الموقع
-  const inSystem = location.pathname.startsWith('/dashboard');
-  const exitLabel: Record<string, { short: string; long: string }> = {
-    Ar: { short: 'الموقع', long: 'العودة إلى الموقع' },
-    En: { short: 'Website', long: 'Back to website' },
-    Tr: { short: 'Site', long: 'Siteye dön' },
-    De: { short: 'Website', long: 'Zur Website' },
-    Ru: { short: 'Сайт', long: 'Вернуться на сайт' },
-  };
   const { theme, toggleTheme } = useTheme();
   const [isLanguageMenuOpen, setIsLanguageMenuOpen] = useState(false);
   const languageMenuRef = useRef<HTMLDivElement>(null);
@@ -110,7 +101,7 @@ const Navbar = ({ systemTabs }: { systemTabs?: SystemTab[] } = {}) => {
         <div className="flex items-center justify-between w-full gap-2">
           {/* Logo Area */}
           <div className="flex items-center shrink-0 lg:min-w-[220px]">
-            <div className="flex items-center animate-fade-in transition-transform duration-500">
+            <div className="flex items-center">
               <Link to="/" className="flex items-center gap-1 md:gap-1.5">
                 <img
                   src={logo}
@@ -119,7 +110,7 @@ const Navbar = ({ systemTabs }: { systemTabs?: SystemTab[] } = {}) => {
                   height="120"
                   className="w-[63px] h-[63px] md:w-[82px] md:h-[82px] object-contain -my-3 md:-my-4 translate-y-0.5 md:translate-y-0"
                 />
-                <span className={`font-bold font-ibm logo-color transition-all duration-500 whitespace-nowrap ${language === 'Ar' ? 'text-sm sm:text-lg md:text-2xl' : 'text-xs sm:text-base md:text-xl'}`}>
+                <span className={`font-bold font-ibm logo-color whitespace-nowrap ${language === 'Ar' ? 'text-sm sm:text-lg md:text-2xl' : 'text-xs sm:text-base md:text-xl'}`}>
                   {t('companyName')}
                 </span>
               </Link>
@@ -163,13 +154,12 @@ const Navbar = ({ systemTabs }: { systemTabs?: SystemTab[] } = {}) => {
             </div>
           ) : (
           <div className="hidden lg:flex flex-1 items-center justify-center gap-4 xl:gap-7 rtl:space-x-reverse transition-language px-4">
-            {navItems.map((item, index) => (
+            {navItems.map(item => (
               <Link
                 key={item.key}
                 to={item.href}
                 className={`${isActive(item.href) ? 'text-primary' : 'text-foreground hover:text-primary'
-                  } transition-colors duration-200 animate-fade-in transition-language whitespace-nowrap text-sm xl:text-base font-medium${item.key === 'jumaa' && !isActive(item.href) ? ' jumaa-glow-link' : ''}`}
-                style={{ animationDelay: `${index * 100 + 200}ms` }}
+                  } transition-colors duration-200 whitespace-nowrap text-sm xl:text-base font-medium${item.key === 'jumaa' && !isActive(item.href) ? ' jumaa-glow-link' : ''}`}
               >
                 {t(item.key)}
               </Link>
@@ -343,18 +333,6 @@ const Navbar = ({ systemTabs }: { systemTabs?: SystemTab[] } = {}) => {
               </PopoverContent>
             </Popover>
 
-            {inSystem && (
-              <Link
-                to="/"
-                title={(exitLabel[language] || exitLabel.Ar).long}
-                aria-label={(exitLabel[language] || exitLabel.Ar).long}
-                className="ms-1 inline-flex h-[34px] md:h-10 shrink-0 items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 md:px-3.5 text-xs md:text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
-                data-testid="exit-system"
-              >
-                <House className="h-4 w-4" aria-hidden />
-                <span className="hidden min-[400px]:inline">{(exitLabel[language] || exitLabel.Ar).short}</span>
-              </Link>
-            )}
           </div>
         </div>
 

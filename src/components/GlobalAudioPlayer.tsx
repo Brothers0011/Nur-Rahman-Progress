@@ -93,9 +93,9 @@ export const GlobalAudioPlayer: React.FC = () => {
     <AnimatePresence>
       {activeTrack && (
         <motion.div
-          initial={{ y: 120, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 120, opacity: 0 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
           transition={{ type: 'spring', damping: 25, stiffness: 200 }}
           className="fixed bottom-[calc(var(--nr-bottom-nav-h,0px)+0.75rem)] sm:bottom-[calc(var(--nr-bottom-nav-h,0px)+1rem)] left-3 right-3 sm:left-6 sm:right-6 md:left-8 md:right-8 z-[100] max-w-5xl mx-auto"
         >

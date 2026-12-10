@@ -3,10 +3,11 @@
  *
  * المعايير قابلة للتعديل كلها (طلب المعلم 2026-12-09: "automated, efficient and customizable"):
  * اسم المعيار، وظهوره، وهل يُعطى للحاضر تلقائياً، ودرجاته بأسمائها ونقاطها، وإضافة معيار أو حذفه.
- * تُحفظ على جهاز المعلم حتى يُطبَّق class_settings من م5.
+ * تُحفظ في القاعدة (class_settings) إن طبّق المسؤول 0002 و0013، وإلا على جهاز المعلم (classSettings.ts).
+ * سطر صغير أعلى النافذة يقول أين حُفظت، حتى يعرف المعلم هل يراها المساعد.
  */
 import { useState } from 'react';
-import { ChevronDown, ListChecks, Plus, RotateCcw, Sparkles, Star, Trash2, X } from 'lucide-react';
+import { ChevronDown, Cloud, ListChecks, Plus, RotateCcw, Smartphone, Sparkles, Star, Trash2, X } from 'lucide-react';
 import { AppDialog, Segmented, useConfirm } from '@/components/app';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -31,6 +32,7 @@ import {
 import { CRITERION_LABEL_KEY, LEVEL_LABEL_KEY, criterionLabel, levelLabel } from './criteriaLabels';
 import { inputCls } from './EntryFields';
 import type { Mark } from './model';
+import { flushClassSettings, type SettingsSource } from './classSettings';
 
 interface Props {
   open: boolean;
@@ -44,11 +46,13 @@ interface Props {
   onCriteria: (next: CriterionDef[]) => void;
   /** المعايير الافتراضية لزر "رجوع إلى الافتراضي" */
   defaults: () => CriterionDef[];
+  /** أين تُحفظ: في الموقع لكل الأجهزة، أو على هذا الجهاز فقط */
+  source?: SettingsSource;
 }
 
 const num = (v: string) => Math.max(0, parseInt(v) || 0);
 
-export const HalaqaSettings = ({ open, onOpenChange, className, automation, onAutomation, pointsMap, onPointsMap, criteria, onCriteria, defaults }: Props) => {
+export const HalaqaSettings = ({ open, onOpenChange, className, automation, onAutomation, pointsMap, onPointsMap, criteria, onCriteria, defaults, source }: Props) => {
   const t = useT();
   const { t: tAny } = useLanguage();
   const [confirm, confirmDialog] = useConfirm();
@@ -83,12 +87,27 @@ export const HalaqaSettings = ({ open, onOpenChange, className, automation, onAu
   return (
     <AppDialog
       open={open}
-      onOpenChange={onOpenChange}
+      onOpenChange={o => {
+        if (!o) flushClassSettings();
+        onOpenChange(o);
+      }}
       title={t('halaqaSettings')}
-      description={className}
+      description={
+        <span className="inline-flex items-center gap-1.5" data-testid="settings-source" data-source={source}>
+          {className}
+          {source && (
+            <span title={source === 'db' ? t('settingsSavedSite') : t('settingsSavedDevice')} className={source === 'db' ? 'text-primary' : 'text-muted-foreground'}>
+              {source === 'db' ? <Cloud className="h-4 w-4" aria-label={t('settingsSavedSite')} /> : <Smartphone className="h-4 w-4" aria-label={t('settingsSavedDevice')} />}
+            </span>
+          )}
+        </span>
+      }
       size="lg"
       footer={
-        <Button className="h-11 sm:min-w-32" onClick={() => onOpenChange(false)}>
+        <Button className="h-11 sm:min-w-32" onClick={() => {
+          flushClassSettings();
+          onOpenChange(false);
+        }}>
           {t('settingsDone')}
         </Button>
       }
@@ -110,7 +129,6 @@ export const HalaqaSettings = ({ open, onOpenChange, className, automation, onAu
 
         {tab === 'auto' && (
         <section className="space-y-2">
-          <p className="rounded-control bg-primary/5 px-3 py-2 text-meta text-muted-foreground">{t('automationHint')}</p>
           <label className={autoRow}>
             <span>{t('autoHomework')}</span>
             <Switch checked={automation.autoHomework} onCheckedChange={v => onAutomation({ ...automation, autoHomework: v })} />
@@ -153,7 +171,6 @@ export const HalaqaSettings = ({ open, onOpenChange, className, automation, onAu
 
         {tab === 'criteria' && (
         <section className="space-y-2" data-testid="criteria-settings">
-          <p className="rounded-control bg-primary/5 px-3 py-2 text-meta text-muted-foreground">{t('criteriaHint')}</p>
           {criteria.map(c => {
             const label = criterionLabel(t, c);
             const warn = warnings.filter(w => w.id === c.id);

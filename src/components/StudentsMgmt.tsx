@@ -1160,8 +1160,8 @@ const StudentsMgmt = () => {
                   {filteredArchivedStudents.map((student: any) => (
                     <motion.div
                       layout
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
                       key={student.id}
                       className="p-4 bg-white/5 border border-white/10 rounded-2xl space-y-4"
                     >

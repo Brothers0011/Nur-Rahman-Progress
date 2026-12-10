@@ -1,9 +1,9 @@
 /**
  * رأس شاشة الحلقة: صغير وثابت تحت الشريط العلوي.
  * فيه الرجوع، واسم الحلقة وتاريخها، وتقدم اليوم، وما يُستعمل كل درس ("الباقون حاضرون"، "إخفاء من سمّع"، "إنهاء الحلقة").
- * والأدوات النادرة (إظهار الخانات، ونقاط لكل الحاضرين، وبطاقات PDF، والتحديث، والإعدادات) في قائمة "المزيد" (خ4).
+ * والأدوات النادرة (إظهار الخانات، ونقاط لكل الحاضرين، ونقاط الحلقة للحصالات، وبطاقات PDF، والتحديث، والإعدادات) في قائمة "المزيد" (خ4).
  */
-import { ArrowLeft, BellRing, Send, EyeOff, FileText, MoreVertical, RefreshCw, Settings2, Trash2, Users } from 'lucide-react';
+import { ArrowLeft, BellRing, BookOpenCheck, Send, EyeOff, FileText, MoreVertical, PiggyBank, RefreshCw, Settings2, Trash2, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -44,8 +44,12 @@ interface Props {
   /** حذف درس اليوم (لا يظهر للأستاذ المساعد) */
   onDelete?: () => void;
   onEnd: () => void;
+  /** شاشة واجب الدرس المستقلة (لدرس التفسير أو غيره) */
+  onOpenLesson?: () => void;
   /** التسميع الفردي: رابط الدرس الخاص لولي الأمر (مركز الإرسال) */
   onSendLessonLink?: () => void;
+  /** نقاط كل الطلاب في هذا الدرس (للحصالات) */
+  onShowPoints?: () => void;
 }
 
 export const HalaqaHeader = (p: Props) => {
@@ -82,6 +86,18 @@ export const HalaqaHeader = (p: Props) => {
             )}
           </p>
         </div>
+        {/* إنهاء الحلقة في سطر العنوان نفسه وبارتفاع زر "المزيد" */}
+        {!p.isIndividual && (
+          <Button
+            variant={p.notified ? 'secondary' : 'primary'}
+            className="h-11 shrink-0 gap-1.5 px-3 sm:px-4"
+            onClick={p.onEnd}
+            data-testid="end-halaqa"
+          >
+            <BellRing aria-hidden />
+            <span className="max-w-[5.5rem] truncate sm:max-w-none">{p.notified ? t('hqEndedResend') : t('hqEnd')}</span>
+          </Button>
+        )}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="secondary" size="icon-lg" aria-label={t('hqMore')}>
@@ -117,6 +133,18 @@ export const HalaqaHeader = (p: Props) => {
                 )}
                 <DropdownMenuSeparator />
               </>
+            )}
+            {p.onShowPoints && (
+              <DropdownMenuItem className={menuItem} onSelect={p.onShowPoints} data-testid="open-session-points">
+                <PiggyBank className="h-4 w-4" aria-hidden />
+                {t('spMenu')}
+              </DropdownMenuItem>
+            )}
+            {p.onOpenLesson && (
+              <DropdownMenuItem className={menuItem} onSelect={p.onOpenLesson} data-testid="open-lesson-homework">
+                <BookOpenCheck className="h-4 w-4" aria-hidden />
+                {t('hqOpenLesson')}
+              </DropdownMenuItem>
             )}
             <DropdownMenuItem className={menuItem} onSelect={p.onSync} disabled={p.syncing}>
               <RefreshCw className={p.syncing ? 'h-4 w-4 animate-spin' : 'h-4 w-4'} aria-hidden />
@@ -178,15 +206,6 @@ export const HalaqaHeader = (p: Props) => {
           >
             <EyeOff aria-hidden />
             <span className="hidden sm:inline">{t('hqHideDone')}</span>
-          </Button>
-          <Button
-            variant={p.notified ? 'secondary' : 'primary'}
-            className="ms-auto h-11 shrink-0 px-3"
-            onClick={p.onEnd}
-            data-testid="end-halaqa"
-          >
-            <BellRing aria-hidden />
-            {p.notified ? t('hqEndedResend') : t('hqEnd')}
           </Button>
         </div>
       )}

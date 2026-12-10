@@ -464,8 +464,8 @@ const Radio = () => {
             <main className="flex-1 pt-24 pb-12">
                 <div className="container mx-auto px-4 max-w-5xl">
                     <motion.div
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
                         transition={{ duration: 0.6 }}
                         className="text-center mb-12"
                     >
@@ -482,8 +482,8 @@ const Radio = () => {
 
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                         <motion.div
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            animate={{ opacity: 1, scale: 1 }}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
                             transition={{ duration: 0.5 }}
                             className="lg:col-span-2"
                         >
@@ -494,9 +494,9 @@ const Radio = () => {
                                             {currentRadioId ? (
                                                 <motion.div
                                                     key={`radio-${currentRadioId}`}
-                                                    initial={{ opacity: 0, y: 20 }}
-                                                    animate={{ opacity: 1, y: 0 }}
-                                                    exit={{ opacity: 0, y: -20 }}
+                                                    initial={{ opacity: 0 }}
+                                                    animate={{ opacity: 1 }}
+                                                    exit={{ opacity: 0 }}
                                                     transition={{ duration: 0.3 }}
                                                     className="w-full"
                                                 >
@@ -526,9 +526,9 @@ const Radio = () => {
                                             ) : currentReciterId && currentSurahId ? (
                                                 <motion.div
                                                     key={`${currentReciterId}-${currentSurahId}`}
-                                                    initial={{ opacity: 0, y: 20 }}
-                                                    animate={{ opacity: 1, y: 0 }}
-                                                    exit={{ opacity: 0, y: -20 }}
+                                                    initial={{ opacity: 0 }}
+                                                    animate={{ opacity: 1 }}
+                                                    exit={{ opacity: 0 }}
                                                     transition={{ duration: 0.3 }}
                                                     className="w-full"
                                                 >
@@ -772,8 +772,8 @@ const Radio = () => {
                         </motion.div>
 
                         <motion.div
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
                             transition={{ duration: 0.5, delay: 0.2 }}
                             className="space-y-4"
                         >

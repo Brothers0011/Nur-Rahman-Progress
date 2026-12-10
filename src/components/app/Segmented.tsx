@@ -24,6 +24,8 @@ export interface SegmentedProps<V extends string> {
   className?: string;
   /** عدد الأعمدة إن كثرت الخيارات فتلتف على سطرين. الافتراضي: كل الخيارات في سطر */
   columns?: number;
+  /** أعمدة تختلف حسب الشاشة بأصناف Tailwind (مثل "grid-cols-3 sm:grid-cols-5")، بدل columns */
+  columnsClassName?: string;
 }
 
 const SELECTED: Record<SegmentTone, string> = {
@@ -44,6 +46,7 @@ export function Segmented<V extends string>({
   disabled,
   className,
   columns,
+  columnsClassName,
 }: SegmentedProps<V>) {
   return (
     <div
@@ -52,9 +55,10 @@ export function Segmented<V extends string>({
       className={cn(
         'gap-1 rounded-control border border-border bg-surface-2 p-1',
         fullWidth ? 'grid' : 'inline-grid',
+        columnsClassName,
         className,
       )}
-      style={{ gridTemplateColumns: `repeat(${columns ?? options.length}, minmax(0, 1fr))` }}
+      style={columnsClassName ? undefined : { gridTemplateColumns: `repeat(${columns ?? options.length}, minmax(0, 1fr))` }}
     >
       {options.map(o => {
         const selected = o.value === value;

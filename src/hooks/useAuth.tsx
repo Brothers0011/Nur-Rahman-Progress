@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { isHelperUsername } from '@/utils/assistantAccess';
+import { endOfDay, isHelperUsername } from '@/utils/assistantAccess';
 import { supabase } from '@/integrations/supabase/client';
 
 export interface User {
@@ -64,6 +64,13 @@ const STORAGE_KEY_PREFIX = 'auth_user_';
 const ACTIVE_TYPE_KEY = 'auth_active_type';
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 const TWELVE_MONTHS_MS = 365 * 24 * 60 * 60 * 1000;
+/** نهاية جلسة الأستاذ المساعد (منتصف ليلة يوم دخوله). جلسة Supabase تتجدد وحدها، فنتحقق من هذا عند كل استعادة */
+const HELPER_UNTIL_KEY = 'auth_helper_until';
+const helperSessionOver = (u: { username?: string | null } | null) => {
+  if (!u || !isHelperUsername(u.username)) return false;
+  const until = Number(localStorage.getItem(HELPER_UNTIL_KEY) || 0);
+  return !until || Date.now() > until;
+};
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
@@ -104,7 +111,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   // Save session to storage
   const saveSession = (userData: User, rememberMe: boolean) => {
     try {
-      const expiresAt = Date.now() + (rememberMe ? TWELVE_MONTHS_MS : ONE_DAY_MS);
+      // الأستاذ المساعد: تنتهي جلسته في منتصف الليل، مع نهاية يوم الحلقة (قرار المعلم 2026-12-06)
+      const helper = isHelperUsername(userData.username);
+      const expiresAt = helper ? Number(localStorage.getItem(HELPER_UNTIL_KEY) || 0) || endOfDay() : Date.now() + (rememberMe ? TWELVE_MONTHS_MS : ONE_DAY_MS);
       const session: StoredSession = { user: withoutSecrets(userData), expiresAt };
       localStorage.setItem(`${STORAGE_KEY_PREFIX}${userData.type}`, JSON.stringify(session));
     } catch (e) {
@@ -175,6 +184,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         }
       }
 
+      // جلسة المساعد تنتهي مع نهاية يوم الحلقة، ولو بقيت جلسة Supabase صالحة
+      if (helperSessionOver(foundUser)) {
+        localStorage.removeItem(HELPER_UNTIL_KEY);
+        await supabase.auth.signOut().catch(() => undefined);
+        return { foundUser: null, savedActiveType: null };
+      }
       return { foundUser, savedActiveType };
     };
 
@@ -317,6 +332,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
         setUser(userData);
         setActiveUserTypeState(userType);
+        if (isHelperUsername(userData.username)) localStorage.setItem(HELPER_UNTIL_KEY, String(endOfDay()));
         saveSession(userData, rememberMe);
         localStorage.setItem(ACTIVE_TYPE_KEY, userType);
 
@@ -332,6 +348,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
       setUser(userData);
       setActiveUserTypeState(userType);
+      if (isHelperUsername(userData.username)) localStorage.setItem(HELPER_UNTIL_KEY, String(endOfDay()));
       saveSession(userData, rememberMe);
       localStorage.setItem(ACTIVE_TYPE_KEY, userType);
 

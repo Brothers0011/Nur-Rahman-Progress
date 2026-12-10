@@ -633,7 +633,7 @@ export const JumaaSermonsMgmt: React.FC = () => {
                   <motion.div
                     key={sermon.id}
                     initial={false}
-                    animate={{ opacity: 1, y: 0 }}
+                    animate={{ opacity: 1 }}
                     transition={{ duration: 0.15 }}
                     className="bg-card/80 backdrop-blur-sm border border-border/30 hover:border-primary/40 rounded-xl overflow-hidden transition-all duration-200 shadow-sm hover:shadow-md"
                   >
@@ -781,7 +781,7 @@ export const JumaaSermonsMgmt: React.FC = () => {
                   <motion.div
                     key={speaker.id}
                     initial={false}
-                    animate={{ opacity: 1, y: 0 }}
+                    animate={{ opacity: 1 }}
                     transition={{ duration: 0.15 }}
                     className="flex justify-between items-center bg-muted/20 border border-border/20 rounded-xl p-3.5 hover:border-primary/30 transition-all text-start"
                   >

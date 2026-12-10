@@ -12,6 +12,9 @@ import { CARD_HEIGHT, CARD_WIDTH, ensureCardFont, fitStudentCardHtml, type CardL
 import type { Child } from '@/features/family-home/summary';
 import { buildCardData, renderCardCanvas } from './todayCard';
 import { loadCardLevel } from './cardLevel';
+import { semesterTotal } from '@/domain/points';
+import { loadClassSettings } from '@/features/teacher-session/classSettings';
+import { activeCriteria, reasonOf } from '@/features/teacher-session/criteria';
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- جداول بلا أنواع مولدة */
 
@@ -40,20 +43,34 @@ export const TodayCardDialog: React.FC<Props> = ({ open, onOpenChange, child, le
       setFailed(false);
       setData(null);
       try {
-        const [lessonRes, recRes, ptsRes, lvl] = await Promise.all([
+        const [lessonRes, recRes, ptsRes, lvl, semRes, cls] = await Promise.all([
           supabase.from('attendance_lessons').select('*').eq('id', lessonId as any).limit(1),
           supabase.from('recitations').select('*').eq('lesson_id', lessonId as any).eq('student_number', child.student_number),
-          (supabase.from('student_points' as any) as any).select('points, reason, created_at').eq('student_number', child.student_number),
+          (supabase.from('student_points' as any) as any).select('points, reason, created_at, semester_id').eq('student_number', child.student_number),
           loadCardLevel(child.class_name),
+          (supabase.from('semesters' as any) as any).select('id, is_current'),
+          // معايير الحلقة كما ضبطها المعلم، إن كانت محفوظة في القاعدة (classSettings.ts)
+          loadClassSettings(child.class_name, false),
           ensureCardFont(),
         ]);
         if (lessonRes.error || recRes.error || ptsRes.error) throw lessonRes.error || recRes.error || ptsRes.error;
         const rows = (ptsRes.data || []).map((p: any) => ({ points: Number(p.points) || 0, reason: p.reason, created_at: p.created_at }));
-        const total = rows.reduce((a: number, r: { points: number }) => a + r.points, 0);
+        // المجموع نفسه الذي في صفحة ولي الأمر: الفصل الحالي (src/domain/points.ts)
+        const total = semesterTotal(ptsRes.data || [], semRes.error ? null : semRes.data);
         const name = `${child.first_name} ${child.last_name}`.trim();
         if (!alive) return;
         setLevel(lvl.level);
-        setData(buildCardData((lessonRes.data || [])[0] || { class_name: child.class_name }, name, recRes.data || [], homework, rows, total));
+        setData(
+          buildCardData(
+            (lessonRes.data || [])[0] || { class_name: child.class_name },
+            name,
+            recRes.data || [],
+            homework,
+            rows,
+            total,
+            cls.source === 'db' ? activeCriteria(cls.settings.criteria).map(reasonOf) : undefined,
+          ),
+        );
       } catch (e) {
         console.error('today card failed', e);
         if (alive) setFailed(true);
@@ -107,7 +124,6 @@ export const TodayCardDialog: React.FC<Props> = ({ open, onOpenChange, child, le
       onOpenChange={onOpenChange}
       icon={IdCard}
       title={t('familyTodayCard')}
-      description={t('familyTodayCardHint')}
       footer={data && (
         <div className="grid w-full grid-cols-2 gap-2">
           <Button onClick={share} disabled={busy} className="min-h-11" data-testid="share-card">

@@ -38,7 +38,6 @@ export const IndividualReport = React.forwardRef<HTMLDivElement, Props>(
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="min-w-0">
             <h2 className="font-display text-h3 font-bold text-foreground">{t('irTitle')}</h2>
-            <p className="text-meta text-muted-foreground">{t('irHint', { name })}</p>
           </div>
           {state === 'sent' && (
             <span data-testid="report-sent">

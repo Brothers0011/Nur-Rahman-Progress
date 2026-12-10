@@ -12,27 +12,16 @@ import { useT } from '@/hooks/useLanguage';
 import { cn } from '@/lib/utils';
 
 export const SettingsFrame = ({
-  description,
   onBack,
   children,
 }: {
-  description: string;
   onBack: () => void;
   children: React.ReactNode;
 }) => {
   const t = useT();
   return (
     <div className="mx-auto w-full max-w-3xl space-y-4 px-4 py-6 md:space-y-6" data-testid="settings-page">
-      <Panel>
-        <PageHeader
-          as="h1"
-          icon={Settings}
-          title={t('settings')}
-          description={description}
-          onBack={onBack}
-          backLabel={t('backToDashboard')}
-        />
-      </Panel>
+      <PageHeader as="h1" icon={Settings} title={t('settings')} onBack={onBack} backLabel={t('backToDashboard')} />
       {children}
     </div>
   );

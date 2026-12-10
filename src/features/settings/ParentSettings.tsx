@@ -34,7 +34,7 @@ export const ParentSettings = ({ user, onBack }: { user: any; onBack: () => void
   }, [load]);
 
   return (
-    <SettingsFrame description={t('manageYourAccountAndChildren')} onBack={onBack}>
+    <SettingsFrame onBack={onBack}>
       {failed && <ErrorState title={t('setLoadError')} onRetry={load} />}
 
       <SettingsSection title={t('parentInformation')} icon={UserRound} testId="settings-account">

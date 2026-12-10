@@ -4,6 +4,7 @@
  * كان هذا كله داخل AttendanceMgmt.tsx، فصار هنا لتستعمله "اليوم" و"السجل" و"طلابي".
  */
 import { table, unwrap } from '@/data/db';
+import { lessonHomeworkPattern, onlyLessonHomeworks } from '@/data/homeworks';
 import { deleteRecitationPoints } from '@/data/recitations';
 import { lessonTag } from '@/domain/recitation';
 import { NO_SEMESTER } from '@/hooks/useSemesters';
@@ -162,7 +163,12 @@ export const deleteLessonCascade = async (lesson: LessonRow): Promise<void> => {
   const recs = unwrap<any[]>(await table('recitations').select('*').eq('lesson_id', lesson.id)) || [];
   for (const rec of recs) await deleteRecitationPoints(rec, lesson);
   await table('student_points').delete().like('reason', `%${lessonTag(lesson)}`);
-  await table('homeworks').delete().filter('description', 'ilike', `%lesson_id%${lesson.id}%`);
+  // واجبات هذا الدرس وحده: النمط الواسع يطابق الدروس 11 و12... أيضاً، فنحذف بالأرقام بعد التحقق
+  const hwCandidates = unwrap<{ id: string; description: string | null }[]>(
+    await table('homeworks').select('id, description').filter('description', 'ilike', lessonHomeworkPattern(lesson.id)),
+  ) || [];
+  const hwIds = onlyLessonHomeworks(hwCandidates, lesson.id).map(h => h.id);
+  if (hwIds.length) unwrap(await table('homeworks').delete().in('id', hwIds));
   unwrap(await table('recitations').delete().eq('lesson_id', lesson.id));
   unwrap(await table('attendance_lessons').delete().eq('id', lesson.id));
 };

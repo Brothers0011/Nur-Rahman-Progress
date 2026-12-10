@@ -279,8 +279,8 @@ export default function JumaaSermons() {
 
         <div className="max-w-7xl mx-auto text-center relative z-10 space-y-4">
           <motion.h1
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
             className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-tight py-1"
           >
@@ -288,8 +288,8 @@ export default function JumaaSermons() {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-muted-foreground text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed px-2"
           >
@@ -369,8 +369,8 @@ export default function JumaaSermons() {
               return (
                 <motion.div
                   key={sermon.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   transition={{ duration: 0.22, delay: Math.min(idx * 0.04, 0.4) }}
                 >
                   <Card

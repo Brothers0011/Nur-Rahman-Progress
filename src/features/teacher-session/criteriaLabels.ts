@@ -22,11 +22,15 @@ export const LEVEL_LABEL_KEY = {
   on_time: 'lvlOnTime',
   late: 'lvlLate',
   very_late: 'lvlVeryLate',
+  very_end: 'lvlVeryEnd',
   excellent: 'lvlExcellent',
   good: 'lvlGood',
   fair: 'lvlFair',
+  poor: 'lvlPoor',
   done: 'lvlDone',
+  mostly: 'lvlMostly',
   partial: 'lvlPartial',
+  forgot: 'lvlForgot',
   not_done: 'lvlNotDone',
 } as const satisfies Record<BuiltinLevel, TranslationKey>;
 

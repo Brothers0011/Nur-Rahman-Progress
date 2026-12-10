@@ -12,7 +12,7 @@ import { useT } from '@/hooks/useLanguage';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Chip, DashedNote, EmptyState, ErrorState, PageHeader, Panel, Segmented, StickyActionBar } from '@/components/app';
+import { Chip, DashedNote, EmptyState, ErrorState, PageHeader, Segmented, StickyActionBar } from '@/components/app';
 import { buildParentMessage, normalizePhone, whatsappLink } from '@/utils/accountSharing';
 import {
   buildLessonLinkMessage,
@@ -277,8 +277,8 @@ export const MessagesCenter: React.FC = () => {
   ];
 
   return (
-    <Panel className="space-y-5" data-testid="messages-center">
-      <PageHeader icon={Send} title={t('msgCenterTitle')} description={t('msgCenterDesc')} />
+    <div className="space-y-5" data-testid="messages-center">
+      <PageHeader as="h1" icon={Send} title={t('msgCenterTitle')} />
 
       <Segmented options={tabs} value={tab} onChange={v => { setTab(v); setOpen(null); }} fullWidth label={t('msgCenterTitle')} />
 
@@ -416,7 +416,6 @@ export const MessagesCenter: React.FC = () => {
               );
             })}
           </ul>
-          <p className="text-body text-muted-foreground">{t('msgAutoNote')}</p>
           <StickyActionBar>
             <span className="flex-1 text-body font-semibold text-foreground" data-testid="send-progress">
               {queue.length && doneCount === queue.length
@@ -429,7 +428,7 @@ export const MessagesCenter: React.FC = () => {
           </StickyActionBar>
         </>
       )}
-    </Panel>
+    </div>
   );
 };
 

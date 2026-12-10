@@ -61,7 +61,6 @@ export const IndividualPicker = ({ open, onOpenChange, classNames, onPick }: Pro
       open={open}
       onOpenChange={onOpenChange}
       title={t('individualPickTitle')}
-      description={t('individualPickHint')}
       icon={UserRound}
       data-testid="individual-picker"
     >

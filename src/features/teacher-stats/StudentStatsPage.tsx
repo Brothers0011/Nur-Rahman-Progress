@@ -1,10 +1,13 @@
 /**
- * إحصائيات طلاب حلقة خلال فترة، مع تنزيلها ملف Excel (CSV). بطلب المعلم (2026-12-07).
- * يفتحها المعلم لحلقاته، والمدير لكل الحلقات، من "إدارة الحضور".
+ * إحصائيات طلاب حلقة خلال فترة، مع تنزيلها ملف Excel (CSV).
+ * صفحة مستقلة من "المزيد" مثل بقية الأقسام (كانت نافذة منبثقة).
+ * المعلم يرى حلقاته، والمدير كل الحلقات.
  */
 import { useEffect, useMemo, useState } from 'react';
-import { BarChart3, Download, Loader2, Trophy } from 'lucide-react';
-import { AppDialog, EmptyState, ErrorState, PaperCard, Segmented, StatTile } from '@/components/app';
+import { BarChart3, Download, Trophy } from 'lucide-react';
+import { Chip, EmptyState, ErrorState, ListSkeleton, PageHeader, PaperCard, Segmented, StatTile } from '@/components/app';
+import { useAuth } from '@/hooks/useAuth';
+import { fetchClasses, myClassNamesOf } from '@/features/teacher-home/lessons';
 import { Button } from '@/components/ui/button';
 import { table } from '@/data/db';
 import { useLanguage, useT } from '@/hooks/useLanguage';
@@ -20,13 +23,6 @@ import {
   type StudentStats,
 } from './stats';
 
-interface Props {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  /** الحلقات التي يختار منها (حلقات المعلم، أو كلها للمدير) */
-  classNames: string[];
-}
-
 interface Loaded {
   rows: StudentStats[];
   lessons: StatsLesson[];
@@ -34,17 +30,29 @@ interface Loaded {
 
 const PERIODS: PeriodKey[] = ['month', 'quarter', 'year'];
 
-export const StudentStatsDialog = ({ open, onOpenChange, classNames }: Props) => {
+export const StudentStatsPage = () => {
   const t = useT();
   const { language } = useLanguage();
+  const { user } = useAuth();
+  const [classNames, setClassNames] = useState<string[] | null>(null);
+  const open = true;
+
+  useEffect(() => {
+    fetchClasses()
+      .then(classes =>
+        setClassNames(user?.can_manage_admin === true ? classes.map(c => c.class_name).filter(Boolean) : myClassNamesOf(user, classes)),
+      )
+      .catch(() => setClassNames([]));
+  }, [user]);
+
   const [period, setPeriod] = useState<PeriodKey>('month');
-  const [className, setClassName] = useState(classNames[0] || '');
+  const [className, setClassName] = useState('');
   const [data, setData] = useState<Loaded | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
   useEffect(() => {
-    if (!className && classNames[0]) setClassName(classNames[0]);
+    if (!className && classNames?.[0]) setClassName(classNames[0]);
   }, [classNames, className]);
 
   const from = useMemo(() => periodStart(period), [period]);
@@ -127,23 +135,21 @@ export const StudentStatsDialog = ({ open, onOpenChange, classNames }: Props) =>
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
 
+  const waiting = classNames === null || (loading && !data);
   return (
-    <AppDialog
-      open={open}
-      onOpenChange={onOpenChange}
-      title={t('studentStats')}
-      description={t('statsHint')}
-      icon={BarChart3}
-      size="lg"
-      data-testid="student-stats"
-      footer={
-        <Button onClick={download} disabled={!data || loading || data.rows.length === 0} className="min-h-11">
-          <Download className="me-2 h-4 w-4" aria-hidden />
-          {t('statsDownload')}
-        </Button>
-      }
-    >
-      <div className="space-y-3">
+    <div className="space-y-4" data-testid="student-stats">
+      <PageHeader
+        as="h1"
+        icon={BarChart3}
+        title={t('studentStats')}
+        actions={
+          <Button onClick={download} disabled={!data || loading || data.rows.length === 0} className="h-11">
+            <Download className="me-2 h-4 w-4" aria-hidden />
+            {t('statsDownload')}
+          </Button>
+        }
+      />
+      <div className="space-y-2">
         <Segmented<PeriodKey>
           fullWidth
           label={t('studentStats')}
@@ -154,43 +160,36 @@ export const StudentStatsDialog = ({ open, onOpenChange, classNames }: Props) =>
             label: t(p === 'month' ? 'periodMonth' : p === 'quarter' ? 'periodQuarter' : 'periodYear'),
           }))}
         />
-        {classNames.length > 1 && (
-          <label className="flex items-center gap-2 text-label">
-            <span className="shrink-0 text-muted-foreground">{t('statsClass')}</span>
-            <select
-              className="min-h-11 w-full rounded-control border border-border bg-surface-2 px-3 text-foreground"
-              value={className}
-              onChange={e => setClassName(e.target.value)}
-            >
-              {classNames.map(c => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-        <p className="text-meta text-muted-foreground">{t('statsFrom', { from: formatDate(from, language) })}</p>
-
-        {loading ? (
-          <div className="flex justify-center py-10">
-            <Loader2 className="h-7 w-7 animate-spin text-primary" aria-hidden />
+        {classNames && classNames.length > 1 && (
+          <div className="flex flex-wrap gap-2">
+            {classNames.map(c => (
+              <Chip key={c} size="md" selected={className === c} onClick={() => setClassName(c)}>
+                {c}
+              </Chip>
+            ))}
           </div>
-        ) : error ? (
-          <ErrorState title={error} />
-        ) : !data || data.rows.length === 0 ? (
-          <EmptyState title={t('statsEmpty')} />
-        ) : (
-          <>
-            {summary && (
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                <StatTile value={num(summary.lessons)} label={t('statsLessons')} tone="neutral" />
-                <StatTile value={pct(summary.attendanceRate)} label={t('statsAttendance')} tone="success" />
-                <StatTile value={num(summary.recitations)} label={t('statsRecitations')} />
-                <StatTile value={formatPoints(summary.points, language)} label={t('statsPoints')} tone="gold" />
-              </div>
-            )}
-            <div className="space-y-2" data-testid="stats-rows">
+        )}
+      </div>
+
+      {classNames && classNames.length === 0 ? (
+        <EmptyState icon={BarChart3} title={t('statsEmpty')} />
+      ) : waiting ? (
+        <ListSkeleton rows={6} />
+      ) : error ? (
+        <ErrorState title={error} />
+      ) : !data || data.rows.length === 0 ? (
+        <EmptyState icon={BarChart3} title={t('statsEmpty')} />
+      ) : (
+        <div className={loading ? 'space-y-4 opacity-60 transition-opacity' : 'space-y-4 transition-opacity'}>
+          {summary && (
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <StatTile value={num(summary.lessons)} label={t('statsLessons')} tone="neutral" />
+              <StatTile value={pct(summary.attendanceRate)} label={t('statsAttendance')} tone="success" />
+              <StatTile value={num(summary.recitations)} label={t('statsRecitations')} />
+              <StatTile value={formatPoints(summary.points, language)} label={t('statsPoints')} tone="gold" />
+            </div>
+          )}
+          <div className="grid grid-cols-1 gap-2 md:grid-cols-2" data-testid="stats-rows">
               {data.rows.map(r => (
                 <PaperCard key={r.student_number} dense>
                   <div className="flex items-baseline justify-between gap-2">
@@ -238,12 +237,11 @@ export const StudentStatsDialog = ({ open, onOpenChange, classNames }: Props) =>
                   )}
                 </PaperCard>
               ))}
-            </div>
-          </>
-        )}
-      </div>
-    </AppDialog>
+          </div>
+        </div>
+      )}
+    </div>
   );
 };
 
-export default StudentStatsDialog;
+export default StudentStatsPage;

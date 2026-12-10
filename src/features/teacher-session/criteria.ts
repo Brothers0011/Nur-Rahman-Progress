@@ -1,7 +1,8 @@
 /**
  * معايير الحلقة غير التسميع: افتراضياً الحضور في الوقت، والأدب والسلوك، وواجب التفسير.
  *
- * كان كل معيار زراً واحداً (+5 أو لا شيء)، ثم صار لكل معيار ثلاث درجات (2026-12-07).
+ * كان كل معيار زراً واحداً (+5 أو لا شيء)، ثم صار لكل معيار ثلاث درجات (2026-12-07)،
+ * ثم أربع درجات بنقاط 5 و3 و1 و0 لكل معيار (2026-12-10).
  * ثم طلب المعلم (2026-12-09) أن تكون المعايير نفسها قابلة للتعديل لكل حلقة:
  * "automated, efficient and customizable". فصار للمعلم في إعدادات الحلقة أن:
  *   يغيّر اسم المعيار (مثل "واجب الدرس" بدل "واجب التفسير" لليافعين)،
@@ -32,20 +33,34 @@ export const CRITERION_REASON: Record<CriterionKey, string> = {
 
 /** درجات المعايير الافتراضية من الأعلى إلى الأدنى. أسماؤها المعروضة في src/i18n/<لغة>/teacher.ts */
 export const CRITERION_LEVELS = {
-  punctual: ['on_time', 'late', 'very_late'],
-  behavior: ['excellent', 'good', 'fair'],
-  tafsir: ['done', 'partial', 'not_done'],
+  // أربع درجات لكل معيار بنقاط 5 و3 و1 و0 (طلب المعلم 2026-12-10)
+  punctual: ['on_time', 'late', 'very_late', 'very_end'],
+  behavior: ['excellent', 'good', 'fair', 'poor'],
+  tafsir: ['done', 'mostly', 'partial', 'not_done'],
 } as const satisfies Record<CriterionKey, readonly string[]>;
 
-export type BuiltinLevel = (typeof CRITERION_LEVELS)[CriterionKey][number];
+/** درجات كانت في الافتراضي ثم حُذفت منه، وتبقى أسماؤها مترجمة لمن حفظها في إعدادات حلقته */
+export const LEGACY_LEVELS = ['forgot'] as const;
+
+export type BuiltinLevel = (typeof CRITERION_LEVELS)[CriterionKey][number] | (typeof LEGACY_LEVELS)[number];
 
 /** الصيغة القديمة لأرقام الدرجات (تُقرأ مرة واحدة لنقل إعدادات المعلم القديمة) */
 export type CriteriaPoints = { [K in CriterionKey]: Record<(typeof CRITERION_LEVELS)[K][number], number> };
 
 export const DEFAULT_CRITERIA_POINTS: CriteriaPoints = {
-  punctual: { on_time: 5, late: 3, very_late: 1 },
-  behavior: { excellent: 5, good: 3, fair: 1 },
-  tafsir: { done: 5, partial: 2, not_done: 0 },
+  punctual: { on_time: 5, late: 3, very_late: 1, very_end: 0 },
+  behavior: { excellent: 5, good: 3, fair: 1, poor: 0 },
+  tafsir: { done: 5, mostly: 3, partial: 1, not_done: 0 },
+};
+
+/**
+ * الافتراضيات القديمة كما كانت تُحفظ (رقم الدرجة ونقاطها). من حفظ إعدادات حلقته ولم يغيّر
+ * معياراً افتراضياً عن واحد منها يُنقل إلى الافتراضي الجديد، ومن غيّره تبقى أرقامه كما هي.
+ */
+const OLD_DEFAULT_LEVELS: Record<CriterionKey, string[]> = {
+  punctual: ['on_time:5,late:3,very_late:1'],
+  behavior: ['excellent:5,good:3,fair:1'],
+  tafsir: ['done:5,partial:2,not_done:0', 'done:5,mostly:4,partial:2,forgot:1,not_done:0'],
 };
 
 /* ------------------------------------------------------------------ */
@@ -78,7 +93,17 @@ export const MAX_NAME = 40;
 
 export const isBuiltin = (id: string): id is CriterionKey => (CRITERION_KEYS as string[]).includes(id);
 export const isBuiltinLevel = (id: string): id is BuiltinLevel =>
-  CRITERION_KEYS.some(k => (CRITERION_LEVELS[k] as readonly string[]).includes(id));
+  (LEGACY_LEVELS as readonly string[]).includes(id) || CRITERION_KEYS.some(k => (CRITERION_LEVELS[k] as readonly string[]).includes(id));
+
+const builtinLevels = (key: CriterionKey): LevelDef[] =>
+  (CRITERION_LEVELS[key] as readonly string[]).map(level => ({ id: level, points: (DEFAULT_CRITERIA_POINTS[key] as Record<string, number>)[level] }));
+
+/** يستبدل درجات المعيار الافتراضي بالجديدة إن كانت مطابقة لافتراضي قديم لم يغيّره المعلم */
+const upgradeOldDefault = (c: CriterionDef): CriterionDef => {
+  if (!isBuiltin(c.id) || c.name || c.levels.some(l => l.label)) return c;
+  const sig = c.levels.map(l => `${l.id}:${l.points}`).join(',');
+  return OLD_DEFAULT_LEVELS[c.id].includes(sig) ? { ...c, levels: builtinLevels(c.id) } : c;
+};
 
 /** الافتراضي: الحضور والأدب تلقائيان (التأخر وسوء الأدب استثناء)، وواجب التفسير لا: يتحقق منه المعلم */
 const DEFAULT_AUTO: Record<CriterionKey, boolean> = { punctual: true, behavior: true, tafsir: false };
@@ -141,13 +166,13 @@ export const normalizeCriteria = (raw: unknown): CriterionDef[] | null => {
     if (levels.length === 0) continue;
     seen.add(id);
     const name = cleanText(c.name);
-    out.push({
+    out.push(upgradeOldDefault({
       id,
       ...(name ? { name } : {}),
       enabled: c.enabled !== false,
       auto: c.auto === true,
       levels: levels.slice(0, MAX_LEVELS),
-    });
+    }));
   }
   return out.length ? out.slice(0, MAX_CRITERIA) : null;
 };

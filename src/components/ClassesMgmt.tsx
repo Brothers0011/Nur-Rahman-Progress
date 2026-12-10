@@ -12,7 +12,8 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Pencil, Trash2, Plus, RefreshCw, Layers, CheckCircle2, ChevronRight, Search, X, Check, RotateCcw, AlertTriangle, ShieldCheck, Lock } from 'lucide-react';
+import { Pencil, Trash2, Plus, RefreshCw, Layers, CheckCircle2, ChevronRight, Search, X, Check, RotateCcw, AlertTriangle, ShieldCheck, Lock, Settings2 } from 'lucide-react';
+import { ClassSettingsDialog } from '@/features/teacher-session/ClassSettingsDialog';
 import { useLanguage } from '@/hooks/useLanguage';
 import { useToast } from '@/hooks/use-toast';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -66,6 +67,8 @@ const ClassesMgmt = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingClass, setEditingClass] = useState<ClassData | null>(null);
   const [classesPage, setClassesPage] = useState(1);
+  // إعدادات الحلقة (المعايير والدرجات) تُفتح من هنا أيضاً (طلب المعلم، 2026-12-10)
+  const [settingsFor, setSettingsFor] = useState<string | null>(null);
 
   // الدمار الشامل - حالات التحقق
   const [showInitialWarning, setShowInitialWarning] = useState(false);
@@ -556,6 +559,7 @@ const ClassesMgmt = () => {
   return (    <div className="space-y-6">
       {confirmDialog}
       {promptDialog}
+      {settingsFor && <ClassSettingsDialog className={settingsFor} onClose={() => setSettingsFor(null)} />}
       <Card className="nr-screen border-0 bg-transparent shadow-none">
         <CardContent className="p-0">
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-8">
@@ -653,6 +657,17 @@ const ClassesMgmt = () => {
                           </TableCell>
                           <TableCell className="px-6 py-4">
                             <div className="flex justify-center items-center gap-1 opacity-60 group-hover:opacity-100 transition-opacity">
+                              {cls.class_name && (
+                                <Button
+                                  variant="ghost"
+                                  className="h-10 gap-1.5 rounded-xl px-3 hover:text-primary hover:bg-primary/10"
+                                  onClick={() => setSettingsFor(cls.class_name)}
+                                  data-testid="class-settings"
+                                >
+                                  <Settings2 className="w-5 h-5" aria-hidden />
+                                  {t('halaqaSettings')}
+                                </Button>
+                              )}
                               <Button
                                 variant="ghost"
                                 size="icon"
@@ -721,6 +736,17 @@ const ClassesMgmt = () => {
                         {cls.student_count ?? 0}
                       </span>
                     </div>
+                    {cls.class_name && (
+                      <Button
+                        variant="outline"
+                        className="h-11 w-full gap-2 rounded-xl"
+                        onClick={() => setSettingsFor(cls.class_name)}
+                        data-testid="class-settings"
+                      >
+                        <Settings2 className="w-4 h-4" aria-hidden />
+                        {t('halaqaSettings')}
+                      </Button>
+                    )}
                   </div>
                 ))}
               </div>

@@ -15,6 +15,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import SEO from '@/components/SEO';
 import { sanitizeInput } from '@/utils/security';
 import { isIOS } from '@/utils/deviceDetection';
+import { isHelperLinkExpired, readHelperCredentialsFromHash } from '@/utils/assistantAccess';
 
 
 const Login = () => {
@@ -53,11 +54,46 @@ const Login = () => {
     ? (attempts >= firstThreshold) 
     : (attempts >= firstThreshold && (attempts - firstThreshold) % subsequentInterval === 0);
 
+  // دخول الأستاذ المساعد من رمز QR أو رابط واتساب: /login/teacher#a=...
+  const [helperCreds] = useState(() =>
+    type === 'teacher' && typeof window !== 'undefined' ? readHelperCredentialsFromHash(window.location.hash) : null
+  );
+  useEffect(() => {
+    if (!helperCreds) return;
+    // حذف بيانات الدخول من شريط العنوان فوراً
+    window.history.replaceState(null, '', window.location.pathname);
+    // الرابط صالح حتى نهاية يوم الحلقة فقط
+    if (isHelperLinkExpired(helperCreds)) {
+      toast({ title: t('helperLinkExpiredTitle'), description: t('helperLinkExpiredHint'), variant: 'destructive' });
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      setIsLogging(true);
+      const result = await login(helperCreds.username, helperCreds.password, 'teacher', true);
+      if (cancelled) return;
+      setIsLogging(false);
+      if (result.success) {
+        navigate('/dashboard', { replace: true });
+      } else {
+        toast({
+          title: 'رمز الدخول غير صالح',
+          description: 'ربما أنشأ المعلم رمزاً جديداً. اطلب منه الرمز الجديد.',
+          variant: 'destructive'
+        });
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [helperCreds]);
+
   // Redirect if already logged in - Optimized for Safari stability
   useEffect(() => {
     let isMounted = true;
     
-    if (type && isLoggedInAs(type)) {
+    if (type && isLoggedInAs(type) && !helperCreds) {
       setActiveUserType(type);
       // Small delay ensures storage is synced on slower iOS devices
       const timer = setTimeout(() => {
@@ -195,8 +231,8 @@ const Login = () => {
 
         <div className="w-full max-w-[480px] px-4 relative z-10">
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
           >
             {/* Back Button */}
@@ -334,8 +370,8 @@ const Login = () => {
               className="fixed inset-0 z-[100] flex items-center justify-center bg-background/90 backdrop-blur-xl p-4"
             >
               <motion.div
-                initial={{ scale: 0.9, opacity: 0, y: 20 }}
-                animate={{ scale: 1, opacity: 1, y: 0 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
                 className="bg-card border border-border rounded-3xl shadow-2xl p-8 max-w-sm w-full text-center space-y-6 relative overflow-hidden"
               >
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-500 to-orange-500"></div>
@@ -412,8 +448,8 @@ const Login = () => {
             className="fixed inset-0 z-[110] flex items-center justify-center bg-background/90 backdrop-blur-xl p-4"
           >
             <motion.div
-              initial={{ scale: 0.9, opacity: 0, y: 20 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               className="bg-card border border-border rounded-[2.5rem] shadow-2xl p-8 md:p-10 max-w-md w-full text-center space-y-6 relative overflow-hidden"
             >
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-primary/50"></div>

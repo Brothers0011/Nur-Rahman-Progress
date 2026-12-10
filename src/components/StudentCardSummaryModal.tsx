@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { jsPDF } from 'jspdf';
 import { supabase } from '@/integrations/supabase/client';
+import { lessonHomeworkPattern, onlyLessonHomeworks } from '@/data/homeworks';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -23,7 +24,9 @@ import { useLanguage } from '@/hooks/useLanguage';
 import { guessCardLevel, loadCardLevel, saveCardLevel } from '@/features/family-cards/cardLevel';
 import { buildCardData, renderCardCanvas, type PointRow } from '@/features/family-cards/todayCard';
 import { loadCriteria } from '@/features/teacher-session/storage';
-import { activeCriteria, reasonOf } from '@/features/teacher-session/criteria';
+import { loadClassSettings } from '@/features/teacher-session/classSettings';
+import { currentSemesterOf, inSemester, semesterTotal } from '@/domain/points';
+import { activeCriteria, reasonOf, type CriterionDef } from '@/features/teacher-session/criteria';
 import {
   fitStudentCardHtml,
   ensureCardFont,
@@ -66,6 +69,7 @@ export const StudentCardSummaryModal: React.FC<StudentCardSummaryModalProps> = (
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
   /** هل مستوى البطاقة محفوظ لهذه الحلقة (لا مخمّن من اسمها)؟ */
   const [levelExplicit, setLevelExplicit] = useState(false);
+  const [cardCriteria, setCardCriteria] = useState<CriterionDef[] | null>(null);
   const chooseDesign = (level: 'level1' | 'level2') => {
     setSelectedDesign(level);
     setLevelExplicit(true);
@@ -81,6 +85,9 @@ export const StudentCardSummaryModal: React.FC<StudentCardSummaryModalProps> = (
       setSelectedDesign(guessCardLevel(cls));
       setLevelExplicit(false);
       loadCardLevel(cls).then(r => { setSelectedDesign(r.level); setLevelExplicit(r.explicit); });
+      // معايير الحلقة من القاعدة إن وُجدت، وإلا من الجهاز (classSettings.ts)
+      setCardCriteria(null);
+      loadClassSettings(cls, false).then(r => setCardCriteria(r.settings.criteria)).catch(() => undefined);
       loadPresentStudents();
     } else {
       setPresentStudents([]);
@@ -111,7 +118,7 @@ export const StudentCardSummaryModal: React.FC<StudentCardSummaryModalProps> = (
       }
 
       // 2. Fetch students, recitations, homeworks, and points ALL IN PARALLEL in one single batch
-      const [studentsRes, recitationsRes, homeworksRes, pointsRes] = await Promise.all([
+      const [studentsRes, recitationsRes, homeworksRes, pointsRes, semestersRes] = await Promise.all([
         supabase
           .from('students')
           .select('id, student_number, username, first_name, last_name')
@@ -124,10 +131,11 @@ export const StudentCardSummaryModal: React.FC<StudentCardSummaryModalProps> = (
           .in('student_number', hereList),
         (supabase.from('homeworks' as any) as any)
           .select('*')
-          .filter('description', 'ilike', `%lesson_id%${lesson.id}%`),
+          .filter('description', 'ilike', lessonHomeworkPattern(lesson.id)),
         (supabase.from('student_points' as any) as any)
-          .select('student_number, points, reason, created_at')
+          .select('student_number, points, reason, created_at, semester_id')
           .in('student_number', hereList),
+        supabase.from('semesters').select('id, is_current'),
       ]);
 
       if (studentsRes.error) throw studentsRes.error;
@@ -141,7 +149,7 @@ export const StudentCardSummaryModal: React.FC<StudentCardSummaryModalProps> = (
 
       // Group homeworks by target_student_id
       const homeworkByStudentId: Record<string, string> = {};
-      (homeworksRes.data || []).forEach((hw: any) => {
+      onlyLessonHomeworks(homeworksRes.data, lesson.id).forEach((hw: any) => {
         if (hw.target_student_id && !homeworkByStudentId[hw.target_student_id]) {
           try {
             const parsed = JSON.parse(hw.description || '{}');
@@ -155,9 +163,11 @@ export const StudentCardSummaryModal: React.FC<StudentCardSummaryModalProps> = (
       // Group points by studentNumber
       const pointsByStudent: Record<number, number> = {};
       const pointRowsByStudent: Record<number, PointRow[]> = {};
+      // المجموع: الفصل الحالي، كصفحة ولي الأمر (src/domain/points.ts)
+      const current = currentSemesterOf(semestersRes.error ? null : semestersRes.data);
       (pointsRes.data || []).forEach((p: any) => {
         const num = p.student_number;
-        pointsByStudent[num] = (pointsByStudent[num] || 0) + (Number(p.points) || 0);
+        if (inSemester(p, current)) pointsByStudent[num] = (pointsByStudent[num] || 0) + (Number(p.points) || 0);
         (pointRowsByStudent[num] ||= []).push({ points: Number(p.points) || 0, reason: p.reason, created_at: p.created_at });
       });
 
@@ -216,7 +226,7 @@ export const StudentCardSummaryModal: React.FC<StudentCardSummaryModalProps> = (
       pointRows,
       totalPoints,
       // معايير هذه الحلقة كما ضبطها المعلم في إعداداتها
-      lesson?.class_name ? activeCriteria(loadCriteria(String(lesson.class_name))).map(reasonOf) : undefined,
+      lesson?.class_name ? activeCriteria(cardCriteria ?? loadCriteria(String(lesson.class_name))).map(reasonOf) : undefined,
     );
 
   // Generate A5 PDF based on selected design (level1 or level2)
@@ -239,7 +249,7 @@ export const StudentCardSummaryModal: React.FC<StudentCardSummaryModalProps> = (
       let pointRows = student.pointRows;
 
       if (!recitationsData || totalPoints === undefined) {
-        const [recitationsRes, hwRes, pointsRes] = await Promise.all([
+        const [recitationsRes, hwRes, pointsRes, semRes] = await Promise.all([
           supabase
             .from('recitations')
             .select('*')
@@ -248,14 +258,15 @@ export const StudentCardSummaryModal: React.FC<StudentCardSummaryModalProps> = (
           (supabase.from('homeworks' as any) as any)
             .select('*')
             .eq('target_student_id', student.studentUuid)
-            .filter('description', 'ilike', `%lesson_id%${lesson.id}%`),
+            .filter('description', 'ilike', lessonHomeworkPattern(lesson.id)),
           (supabase.from('student_points' as any) as any)
-            .select('points, reason, created_at')
+            .select('points, reason, created_at, semester_id')
             .eq('student_number', student.studentNumber),
+          supabase.from('semesters').select('id, is_current'),
         ]);
 
         recitationsData = recitationsRes.data || [];
-        const hwData = hwRes.data;
+        const hwData = onlyLessonHomeworks<{ description?: string | null; title?: string | null }>(hwRes.data, lesson.id);
         if (hwData && hwData.length > 0) {
           try {
             const parsed = JSON.parse(hwData[0].description || '{}');
@@ -265,7 +276,7 @@ export const StudentCardSummaryModal: React.FC<StudentCardSummaryModalProps> = (
           }
         }
         pointRows = (pointsRes.data || []) as PointRow[];
-        totalPoints = (pointsRes.data || []).reduce((acc: number, curr: any) => acc + (Number(curr.points) || 0), 0);
+        totalPoints = semesterTotal(pointsRes.data || [], semRes.error ? null : semRes.data);
       }
 
       const isLevel2 = designType === 'level2';

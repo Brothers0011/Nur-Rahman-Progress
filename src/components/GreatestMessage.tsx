@@ -18,8 +18,8 @@ const GreatestMessage = () => {
                     
                     {/* Header & Text Section */}
                     <motion.div
-                        initial={{ opacity: 0, x: isAr ? 30 : -30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
+                        initial={{ opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8, ease: "easeOut" }}
                         className="flex-1 space-y-6 lg:mb-0 mb-8 text-center lg:text-start"
@@ -124,7 +124,7 @@ const GreatestMessage = () => {
                                                 fill="currentColor" 
                                                 className="opacity-70"
                                                 animate={{ opacity: [0.4, 1, 0.4], scale: [1, 1.8, 1] }} 
-                                                transition={{ duration: 2 + (i % 2), repeat: Infinity, delay: i * 0.3 }} 
+                                                transition={{ duration: 2 + (i % 2), repeat: Infinity, delay: 0 }} 
                                             />
                                             <circle cx={node.x} cy={node.y} r={node.main ? 3 : 2} fill="currentColor" />
                                         </g>

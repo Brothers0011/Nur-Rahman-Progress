@@ -35,7 +35,7 @@ export const TeacherSettings = ({ user, onBack }: { user: any; onBack: () => voi
   const close = (o: boolean) => !o && setDialog(null);
 
   return (
-    <SettingsFrame description={t('settingsDescription')} onBack={onBack}>
+    <SettingsFrame onBack={onBack}>
       {failed && <ErrorState title={t('setLoadError')} onRetry={load} />}
 
       <SettingsSection title={t('setYourAccount')} icon={UserRound} testId="settings-account">

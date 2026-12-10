@@ -29,6 +29,13 @@ export const DEFAULT_MARK_POINTS: Record<MarkKey, number> = {
   retry: 0,
 };
 
+/**
+ * تقدير علامة الاختبار من 100 (قرار المعلم، 2026-12-10):
+ * 96 إلى 100 ممتاز، 91 إلى 95 جيد جداً، 86 إلى 90 جيد، 80 إلى 85 مقبول، دون 80 إعادة.
+ */
+export const markKeyOfScore = (score: number): MarkKey =>
+  score >= 96 ? 'excellent' : score >= 91 ? 'very_good' : score >= 86 ? 'good' : score >= 80 ? 'acceptable' : 'retry';
+
 const simplify = (s: string) =>
   s
     .replace(/\p{Mn}|ـ/gu, '')

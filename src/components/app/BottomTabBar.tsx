@@ -59,8 +59,7 @@ export const BottomTabBar = ({ items, label, className, 'data-testid': testId }:
                   <motion.span
                     layoutId="nr-tab-pill"
                     transition={reduce ? { duration: 0 } : SPRING}
-                    className="absolute inset-0 rounded-[1.2rem] ring-1 ring-primary/20"
-                    style={{ backgroundColor: 'hsl(var(--primary) / 0.13)' }}
+                    className="nr-glass-pill absolute inset-0 rounded-[1.2rem]"
                     aria-hidden
                   />
                 )}

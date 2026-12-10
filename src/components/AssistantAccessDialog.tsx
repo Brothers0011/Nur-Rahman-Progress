@@ -9,9 +9,13 @@ import { Loader2, RefreshCw, Trash2, Copy, QrCode, MessageCircle } from 'lucide-
 import {
   HELPER_PERMISSIONS,
   buildHelperLoginUrl,
+  endOfDay,
+  helperLinkDay,
+  helperLinkIsStale,
   helperUsernameFor,
   randomHelperPassword,
 } from '@/utils/assistantAccess';
+import { rotateHelperPassword, type HelperRow } from '@/utils/helperRotation';
 
 interface Props {
   open: boolean;
@@ -40,8 +44,10 @@ const AssistantAccessDialog: React.FC<Props> = ({ open, onClose, classNames }) =
 
   const helperUsername = user?.username ? helperUsernameFor(user.username) : '';
 
+  /** الرابط صالح حتى منتصف هذه الليلة فقط (قرار المعلم): يحمل وقت انتهائه، ويُسجَّل يوم إنشائه */
   const showQr = async (password: string) => {
-    const url = buildHelperLoginUrl(window.location.origin, helperUsername, password);
+    const url = buildHelperLoginUrl(window.location.origin, helperUsername, password, endOfDay());
+    helperLinkDay.set(helperUsername);
     setLink(url);
     setQr(await QRCode.toDataURL(url, { width: 320, margin: 1, errorCorrectionLevel: 'M' }));
   };
@@ -58,6 +64,15 @@ const AssistantAccessDialog: React.FC<Props> = ({ open, onClose, classNames }) =
         .maybeSingle();
       if (err) throw err;
       setHelper(data);
+      // يوم جديد بعد رابط أمس من هذا الجهاز: كلمة جديدة وحدها، فلا يعمل رابط الأمس
+      if (data && helperLinkIsStale(helperLinkDay.get(helperUsername))) {
+        try {
+          await showQr(await rotateHelperPassword(data as HelperRow, classNames));
+          return;
+        } catch (e) {
+          console.warn('helper auto-rotate failed', e);
+        }
+      }
       if (data?.password) await showQr(data.password);
     } catch (e: any) {
       setError(e?.message || 'تعذر جلب حساب المساعد');
@@ -118,15 +133,7 @@ const AssistantAccessDialog: React.FC<Props> = ({ open, onClose, classNames }) =
     setBusy(true);
     setError('');
     try {
-      const password = randomHelperPassword();
-      await invoke({
-        action: 'update',
-        userType: 'teacher',
-        recordId: helper.id,
-        authUserId: helper.auth_user_id,
-        userData: { username: helperUsername, password, additionalFields: { classes: classNames } },
-      });
-      await showQr(password);
+      await showQr(await rotateHelperPassword({ ...helper, username: helperUsername }, classNames));
     } catch (e) {
       setError(friendlyError(e));
     } finally {
@@ -232,6 +239,11 @@ const AssistantAccessDialog: React.FC<Props> = ({ open, onClose, classNames }) =
               </p>
             )}
 
+            {qr && (
+              <p className="rounded-control bg-primary-soft px-3 py-2 text-meta text-primary" data-testid="helper-expiry">
+                {t('helperLinkUntil')}
+              </p>
+            )}
             <p className="text-meta text-muted-foreground">
               "رمز جديد" يمنع أي دخول جديد بالرمز القديم. "إيقاف المساعد" يُخرج كل من دخل به فوراً.
             </p>

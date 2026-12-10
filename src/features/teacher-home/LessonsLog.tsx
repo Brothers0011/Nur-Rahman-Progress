@@ -103,7 +103,6 @@ export const LessonsLog = () => {
         as="h1"
         icon={History}
         title={t('tabLog')}
-        description={t('logHint')}
         actions={
           <Button className="h-12" onClick={() => setEditing({ lesson_date: ymd(new Date()), class_name: myClasses[0] || '' })}>
             <Plus aria-hidden />

@@ -29,8 +29,3 @@ package-lock.json
 # Migration & one-off maintenance scripts
 scripts/
 supabase/.temp/
-
-# Local environment (keys)
-.env
-.env.*
-!.env.example

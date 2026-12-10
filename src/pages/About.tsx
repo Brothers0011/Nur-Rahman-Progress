@@ -110,8 +110,8 @@ const About = () => {
         <div className="container mx-auto px-4 max-w-6xl">
           {/* Header Section */}
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
             className="text-center mb-6"
           >

@@ -62,7 +62,7 @@ export const TEACHER_SECTIONS: Record<string, PermissionFlag | null> = {
   messages: 'can_manage_parents',
   TeachersMgmt: 'can_manage_teachers',
   'announcements-mgmt': 'can_manage_announcements',
-  reports: 'can_manage_reports',
+  stats: 'can_manage_attendance',
   // الفصول الدراسية وخطب الجمعة مفتوحتان لكل معلم كما في الموقع الحالي (بلا صلاحية)
   'semesters-mgmt': null,
   'jumaa-sermons': null,

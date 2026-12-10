@@ -1,12 +1,16 @@
 /**
  * خانة واحدة في سطر الطالب المفتوح: الحفظ أو التلاوة أو المراجعة أو الرشيدي أو الاختبار.
  * المقرر معبأ مسبقاً بما يلي آخر تسميع، فيكفي غالباً اختيار التقدير.
+ * لا لوحة مفاتيح أثناء الدرس (طلب المعلم، 2026-12-10): كل رقم (الصفحة، والآية، والجزء، والدرجة، والنقاط) يُختار من قائمة
+ * كما تُختار السورة، بلا أزرار ولا اختيارات زائدة على الصفحة.
  */
 import { Trophy } from 'lucide-react';
-import { GradePicker, Segmented } from '@/components/app';
-import { SURAH_NAMES } from '@/domain/quran';
+import { GradeChip, GradePicker, Segmented } from '@/components/app';
+import { MARK_TEXT, markKeyOfScore } from '@/domain/marks';
+import { getSurah, SURAH_NAMES } from '@/domain/quran';
 import { RASHIDI_PAGES, type ExamKind, type ExamTrack } from '@/domain/tracks';
 import { useT } from '@/hooks/useLanguage';
+import { cn } from '@/lib/utils';
 import type { TranslationKey } from '@/i18n';
 import type { Category, Entry, Mark, RecType } from './model';
 
@@ -54,19 +58,25 @@ export const EntryFields = ({ entry: e, pointsMap, hidePoints, onChange }: Props
       ))}
     </select>
   );
-  const numberInput = (value: string, key: 'q_start' | 'q_end' | 'score' | 'points', placeholder: string, max?: number, cls = '') => (
-    <input
-      type="number"
-      inputMode="numeric"
-      min={key === 'score' || key === 'points' ? 0 : 1}
-      max={max}
-      className={`${inputCls} text-center ${cls}`}
-      placeholder={placeholder}
-      aria-label={placeholder}
-      value={value}
-      onChange={ev => onChange({ [key]: ev.target.value })}
-    />
+  /** قائمة أرقام بدل الكتابة (رقم الجزء، ودرجة الاختبار) */
+  const numberSelect = (value: string, key: 'q_start' | 'q_end' | 'score' | 'points', label: string, values: number[], cls = '') => (
+    <select className={cn(inputCls, 'text-center', cls)} value={value} aria-label={label} onChange={ev => onChange({ [key]: ev.target.value })}>
+      <option value="">{label}</option>
+      {values.map(v => (
+        <option key={v} value={String(v)}>
+          {v}
+        </option>
+      ))}
+    </select>
   );
+  const JUZ = Array.from({ length: 30 }, (_, i) => i + 1);
+  const SCORES = Array.from({ length: 101 }, (_, i) => 100 - i);
+  const range = (from: number, to: number) => (to >= from ? Array.from({ length: to - from + 1 }, (_, i) => from + i) : []);
+  const num = (v: string) => (v && !Number.isNaN(Number(v)) ? Number(v) : null);
+  const pageMax = e.category === 'reading' ? RASHIDI_PAGES : 604;
+  const ayahMax = getSurah(e.surah_name)?.ayahs ?? 286;
+  // النقاط من 0 إلى 10 (أو أكثر إن كانت درجة التقدير أعلى في الإعدادات)
+  const pointValues = range(0, Math.max(10, num(e.points) ?? 0, ...Object.values(pointsMap)));
 
   return (
     <div className="space-y-2.5 rounded-card border border-border bg-surface-2/60 p-3" data-testid={`entry-${e.category}`}>
@@ -122,8 +132,8 @@ export const EntryFields = ({ entry: e, pointsMap, hidePoints, onChange }: Props
 
       {e.category === 'test' && (
         <div className="grid grid-cols-2 gap-2">
-          {numberInput(e.q_start, 'q_start', e.examKind === 'level' ? t('hqFromJuz') : t('hqJuzNumber'), 30)}
-          {e.examKind === 'level' && numberInput(e.q_end, 'q_end', t('hqToJuz'), 30)}
+          {numberSelect(e.q_start, 'q_start', e.examKind === 'level' ? t('hqFromJuz') : t('hqJuzNumber'), JUZ)}
+          {e.examKind === 'level' && numberSelect(e.q_end, 'q_end', t('hqToJuz'), JUZ)}
         </div>
       )}
 
@@ -135,46 +145,66 @@ export const EntryFields = ({ entry: e, pointsMap, hidePoints, onChange }: Props
       )}
 
       {e.category !== 'test' && e.recitation_type === 'verses' && (
-        <div className="grid grid-cols-[2fr_1fr_1fr] gap-2">
+        <div className="space-y-2">
           {surahSelect(e.surah_name, 'surah_name', t('hqSurah'))}
-          {numberInput(e.q_start, 'q_start', t('hqFromAyah'))}
-          {numberInput(e.q_end, 'q_end', t('hqToAyah'))}
+          <div className="grid grid-cols-2 gap-2">
+            {numberSelect(e.q_start, 'q_start', t('hqFromAyah'), range(1, ayahMax))}
+            {numberSelect(e.q_end, 'q_end', t('hqToAyah'), range(num(e.q_start) ?? 1, ayahMax))}
+          </div>
         </div>
       )}
 
       {e.category !== 'test' && e.recitation_type === 'pages' && (
         <div className="grid grid-cols-2 gap-2">
-          {numberInput(e.q_start, 'q_start', t('hqFromPage'), e.category === 'reading' ? RASHIDI_PAGES : 604)}
-          {numberInput(e.q_end, 'q_end', t('hqToPage'), e.category === 'reading' ? RASHIDI_PAGES : 604)}
+          {numberSelect(e.q_start, 'q_start', t('hqFromPage'), range(1, pageMax))}
+          {numberSelect(e.q_end, 'q_end', t('hqToPage'), range(num(e.q_start) ?? 1, pageMax))}
         </div>
       )}
 
       {e.category === 'test' ? (
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-label">{t('hqScore')}</span>
-          {numberInput(e.score, 'score', t('hqOutOf100'), 100, 'w-24')}
+          {/* العلامة تعطي التقدير والنقاط وحدها (قرار المعلم 2026-12-10) */}
+          <select
+            className={`${inputCls.replace('w-full', 'w-28')} text-center`}
+            value={e.score}
+            aria-label={t('hqOutOf100')}
+            onChange={ev => {
+              const score = ev.target.value;
+              const mark = score === '' ? '' : MARK_TEXT[markKeyOfScore(Number(score))];
+              onChange({ score, points: mark ? String(pointsMap[mark] ?? '') : '' });
+            }}
+          >
+            <option value="">{t('hqPickScore')}</option>
+            {SCORES.map(v => (
+              <option key={v} value={String(v)}>
+                {v}
+              </option>
+            ))}
+          </select>
           <span className="text-body text-muted-foreground">/ 100</span>
+          {e.score !== '' && <GradeChip grade={MARK_TEXT[markKeyOfScore(Number(e.score))]} />}
           {!hidePoints && (
             <label className="ms-auto flex items-center gap-1.5 text-meta text-muted-foreground">
               <Trophy className="h-4 w-4 text-gold" aria-hidden />
-              {numberInput(e.points, 'points', t('hqPoints'), undefined, 'w-16')}
+              {numberSelect(e.points, 'points', t('hqPoints'), pointValues, 'w-24')}
             </label>
           )}
         </div>
       ) : (
         <div className="space-y-1.5">
-          {!e.mark && <p className="text-meta text-muted-foreground">{t('hqPickGradeHint', { label })}</p>}
-          <div className="flex items-center gap-2">
+          {/* على الهاتف: التقديرات الخمسة في سطرها كاملاً والنقاط تحتها، فلا تنضغط الأزرار */}
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <GradePicker
-              className="flex-1"
+              className="w-full sm:flex-1"
               label={t('hqGradeOf', { label })}
               value={e.mark || null}
               onChange={stored => onChange({ mark: stored ?? '', points: stored ? String(pointsMap[stored] ?? '') : '' })}
             />
             {!hidePoints && (
-              <label className="flex shrink-0 items-center gap-1 text-meta text-muted-foreground">
+              <label className="flex shrink-0 items-center gap-1 self-end text-meta text-muted-foreground sm:self-auto">
                 <Trophy className="h-4 w-4 text-gold" aria-hidden />
-                {numberInput(e.points, 'points', t('hqPoints'), undefined, 'w-14 px-1')}
+                {numberSelect(e.points, 'points', t('hqPoints'), pointValues, 'w-24')}
               </label>
             )}
           </div>

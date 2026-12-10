@@ -23,6 +23,7 @@ import { canonicalMarkText } from '@/domain/marks';
 import { buildReason, isRecitationPointsReason, lessonTag as lessonTagOf } from '@/domain/recitation';
 import { RASHIDI_PAGES, dueExamForTrack, examNote, projectFromHistory } from '@/domain/tracks';
 import { table } from '@/data/db';
+import { lessonHomeworkPattern, onlyLessonHomeworks } from '@/data/homeworks';
 import { fetchAttendance, setAttendance as saveAttendance, statusOf } from '@/data/attendance';
 import { deleteRecitation, fetchStudentHistories, recordRecitation, updateRecitation } from '@/data/recitations';
 import { deleteLessonCascade, fetchClasses, fetchLesson, myClassNamesOf, type LessonRow } from '@/features/teacher-home/lessons';
@@ -36,6 +37,8 @@ import {
   isEntryReady,
   nextPendingStudent,
   prefillEntry,
+  homeworkStarts,
+  juzOfRecord,
   entryToRecord,
   suggestHomework,
   validateEntries,
@@ -49,6 +52,8 @@ import {
 } from './model';
 import * as store from './storage';
 import { buildEndOfHalaqaNotifications } from './endOfHalaqa';
+import { loadClassSettings, saveClassSettings, type SettingsSource } from './classSettings';
+import { SessionPointsDialog } from './SessionPointsDialog';
 import { buildIndividualReport } from './individualReport.ts';
 import { IndividualReport } from './IndividualReport.tsx';
 import { parentPhoneStore } from '@/utils/parentMessages';
@@ -59,6 +64,7 @@ import { CriteriaChips } from './CriteriaChips';
 import { RowEditor } from './RowEditor';
 import { HalaqaSettings } from './HalaqaSettings';
 import { CATEGORY_LABEL_KEY } from './EntryFields';
+import { LessonHomeworkPage } from './LessonHomeworkPage';
 
 interface Props {
   lessonId: number;
@@ -66,6 +72,9 @@ interface Props {
   onlyStudent?: number | null;
   onBack: () => void;
   onOpenCards?: (lesson: LessonRow) => void;
+  /** halaqa = التسميع (الافتراضي)، lesson = واجب الدرس وحده (شاشة مستقلة لدرس التفسير أو غيره) */
+  view?: 'halaqa' | 'lesson';
+  onSwitchView?: (view: 'halaqa' | 'lesson') => void;
 }
 
 type Present = Exclude<Attendance, null>;
@@ -75,7 +84,7 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
 const dmy = (d: Date) => `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()}`;
 type CriterionRec = { id: string; points: number };
 
-export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }: Props) => {
+export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards, view = 'halaqa', onSwitchView }: Props) => {
   const isIndividual = onlyStudent != null;
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -94,10 +103,14 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
   const [openStudent, setOpenStudent] = useState<number | null>(null);
   const [savingStudent, setSavingStudent] = useState<number | null>(null);
   const [visibleCategories, setVisibleCategories] = useState<Category[]>(['memorization', 'tilawa']);
+  // تبدأ من نسخة الجهاز، ثم تُستبدل بإعدادات الحلقة من القاعدة عند التحميل
   const [pointsMap, setPointsMap] = useState(store.loadPointsMap);
   /** معايير هذه الحلقة (تُقرأ بعد معرفة اسمها) */
   const [criteria, setCriteria] = useState<CriterionDef[]>([]);
   const [automation, setAutomation] = useState(store.loadAutomation);
+  const [settingsSource, setSettingsSource] = useState<SettingsSource>('device');
+  /** نافذة "نقاط الحلقة": مغلقة، أو مفتوحة من القائمة، أو بعد إنهاء الحلقة */
+  const [pointsView, setPointsView] = useState<'closed' | 'menu' | 'afterEnd'>('closed');
   const [pickingCriterion, setPickingCriterion] = useState<string | null>(null);
   const [bonusBusy, setBonusBusy] = useState<string | null>(null);
   const [showSettings, setShowSettings] = useState(false);
@@ -109,6 +122,9 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
   const [reportSending, setReportSending] = useState(false);
   const [parentPhone, setParentPhone] = useState('');
   const reportRef = useRef<HTMLDivElement | null>(null);
+  /** الطالب الذي ملأ الصوتُ خاناته وينتظر "احفظ" */
+  /** المعيار المختار في شاشة واجب الدرس */
+  const [lessonCriterionId, setLessonCriterionId] = useState<string | null>(null);
   /** طلب إظهار صف بعد "حفظ والتالي" */
   const scrollTarget = useRef<number | null>(null);
   const rowRefs = useRef(new Map<number, HTMLDivElement>());
@@ -123,6 +139,15 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
     toast({ title, description: (e as { message?: string } | undefined)?.message, variant: 'destructive' });
 
   /* ------------------------------ تحميل البيانات ------------------------------ */
+  // وضع التركيز: تُخفى الأزرار العائمة العامة (تعديل النصوص، وشارة النسخة التجريبية) لأنها كانت تغطي أزرار التقدير
+  // وزر الميكروفون في الهاتف (صورة المعلم، 2026-12-10). يعرفها CSS بـ [data-focus-mode] على html.
+  useEffect(() => {
+    document.documentElement.dataset.focusMode = 'halaqa';
+    return () => {
+      delete document.documentElement.dataset.focusMode;
+    };
+  }, []);
+
   useEffect(() => {
     load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -170,8 +195,13 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
       }
       setLesson(ls);
       const tag = lessonTagOf(ls);
-      const classCriteria = store.loadCriteria(ls.class_name);
+      // إعدادات الحلقة من القاعدة إن طُبِّق 0013، وإلا من الجهاز (classSettings.ts). المساعد يقرأ ولا يكتب
+      const { settings, source } = await loadClassSettings(ls.class_name, !isHelperUser(user as Parameters<typeof isHelperUser>[0]));
+      const classCriteria = settings.criteria;
       setCriteria(classCriteria);
+      setPointsMap(settings.pointsMap);
+      setAutomation(settings.automation);
+      setSettingsSource(source);
       const { data: classData, error: classError } = await table('classes').select('student_numbers').eq('class_name', ls.class_name).single();
       if (classError) throw classError;
       const allNumbers: number[] = classData?.student_numbers || [];
@@ -183,7 +213,7 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
         table('recitations').select('*').eq('lesson_id', ls.id).order('created_at', { ascending: true }),
         // سجل كل طالب على حدة: لا يضيع سجل من غاب أسابيع
         fetchStudentHistories(numbers, { excludeLessonId: ls.id }),
-        table('homeworks').select('target_student_id, description, title').filter('description', 'ilike', `%lesson_id%${ls.id}%`),
+        table('homeworks').select('target_student_id, description, title').filter('description', 'ilike', lessonHomeworkPattern(ls.id)),
         table('student_points').select('id, student_number, points, reason').in('student_number', nums).like('reason', `%${tag}`),
         table('recitations').select('id, student_number, verses_quantity, notes, recitation_mark, created_at').in('student_number', nums).eq('recitations_category', 'test'),
       ]);
@@ -193,8 +223,27 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
       const lists = { here: ls.students_here || [], absent: ls.students_absent || [], excused: ls.students_excused || [] };
       const savedBy: Record<number, any[]> = {};
       (lessonRecsRes.data || []).forEach((r: any) => (savedBy[r.student_number] ||= []).push(r));
-      const hwBy = readHomeworks(homeworkRes.data || []);
+      const hwBy = readHomeworks(onlyLessonHomeworks(homeworkRes.data, ls.id));
       const { bonusBy, manualBy, recPointsBy } = readPoints(pointsRes.data || [], tag, classCriteria);
+      // واجب الدرس الماضي لكل طالب: يُفتح سجله على ما كان واجبه (طلب المعلم، 2026-12-10)
+      const lastHwBy: Record<string, string> = {};
+      const uuids = (studentsRes.data || []).map((st: any) => st.id);
+      if (uuids.length) {
+        const { data: prevHw } = await table('homeworks')
+          .select('target_student_id, description, title, created_at')
+          .in('target_student_id', uuids)
+          .order('created_at', { ascending: false });
+        (prevHw || []).forEach((hw: any) => {
+          if (!hw.target_student_id || lastHwBy[hw.target_student_id] !== undefined) return;
+          try {
+            const d = JSON.parse(hw.description || '{}');
+            if (String(d.lesson_id) === String(ls.id)) return;
+            lastHwBy[hw.target_student_id] = d.text || '';
+          } catch {
+            /* وصف قديم ليس JSON */
+          }
+        });
+      }
 
       const built: Row[] = (studentsRes.data || []).map((st: any) => {
         // السجل السابق مع تسميعات هذا الدرس (الأحدث أولاً) لمعرفة المشروع وآخر موضع
@@ -204,6 +253,17 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
           const ofCat = history.filter((r: any) => r.recitations_category === cat);
           entries[cat] = prefillEntry(cat, ofCat[0], ofCat[1]);
         });
+        // ما كان واجبه يتقدم على "ما يلي آخر تسميع" (قد يكون المعلم عدّل الواجب)، ما لم يُسمّع اليوم بعد
+        if (!(savedBy[st.student_number] || []).length) {
+          const starts = homeworkStarts(lastHwBy[st.id] || '');
+          (Object.keys(starts) as Category[]).forEach(cat => {
+            entries[cat] = { ...entries[cat], ...starts[cat], q_end: '', surah_name_end: '', startHint: null };
+          });
+        }
+        // الاختبار: الجزء الذي وصل إليه في الحفظ (أو التلاوة)
+        const lastTrack = history.find((r: any) => r.recitations_category === 'memorization') || history.find((r: any) => r.recitations_category === 'tilawa');
+        const juz = juzOfRecord(lastTrack);
+        if (juz) entries.test = { ...entries.test, q_start: String(juz) };
         return {
           student_number: st.student_number,
           uuid: st.id,
@@ -224,7 +284,7 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
           manualPoints: '',
           manualReason: '',
           project: projectFromHistory(history) || 'maher',
-          showTest: false,
+          sections: [],
           trackHistory: {
             memorization: history.filter((r: any) => r.recitations_category === 'memorization'),
             tilawa: history.filter((r: any) => r.recitations_category === 'tilawa'),
@@ -265,13 +325,22 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
     setSyncing(true);
     try {
       const numbers = rows.map(r => r.student_number);
-      const [lessonRes, recsRes, pointsRes, hwRes] = await Promise.all([
+      const helper = isHelperUser(user as Parameters<typeof isHelperUser>[0]);
+      const [lessonRes, recsRes, pointsRes, hwRes, fresh] = await Promise.all([
         table('attendance_lessons').select('students_here, students_absent, students_excused').eq('id', lesson.id).single(),
         table('recitations').select('*').eq('lesson_id', lesson.id).order('created_at', { ascending: true }),
         table('student_points').select('id, student_number, points, reason').in('student_number', numbers).like('reason', `%${lessonTag}`),
-        table('homeworks').select('target_student_id, description, title').filter('description', 'ilike', `%lesson_id%${lesson.id}%`),
+        table('homeworks').select('target_student_id, description, title').filter('description', 'ilike', lessonHomeworkPattern(lesson.id)),
+        // المساعد لا يعدّل الإعدادات: يأخذ ما غيّره المعلم أثناء الحلقة (من القاعدة فقط)
+        helper ? loadClassSettings(lesson.class_name, false) : Promise.resolve(null),
       ]);
       if (lessonRes.error || recsRes.error) return;
+      const liveCriteria = fresh?.source === 'db' ? fresh.settings.criteria : criteria;
+      if (fresh?.source === 'db') {
+        setCriteria(fresh.settings.criteria);
+        setPointsMap(fresh.settings.pointsMap);
+        setAutomation(fresh.settings.automation);
+      }
       const lists = {
         here: lessonRes.data?.students_here || [],
         absent: lessonRes.data?.students_absent || [],
@@ -279,8 +348,8 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
       };
       const recsBy: Record<number, any[]> = {};
       (recsRes.data || []).forEach((r: any) => (recsBy[r.student_number] ||= []).push(r));
-      const { bonusBy, manualBy, recPointsBy } = readPoints(pointsRes.data || [], lessonTag, criteria);
-      const hwBy = readHomeworks(hwRes.data || []);
+      const { bonusBy, manualBy, recPointsBy } = readPoints(pointsRes.data || [], lessonTag, liveCriteria);
+      const hwBy = readHomeworks(onlyLessonHomeworks(hwRes.data, lesson.id));
       setRows(prev =>
         prev.map(r => ({
           ...r,
@@ -319,9 +388,18 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
   const updateEntry = (num: number, cat: Category, patch: Partial<Entry>) =>
     setRows(prev => prev.map(r => (r.student_number === num ? { ...r, entries: { ...r.entries, [cat]: { ...r.entries[cat], ...patch } } } : r)));
 
-  /** الخانات الظاهرة لطالب: الرشيدي لمشروع اقرأ، والحفظ والتلاوة (والاختبار عند الطلب) لمشروع الماهر */
-  const rowCategories = (row: Row): Category[] =>
-    row.project === 'iqra' ? ['reading'] : [...visibleCategories, ...(row.showTest ? (['test'] as Category[]) : [])];
+  /**
+   * الخانات الظاهرة لطالب: الرشيدي لمشروع اقرأ، وما اختاره المعلم لطالب الماهر (الحفظ، التلاوة، الاختبار...)،
+   * والخانة التي يُعدَّل تسميعها وحدها أثناء التعديل. ما لم يُختر لا يظهر ولا يمنع الحفظ (طلب المعلم، 2026-12-10).
+   */
+  const sectionChoices: Category[] = [...visibleCategories, 'test'];
+  const rowCategories = (row: Row): Category[] => {
+    if (row.editing) return [row.editing.rec.recitations_category as Category];
+    if (row.project === 'iqra') return ['reading'];
+    return sectionChoices.filter(c => row.sections.includes(c));
+  };
+  const toggleSection = (row: Row, cat: Category) =>
+    updateRow(row.student_number, { sections: row.sections.includes(cat) ? row.sections.filter(c => c !== cat) : [...row.sections, cat] });
 
   const dueExamOf = (row: Row) =>
     row.project === 'maher'
@@ -336,7 +414,7 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
         r.student_number === row.student_number
           ? {
               ...r,
-              showTest: true,
+              sections: r.sections.includes('test') ? r.sections : [...r.sections, 'test'],
               entries: {
                 ...r.entries,
                 test: { ...r.entries.test, examKind: due.kind, examTrack: due.track, q_start: String(due.from), q_end: due.to !== due.from ? String(due.to) : '' },
@@ -522,9 +600,10 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
   };
 
   /** يعطي الدرجة العليا في المعيار لكل الحاضرين الذين لم يُقيَّموا فيه بعد */
-  const bonusForAllPresent = async (c: CriterionDef) => {
+  const bonusForAllPresent = async (c: CriterionDef, includeUnmarked = false) => {
     const key = c.id;
-    const targets = rows.filter(r => r.attendance === 'present' && !r.bonus[key]);
+    // في شاشة واجب الدرس قد لا يكون الحضور سُجّل بعد (الدرس قبل التسميع): لكل من ليس غائباً ولا معذوراً
+    const targets = rows.filter(r => (r.attendance === 'present' || (includeUnmarked && r.attendance === null)) && !r.bonus[key]);
     if (targets.length === 0) {
       toast({ title: t('critGiveAllNone') });
       return;
@@ -590,6 +669,8 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
     switch (p.kind) {
       case 'badScore':
         return t('hqErrScore');
+      case 'noScore':
+        return t('hqErrNoScore');
       case 'incomplete':
         return t(p.category === 'test' ? 'hqErrIncompleteTest' : 'hqErrIncomplete', { label: t(CATEGORY_LABEL_KEY[p.category]) });
       case 'nothing':
@@ -603,14 +684,14 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
     }
   };
 
-  const saveStudent = async (row: Row) => {
-    if (!lesson) return;
+  const saveStudent = async (row: Row): Promise<boolean> => {
+    if (!lesson) return false;
     const shown = rowCategories(row).map(c => row.entries[c]);
     const homework = effectiveHomework(row).trim();
     const problem = validateEntries(shown, homework, row.project);
     if (problem) {
       fail(problemText(problem));
-      return;
+      return false;
     }
     const filled = shown.filter(isEntryReady);
     // التسميع الفردي بلا نقاط إن اختار المعلم ذلك في الإعدادات
@@ -702,7 +783,7 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
                 tilawa: [...inserted.filter(x => x.recitations_category === 'tilawa'), ...swapEdited(r.trackHistory.tilawa)],
               },
               tests: [...r.tests, ...inserted.filter(x => x.recitations_category === 'test')],
-              showTest: false,
+              sections: [],
               project: finishedIqra ? ('maher' as const) : r.project,
               finishedIqra: finishedIqra || r.finishedIqra,
               homework: '',
@@ -713,21 +794,24 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
           : r,
       );
       const savedRow = nextRows.find(x => x.student_number === row.student_number)!;
-      setRows(prev => prev.map(r => (r.student_number === row.student_number ? savedRow : r)));
+      // المعايير والتعديل اليدوي من الحالة الأحدث: قد تكون أُعطيت تلقائياً أثناء الحفظ
+      setRows(prev => prev.map(r => (r.student_number === row.student_number ? { ...savedRow, bonus: r.bonus, manual: r.manual } : r)));
 
       // الانتقال تلقائياً إلى الطالب التالي الذي لم يُسمّع بعد (إن لم يوقفه المعلم، ولا بعد تعديل)
       if (!automation.autoNext || edited || isIndividual) {
         setOpenStudent(null);
         // التسميع الفردي: يظهر التقرير وحده تحت الطالب
         if (isIndividual) setTimeout(() => reportRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
-        return;
+        return true;
       }
       const next = nextPendingStudent(nextRows, row.student_number);
       scrollTarget.current = next;
       setOpenStudent(next);
+      return true;
     } catch (e) {
       console.error(e);
       fail(t('hqErrSave'), e);
+      return false;
     } finally {
       setSavingStudent(null);
     }
@@ -775,7 +859,8 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
     setNotified(true);
     if (results.some(r => r.status === 'rejected')) fail(t('hqErrNotify'));
     else toast({ title: t('hqEndDone', { n: sending.length }) });
-    onBack();
+    // بعد الإنهاء: نقاط كل الطلاب للحصالات، و"تم" يرجع إلى اليوم (طلب المعلم، 2026-12-10)
+    setPointsView('afterEnd');
   };
 
   /* ------------------------------ تقرير التسميع الفردي ------------------------------ */
@@ -815,6 +900,11 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
     }
   };
 
+  /* ------------------------------ التسجيل بالصوت ------------------------------ */
+  /**
+   * يقول المعلم اسم الطالب وما سمّعه، فيعرف الموقع مشروعه (اقرأ أو الماهر) ويملأ خاناته، ويكتب الواجب
+   * إن لم يقله. الحضور والتأخر ("عمر متأخر"، "خالد غائب") يُسجَّلان مباشرة. (طلب المعلم 2026-12-10)
+   */
   /* ------------------------------ عرض ------------------------------ */
   const progress = useMemo(() => halaqaProgress(rows), [rows]);
   const shownCriteria = activeCriteria(criteria);
@@ -858,13 +948,64 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
       toast({ title: t('hqErrDelete'), description: (e as { message?: string })?.message, variant: 'destructive' });
     }
   };
+  const settingsDialog = (
+    <HalaqaSettings
+      open={showSettings}
+      onOpenChange={setShowSettings}
+      automation={automation}
+      onAutomation={next => {
+        setAutomation(next);
+        saveClassSettings(lesson.class_name, { pointsMap, criteria, automation: next }).then(setSettingsSource);
+      }}
+      pointsMap={pointsMap}
+      onPointsMap={next => {
+        setPointsMap(next);
+        saveClassSettings(lesson.class_name, { pointsMap: next, criteria, automation }).then(setSettingsSource);
+      }}
+      className={lesson.class_name}
+      criteria={criteria}
+      onCriteria={next => {
+        setCriteria(next);
+        saveClassSettings(lesson.class_name, { pointsMap, criteria: next, automation }).then(setSettingsSource);
+      }}
+      defaults={() => defaultCriteria()}
+      source={settingsSource}
+    />
+  );
+
+  // شاشة واجب الدرس: المعايير كلها ما عدا الحضور في الوقت، والمختار أولاً واجب الدرس (tafsir) أو ما بعده
+  if (view === 'lesson' && !isIndividual) {
+    const choices = shownCriteria.filter(c => c.id !== 'punctual');
+    const selected =
+      choices.find(c => c.id === lessonCriterionId) ?? choices.find(c => c.id === 'tafsir') ?? choices.find(c => c.id !== 'behavior') ?? choices[0] ?? null;
+    return (
+      <>
+        <LessonHomeworkPage
+          className={lesson.class_name}
+          lessonDate={lesson.lesson_date}
+          rows={rows}
+          choices={choices}
+          selected={selected}
+          busy={bonusBusy}
+          onSelect={setLessonCriterionId}
+          onGrade={gradeCriterion}
+          onGiveAll={c => bonusForAllPresent(c, true)}
+          onBack={onBack}
+          onOpenHalaqa={() => onSwitchView?.('halaqa')}
+          onSettings={() => setShowSettings(true)}
+        />
+        {settingsDialog}
+        {confirmDialog}
+      </>
+    );
+  }
 
   const shownRows = rows.filter(
     r => !(hideDone && openStudent !== r.student_number && (r.saved.length > 0 || r.attendance === 'absent' || r.attendance === 'excused')),
   );
 
   return (
-    <div className="container mx-auto max-w-6xl px-3 pb-24 md:px-6">
+    <div className="container mx-auto max-w-6xl px-3 pb-40 md:px-6">
       <HalaqaHeader
         className={lesson.class_name}
         lessonDate={lesson.lesson_date}
@@ -894,7 +1035,9 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
         }
         onSettings={() => setShowSettings(true)}
         onDelete={isHelperUser(user as Parameters<typeof isHelperUser>[0]) ? undefined : deleteThisLesson}
+        onOpenLesson={!isIndividual && onSwitchView ? () => onSwitchView('lesson') : undefined}
         onEnd={endHalaqa}
+        onShowPoints={!isIndividual ? () => setPointsView('menu') : undefined}
       />
 
       {rows.length === 0 ? (
@@ -933,6 +1076,8 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
                 <RowEditor
                   row={row}
                   categories={rowCategories(row)}
+                  offered={sectionChoices}
+                  onToggleSection={cat => toggleSection(row, cat)}
                   pointsMap={pointsMap}
                   hidePoints={isIndividual && !automation.individualPoints}
                   homework={effectiveHomework(row)}
@@ -969,28 +1114,24 @@ export const HalaqaPage = ({ lessonId, onlyStudent = null, onBack, onOpenCards }
         </div>
       )}
 
-      <HalaqaSettings
-        open={showSettings}
-        onOpenChange={setShowSettings}
-        automation={automation}
-        onAutomation={next => {
-          setAutomation(next);
-          store.saveAutomation(next);
-        }}
-        pointsMap={pointsMap}
-        onPointsMap={next => {
-          setPointsMap(next);
-          store.savePointsMap(next);
-        }}
-        className={lesson.class_name}
-        criteria={criteria}
-        onCriteria={next => {
-          setCriteria(next);
-          store.saveCriteria(lesson.class_name, next);
-        }}
-        defaults={() => defaultCriteria()}
-      />
+      {settingsDialog}
       {confirmDialog}
+      {!isIndividual && (
+        <SessionPointsDialog
+          open={pointsView !== 'closed'}
+          onOpenChange={o => {
+            if (o) return;
+            if (pointsView === 'afterEnd') onBack();
+            else setPointsView('closed');
+          }}
+          lessonId={lesson.id}
+          className={lesson.class_name}
+          lessonDate={lesson.lesson_date}
+          rows={rows}
+          criteria={criteria}
+          onDone={pointsView === 'afterEnd' ? onBack : undefined}
+        />
+      )}
     </div>
   );
 };

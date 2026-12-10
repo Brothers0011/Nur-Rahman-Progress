@@ -19,7 +19,6 @@ import {
   Layers,
   Radio,
   Send,
-  Server,
   StickyNote,
   Trophy,
   Users,
@@ -32,7 +31,6 @@ const AnnouncementsList = lazy(() => import('@/components/AnnouncementsList'));
 const StudentsMgmt = lazy(() => import('@/components/StudentsMgmt'));
 const ClassesMgmt = lazy(() => import('@/components/ClassesMgmt'));
 const ParentsMgmt = lazy(() => import('@/components/ParentsMgmt'));
-const ReportsMgmt = lazy(() => import('@/components/reportsMgmt'));
 const TeachersMgmt = lazy(() => import('@/components/TeachersMgmt'));
 const StudentRecitationList = lazy(() => import('@/components/StudentRecitationList'));
 const StudentAttendanceList = lazy(() => import('@/components/StudentAttendanceList'));
@@ -51,6 +49,7 @@ const MessagesCenter = lazy(() => import('@/components/MessagesCenter'));
 const HalaqaRoute = lazy(() => import('@/features/teacher-home/HalaqaRoute'));
 const MyStudents = lazy(() => import('@/features/teacher-students/MyStudents'));
 const StudentProfileRoute = lazy(() => import('@/features/teacher-students/StudentProfileRoute'));
+const StudentStatsPage = lazy(() => import('@/features/teacher-stats/StudentStatsPage'));
 const LessonsLog = lazy(() => import('@/features/teacher-home/LessonsLog'));
 /** رئيسية المعلم "اليوم" */
 export const TodayHome = lazy(() => import('@/features/teacher-home/TodayHome'));
@@ -119,7 +118,7 @@ export const SECTIONS: Record<string, SectionDef> = {
   student: { layout: 'teacher-tab', render: () => <StudentProfileRoute /> },
   'lessons-log': { layout: 'teacher-tab', render: () => <LessonsLog /> },
   ParentsMgmt: { render: () => <ParentsMgmt /> },
-  reports: { render: () => <ReportsMgmt /> },
+  stats: { render: () => <StudentStatsPage /> },
   TeachersMgmt: { render: () => <TeachersMgmt /> },
   'points-mgmt': { render: () => <PointsMgmt /> },
   'semesters-mgmt': { render: () => <SemestersMgmt /> },
@@ -173,11 +172,10 @@ export const MENU: Record<'teacher' | 'student' | 'parent', MenuItem[]> = {
     { id: 'messages', titleKey: 'msgCenterTitle', icon: Send },
     { id: 'TeachersMgmt', titleKey: 'TeachersManagement', icon: GraduationCap },
     { id: 'announcements-mgmt', titleKey: 'announcementsManagement', icon: Bell },
-    { id: 'reports', titleKey: 'reports', icon: Server },
     {
       id: 'semesters-mgmt',
       titleKey: 'semestersManagement',
-      title: (language) => (language === 'Ar' ? 'إدارة الفصول الدراسية' : 'Semesters Management'),
+      title: (language) => (language === 'Ar' ? 'الفصول الدراسية' : 'Semesters'),
       icon: Layers,
     },
     { id: 'jumaa-sermons', titleKey: 'jumaaSermons', icon: Radio },
