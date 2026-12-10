@@ -45,7 +45,7 @@ import {
   Sermon,
 } from '@/services/jumaaService';
 import { uploadToStorage, deleteFromStorage } from '@/services/storageService';
-import { useConfirm } from '@/components/app';
+import { useConfirm, PageHeader } from '@/components/app';
 
 export const JumaaSermonsMgmt: React.FC = () => {
   const { t, language } = useLanguage();
@@ -406,16 +406,14 @@ export const JumaaSermonsMgmt: React.FC = () => {
     <div dir={isRTL ? 'rtl' : 'ltr'} className="space-y-6 text-start">
       {confirmDialog}
       {/* Header Section */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-card/80 backdrop-blur-sm p-6 rounded-2xl border border-border/30 shadow-md">
-        <div className="text-start">
-          <h2 className="text-2xl sm:text-3xl font-bold text-foreground flex items-center gap-3">
-            <Radio className="w-8 h-8 text-primary animate-pulse shrink-0" />
-            <span>{t('jumaaSermonsTitle') || 'إدارة خطب الجمعة والأرشيف'}</span>
-          </h2>
-          <p className="text-muted-foreground mt-1 text-sm sm:text-base">
-            {t('jumaaSermonsDesc') || 'إضافة وإدارة خطب الجمعة، رفع التسجيلات الصوتية، وإدارة قائمة الخطباء.'}
-          </p>
-        </div>
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <PageHeader
+          as="h1"
+          icon={Radio}
+          title={t('jumaaSermonsTitle') || 'إدارة خطب الجمعة والأرشيف'}
+          description={t('jumaaSermonsDesc') || 'إضافة وإدارة خطب الجمعة، رفع التسجيلات الصوتية، وإدارة قائمة الخطباء.'}
+          className="min-w-0 flex-1"
+        />
 
         <div className="flex flex-wrap gap-2 w-full sm:w-auto">
           {/* Add Speaker Dialog */}
@@ -634,9 +632,9 @@ export const JumaaSermonsMgmt: React.FC = () => {
                 return (
                   <motion.div
                     key={sermon.id}
-                    initial={{ opacity: 0, y: 6 }}
+                    initial={false}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.18, delay: idx * 0.04 }}
+                    transition={{ duration: 0.15 }}
                     className="bg-card/80 backdrop-blur-sm border border-border/30 hover:border-primary/40 rounded-xl overflow-hidden transition-all duration-200 shadow-sm hover:shadow-md"
                   >
                     {/* hidden audio element - only rendered for playing sermon */}
@@ -782,9 +780,9 @@ export const JumaaSermonsMgmt: React.FC = () => {
                 {speakers.map((speaker, idx) => (
                   <motion.div
                     key={speaker.id}
-                    initial={{ opacity: 0, y: 6 }}
+                    initial={false}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.18, delay: idx * 0.04 }}
+                    transition={{ duration: 0.15 }}
                     className="flex justify-between items-center bg-muted/20 border border-border/20 rounded-xl p-3.5 hover:border-primary/30 transition-all text-start"
                   >
                     <span className="font-semibold text-foreground text-sm flex items-center gap-2">

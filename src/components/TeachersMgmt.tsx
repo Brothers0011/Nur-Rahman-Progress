@@ -20,7 +20,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
-import { useConfirm } from '@/components/app';
+import { useConfirm, PageHeader } from '@/components/app';
 
 const TeachersMgmt = () => {
     const { t, language } = useLanguage();
@@ -385,19 +385,14 @@ const TeachersMgmt = () => {
     return (
         <div className="space-y-6">
             {confirmDialog}
-            <Card className="bg-card/40 backdrop-blur-xl border border-white/10 shadow-2xl overflow-hidden rounded-[2.5rem]">
-                <CardContent className="p-8">
+            <Card className="nr-screen border-0 bg-transparent shadow-none">
+                <CardContent className="p-0">
                     <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-8">
-                        <div className="flex items-center gap-4">
-                            <div className="p-3 bg-primary/10 rounded-2xl">
-                                <UserPlus className="w-8 h-8 text-primary" />
-                            </div>
-                            <h2 className="text-3xl font-extrabold font-ibm text-foreground">{t('teachersAccountsMgmt')}</h2>
-                        </div>
+                        <PageHeader as="h1" icon={UserPlus} title={t('teachersAccountsMgmt')} className="min-w-0 flex-1" />
 
                         <Button
                             variant="outline"
-                            className="rounded-2xl border-white/10 bg-white/5 hover:bg-white/10 h-11 px-4 ml-auto"
+                            className="h-11 rounded-xl px-4 ms-auto"
                             onClick={fetchTeachers}
                         >
                             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />

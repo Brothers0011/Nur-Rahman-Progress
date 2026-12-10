@@ -54,7 +54,8 @@ export const MoreMenu = ({ items, onOpen, onSettings, onEmail, onLogout }: Props
         </PaperCard>
         <PaperCard className="h-fit overflow-hidden p-0">
           <ul className="divide-y divide-border">
-            {statsClasses.length > 0 && <MenuRow icon={BarChart3} title={t('studentStats')} onClick={() => setStatsOpen(true)} />}
+            {/* ظاهر من البداية حتى لا تقفز الصفوف عند وصول الحلقات */}
+            <MenuRow icon={BarChart3} title={t('studentStats')} onClick={() => setStatsOpen(true)} />
             <MenuRow icon={Mail} title={t('moreEmail')} onClick={onEmail} />
             <MenuRow icon={Settings} title={t('moreSettings')} onClick={onSettings} />
             <MenuRow icon={LogOut} title={t('moreLogout')} onClick={onLogout} danger />

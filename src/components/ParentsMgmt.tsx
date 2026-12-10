@@ -25,7 +25,7 @@ import { Label } from '@/components/ui/label';
 import { useLanguage } from '@/hooks/useLanguage';
 import { useToast } from '@/hooks/use-toast';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useConfirm } from '@/components/app';
+import { useConfirm, PageHeader } from '@/components/app';
 
 const ParentsMgmt = () => {
     const { t, language } = useLanguage();
@@ -213,19 +213,14 @@ const ParentsMgmt = () => {
     return (
         <div className="space-y-6">
             {confirmDialog}
-            <Card className="bg-card/40 backdrop-blur-xl border border-white/10 shadow-2xl overflow-hidden rounded-[2.5rem]">
-                <CardContent className="p-8">
+            <Card className="nr-screen border-0 bg-transparent shadow-none">
+                <CardContent className="p-0">
                     <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-8">
-                        <div className="flex items-center gap-4">
-                            <div className="p-3 bg-primary/10 rounded-2xl">
-                                <UserPlus className="w-8 h-8 text-primary" />
-                            </div>
-                            <h2 className="text-3xl font-extrabold font-ibm text-foreground">{t('parentsManagement')}</h2>
-                        </div>
+                        <PageHeader as="h1" icon={UserPlus} title={t('parentsManagement')} className="min-w-0 flex-1" />
 
                         <Button
                             variant="outline"
-                            className="rounded-2xl border-white/10 bg-white/5 hover:bg-white/10 h-11 px-4 ml-auto"
+                            className="h-11 rounded-xl px-4 ms-auto"
                             onClick={fetchParents}
                         >
                             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />

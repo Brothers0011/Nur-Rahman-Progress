@@ -4,12 +4,12 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Upload, X, Trash2, RefreshCw } from 'lucide-react';
+import { Upload, X, Trash2, RefreshCw, Bell } from 'lucide-react';
 import imageCompression from 'browser-image-compression';
 import { useLanguage } from '@/hooks/useLanguage';
 import { sanitizeInput } from '@/utils/security';
 import { createNotification } from '@/hooks/useNotifications';
-import { useConfirm } from '@/components/app';
+import { useConfirm, PageHeader } from '@/components/app';
 
 const AnnouncementsMgmt = ({ teacherId }) => {
   const [announcements, setAnnouncements] = useState([]);
@@ -211,10 +211,12 @@ const AnnouncementsMgmt = ({ teacherId }) => {
   };
 
   return (
-    <Card className="bg-card/90 backdrop-blur-sm border-border/30">
+    <div className="space-y-4">
+    <PageHeader as="h1" icon={Bell} title={t('announcementsManagement')} className="mb-2" />
+    <Card className="overflow-hidden rounded-panel border border-border/70 bg-card/95 shadow-e3 md:rounded-panel-lg md:bg-card/80 md:backdrop-blur-xl">
       {confirmDialog}
-      <CardContent className="p-6">
-        <h2 className="text-2xl font-bold text-foreground mb-4 text-center">
+      <CardContent className="p-4 md:p-8">
+        <h2 className="mb-4 font-display text-lg font-bold text-foreground">
           {t('publishNewAnnouncement')}
         </h2>
         <div className="space-y-4 mb-8">
@@ -341,6 +343,7 @@ const AnnouncementsMgmt = ({ teacherId }) => {
         </div>
       </CardContent>
     </Card>
+    </div>
   );
 };
 

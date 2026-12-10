@@ -20,7 +20,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { PaginationControl } from '@/components/ui/PaginationControl';
-import { useConfirm } from '@/components/app';
+import { useConfirm, PageHeader } from '@/components/app';
 
 const StudentsMgmt = () => {
   const { t, language } = useLanguage();
@@ -467,16 +467,11 @@ const StudentsMgmt = () => {
   return (
     <div className="space-y-6">
       {confirmDialog}
-      <Card className="bg-card/40 backdrop-blur-xl border border-white/10 shadow-2xl overflow-hidden rounded-2xl md:rounded-[2.5rem]">
-        <CardContent className="p-4 md:p-8">
+      <Card className="nr-screen border-0 bg-transparent shadow-none">
+        <CardContent className="p-0">
           <div className="flex flex-col gap-6 mb-8">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-              <div className="flex items-center gap-3 md:gap-4">
-                <div className="p-2 md:p-3 bg-primary/10 rounded-xl md:rounded-2xl">
-                  <UserPlus className="w-6 h-6 md:w-8 md:h-8 text-primary" />
-                </div>
-                <h2 className="text-xl md:text-3xl font-extrabold font-ibm text-foreground">{t('studentsAccountsMgmt')}</h2>
-              </div>
+              <PageHeader as="h1" icon={UserPlus} title={t('studentsAccountsMgmt')} className="min-w-0 flex-1" />
 
               <Button
                 className="rounded-xl md:rounded-2xl h-10 md:h-11 px-3 md:px-4 font-bold"
@@ -577,9 +572,7 @@ const StudentsMgmt = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:hidden">
                 {paginatedStudents.map((student: any) => (
                   <motion.div
-                    layout
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    initial={false}
                     key={student.id}
                     className="p-5 bg-white/5 border border-white/10 rounded-3xl space-y-4 relative overflow-hidden group"
                   >

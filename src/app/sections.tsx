@@ -25,6 +25,7 @@ import {
   Users,
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import { PageHeader } from '@/components/app';
 
 const AnnouncementsMgmt = lazy(() => import('@/components/AnnouncementsMgmt'));
 const AnnouncementsList = lazy(() => import('@/components/AnnouncementsList'));
@@ -80,8 +81,8 @@ export interface SectionDef {
 const isParent = (u: SectionContext['user']) => u.type === 'parent';
 
 export const SECTIONS: Record<string, SectionDef> = {
-  'announcements-mgmt': { maxWidth: 'max-w-6xl', render: ({ user }) => <AnnouncementsMgmt teacherId={user.id} /> },
-  announcements: { maxWidth: 'max-w-6xl', render: () => <AnnouncementsList /> },
+  'announcements-mgmt': { render: ({ user }) => <AnnouncementsMgmt teacherId={user.id} /> },
+  announcements: { render: () => <AnnouncementsList /> },
   recitation: {
     maxWidth: 'max-w-6xl',
     render: ({ user }) =>
@@ -100,19 +101,16 @@ export const SECTIONS: Record<string, SectionDef> = {
     maxWidth: 'max-w-3xl',
     render: ({ user, t }) => (
       <div className="space-y-4">
-        <h2 className="text-xl md:text-3xl font-bold text-foreground mb-4 md:mb-6 text-center flex items-center justify-center gap-2 md:gap-3">
-          <FileText className="w-6 h-6 md:w-8 md:h-8 text-primary" />
-          {t('permissions')}
-        </h2>
-        <Card className="bg-card/90 backdrop-blur-sm border-border/30">
-          <CardContent className="p-6">
+        <PageHeader as="h1" icon={FileText} title={t('permissions')} className="mb-2" />
+        <Card className="overflow-hidden rounded-panel border border-border/70 bg-card/95 shadow-e3 md:rounded-panel-lg md:bg-card/80 md:backdrop-blur-xl">
+          <CardContent className="p-4 md:p-8">
             <PermissionForm user={user} />
           </CardContent>
         </Card>
       </div>
     ),
   },
-  PermissionFormmgmt: { maxWidth: 'max-w-7xl', render: () => <PermissionListmgmt /> },
+  PermissionFormmgmt: { render: () => <PermissionListmgmt /> },
   'students-mgmt': { render: () => <StudentsMgmt /> },
   'classes-mgmt': { render: () => <ClassesMgmt /> },
   // [م6] يوم المعلم. "المزيد" يرسمه Dashboard.tsx (يحتاج أزرار القائمة والخروج)
@@ -123,15 +121,22 @@ export const SECTIONS: Record<string, SectionDef> = {
   ParentsMgmt: { render: () => <ParentsMgmt /> },
   reports: { render: () => <ReportsMgmt /> },
   TeachersMgmt: { render: () => <TeachersMgmt /> },
-  'points-mgmt': { maxWidth: 'max-w-[1200px]', render: () => <PointsMgmt /> },
-  'semesters-mgmt': { maxWidth: 'max-w-4xl', render: () => <SemestersMgmt /> },
-  'jumaa-sermons': { maxWidth: 'max-w-6xl', render: () => <JumaaSermonsMgmt /> },
+  'points-mgmt': { render: () => <PointsMgmt /> },
+  'semesters-mgmt': { render: () => <SemestersMgmt /> },
+  'jumaa-sermons': { render: () => <JumaaSermonsMgmt /> },
   'points-record': {
     maxWidth: 'max-w-6xl',
-    render: ({ user }) =>
-      isParent(user) ? <ParentPointsList parentId={user.id} /> : <StudentPointsList studentId={user.student_number || 0} />,
+    render: ({ user, t }) =>
+      isParent(user) ? (
+        <ParentPointsList parentId={user.id} />
+      ) : (
+        <div className="space-y-4">
+          <PageHeader as="h1" icon={Trophy} title={t('familyMyPoints')} className="mb-2" />
+          <StudentPointsList studentId={user.student_number || 0} />
+        </div>
+      ),
   },
-  messages: { maxWidth: 'max-w-5xl', render: () => <MessagesCenter /> },
+  messages: { render: () => <MessagesCenter /> },
   // تفاصيل ابن واحد، تُفتح من صفحة ولي الأمر (م7)
   child: { maxWidth: 'max-w-3xl', render: ({ user }) => <ChildDetails user={user} /> },
   settings: { layout: 'bare', render: ({ user, onBack }) => <SettingsPage user={user} onBack={onBack} /> },

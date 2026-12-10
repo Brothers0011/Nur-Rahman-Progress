@@ -6,6 +6,7 @@ import { useLanguage } from '@/hooks/useLanguage';
 import { secureQuery } from '@/utils/supabase-secure';
 import { Bell } from 'lucide-react';
 import { Loader2 } from 'lucide-react';
+import { PageHeader, ListSkeleton } from '@/components/app';
 
 const AnnouncementsList = () => {
   const [announcements, setAnnouncements] = useState([]);
@@ -58,19 +59,18 @@ const AnnouncementsList = () => {
   };
 
   if (loading) {
+    // الرأس يظهر فورًا وهيكل القائمة مكان البيانات: لا قفز عند وصولها
     return (
-      <div className="flex justify-center items-center py-12">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+      <div className="space-y-4">
+        <PageHeader as="h1" icon={Bell} title={t('announcements')} className="mb-2" />
+        <ListSkeleton rows={5} label={t('loading')} className="md:grid-cols-1" />
       </div>
     );
   }
 
   return (
     <div className="space-y-4">
-      <h2 className="text-xl md:text-3xl font-bold text-foreground mb-4 md:mb-6 text-center flex items-center justify-center gap-2 md:gap-3">
-        <Bell className="w-6 h-6 md:w-8 md:h-8 text-primary" />
-        {t('announcements')}
-      </h2>
+      <PageHeader as="h1" icon={Bell} title={t('announcements')} className="mb-2" />
 
       {error ? (
         <Card className="bg-card/90 backdrop-blur-sm border-border/30">

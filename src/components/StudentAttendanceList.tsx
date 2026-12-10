@@ -6,6 +6,7 @@ import { useLanguage, Language } from '@/hooks/useLanguage';
 import { useSemesters, NO_SEMESTER } from '@/hooks/useSemesters';
 import { SemesterSelect } from '@/components/SemesterSelect';
 import { PaginationControl } from '@/components/ui/PaginationControl';
+import { PageHeader, ListSkeleton } from '@/components/app';
 
 interface AttendanceRecord {
     id: number;
@@ -284,19 +285,18 @@ const StudentAttendanceList: React.FC<StudentAttendanceListProps> = ({ studentId
     const paginatedRecords = relevantRecords.slice((recordsPage - 1) * RECORDS_PAGE_SIZE, recordsPage * RECORDS_PAGE_SIZE);
 
     if (loading) {
-        return (
-            <div className="flex justify-center items-center py-12">
-                <Loader2 className="w-8 h-8 animate-spin text-primary" />
-            </div>
-        );
-    }
+    // الرأس يظهر فورًا وهيكل القائمة مكان البيانات: لا قفز عند وصولها
+    return (
+      <div className="space-y-4">
+        <PageHeader as="h1" icon={Calendar} title={t('attendanceRecord')} className="mb-2" />
+        <ListSkeleton rows={5} className="md:grid-cols-1" />
+      </div>
+    );
+  }
 
     return (
         <div className="space-y-4 md:space-y-6">
-            <h2 className="text-xl md:text-3xl font-bold text-foreground mb-4 md:mb-6 text-center flex items-center justify-center gap-2 md:gap-3">
-                <Calendar className="w-6 h-6 md:w-8 md:h-8 text-primary" />
-                {t('attendanceRecord')}
-            </h2>
+            <PageHeader as="h1" icon={Calendar} title={t('attendanceRecord')} className="mb-2" />
 
 
 

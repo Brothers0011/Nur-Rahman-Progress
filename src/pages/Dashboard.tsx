@@ -227,8 +227,8 @@ const Dashboard = () => {
     return (
       <motion.main
         key={`${selected || 'today'}-teacher`}
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
         exit={{ opacity: 0, transition: { duration: 0.06 } }}
         transition={{ duration: 0.16, ease: 'easeOut' }}
         className={`flex-1 pt-[104px] md:pt-[124px] ${showTabs ? 'pb-24 lg:pb-12' : 'pb-8'}`}
@@ -246,8 +246,8 @@ const Dashboard = () => {
       return (
         <motion.main
           key="family-more"
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.06 } }}
           transition={{ duration: 0.16, ease: 'easeOut' }}
           className={`flex-1 pt-[104px] md:pt-[124px] pb-24 lg:pb-12`}
@@ -271,7 +271,7 @@ const Dashboard = () => {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.06 } }}
           transition={{ duration: 0.16, ease: 'easeOut' }}
-          className={`flex-1 pt-[110px] pb-12 max-lg:pb-24`}
+          className={`flex-1 pt-[104px] md:pt-[124px] pb-24 lg:pb-12`}
         >
           <div className="container mx-auto px-4">
             <div className={`flex flex-col sm:flex-row flex-wrap justify-between items-stretch mb-8 gap-4 sm:gap-6 ${isFamily ? 'max-w-5xl mx-auto' : ''}`}>
@@ -386,22 +386,22 @@ const Dashboard = () => {
     }
 
     // common wrapper for all sub-sections
-    const sectionWrapper = (id, content, maxWidth = "max-w-7xl") => (
+    const sectionWrapper = (id, content, maxWidth = "max-w-6xl") => (
       <motion.div
         key={`${id}-page`}
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
         exit={{ opacity: 0, transition: { duration: 0.06 } }}
         transition={{ duration: 0.16, ease: 'easeOut' }}
-        className={`flex-1 pt-[110px] pb-12 max-lg:pb-24`}
+        className={`flex-1 pt-[104px] md:pt-[124px] pb-24 lg:pb-12`}
       >
         <div className={`container mx-auto px-4 ${maxWidth}`}>
           {/* أقسام الأسرة التي لها تبويب لا تحتاج زر رجوع */}
           {!(isFamily && familyTabOf(id) !== 'more') && (
           <Button
             onClick={handleBackToDashboard}
-            variant="outline"
-            className="mb-6 flex items-center gap-2 hover:bg-accent hover:text-accent-foreground transition-colors"
+            variant="ghost"
+            className="-ms-2 mb-3 h-10 gap-2 rounded-xl px-3 text-muted-foreground hover:bg-muted hover:text-foreground"
           >
             <BackArrow className="w-4 h-4" />
             {t('backToDashboard')}
@@ -423,8 +423,8 @@ const Dashboard = () => {
       return (
         <motion.div
           key={`${selected}-page`}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.06 } }}
           transition={{ duration: 0.16, ease: 'easeOut' }}
           className={`flex-1 pt-24 pb-12 max-lg:pb-24`}

@@ -14,7 +14,7 @@ import fontkit from '@pdf-lib/fontkit';
 import RTLArabic from 'rtl-arabic';
 import { useSemesters, NO_SEMESTER } from '@/hooks/useSemesters';
 import { SemesterSelect } from '@/components/SemesterSelect';
-import { useConfirm } from '@/components/app';
+import { useConfirm, PageHeader } from '@/components/app';
 
 
 interface Class {
@@ -710,16 +710,11 @@ const ReportsMgmt = () => {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center p-4">
+        <div className="mx-auto max-w-3xl space-y-4">
             {confirmDialog}
-            <Card className="w-full max-w-2xl bg-card/90 backdrop-blur-sm border-border/30">
-                <CardHeader>
-                    <CardTitle className="text-3xl font-bold text-center flex items-center justify-center gap-3">
-                        <FileText className="w-8 h-8" />
-                        {language === 'Ar' ? 'إدارة التقارير' : 'Reports Management'}
-                    </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
+            <PageHeader as="h1" icon={FileText} title={language === 'Ar' ? 'إدارة التقارير' : 'Reports Management'} className="mb-2" />
+            <Card className="overflow-hidden rounded-panel border border-border/70 bg-card/95 shadow-e3 md:rounded-panel-lg md:bg-card/80 md:backdrop-blur-xl">
+                <CardContent className="space-y-6 p-4 md:p-8">
                     {loading ? (
                         <div className="text-center py-8">
                             <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2" />
