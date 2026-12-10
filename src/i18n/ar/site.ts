@@ -4,7 +4,7 @@ const site = {
   home: 'الرئيسية',
   about: 'من نحن',
   services: 'دوراتنا',
-  contact: 'دخول الحسابات',
+  contact: 'الحسابات',
   radio: 'الإذاعة',
   jumaa: 'خطب الجمعة',
   projects: 'دورات المؤسسة',

@@ -42,7 +42,7 @@ const MobileBottomNav = () => {
     <BottomTabBar
       label="Pages"
       className="nr-bottom-nav z-[60]"
-      items={ITEMS.map(({ key, href, icon }) => ({ id: key, label: t(key), icon, href, active: isActive(href) }))}
+      items={ITEMS.map(({ key, href, icon }) => ({ id: key, label: t(key), icon, href, active: isActive(href), highlight: key === 'contact' }))}
     />
   );
 };

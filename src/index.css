@@ -649,3 +649,13 @@ html.nr-light .nr-glass-pill::before {
 html { scrollbar-gutter: stable; }
 /* لا حركة انزلاق/تكبير عند ظهور العناصر في الموقع كله: الظهور تلاشٍ فقط */
 .animate-fade-in { transform: none !important; }
+
+/* رابط "الحسابات": ذهبي وحده للفت الانتباه، مقروء في الوضعين */
+.nr-gold-link { color: hsl(var(--gold)) !important; font-weight: 700; }
+.nr-gold-link:hover { color: hsl(var(--gold) / 0.85) !important; }
+.nr-gold-chip {
+  padding: 0.3rem 0.85rem;
+  border-radius: 9999px;
+  background: hsl(var(--gold) / 0.1);
+  box-shadow: inset 0 0 0 1px hsl(var(--gold) / 0.35), 0 0 14px -4px hsl(var(--gold) / 0.45);
+}

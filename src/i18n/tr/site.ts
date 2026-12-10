@@ -5,7 +5,7 @@ const site: FullDict<'site'> = {
   home: 'Ana Sayfa',
   about: 'Hakkımızda',
   services: 'Kurslar',
-  contact: 'Giriş',
+  contact: 'Hesaplar',
   radio: 'Radyo',
   jumaa: 'Cuma',
   projects: 'Kurum Kursları',

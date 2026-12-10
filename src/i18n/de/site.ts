@@ -5,7 +5,7 @@ const site: DomainDict<'site'> = {
   home: 'Startseite',
   about: 'Über uns',
   services: 'Kurse',
-  contact: 'Anmelden',
+  contact: 'Konten',
   radio: 'Radio',
   jumaa: 'Jumaa',
   projects: 'Institution Kurse',

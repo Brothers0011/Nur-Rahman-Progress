@@ -2,8 +2,18 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || `https://${import.meta.env.VITE_SUPABASE_PROJECT_ID}.supabase.co`;
-const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+const PROJECT_ID = import.meta.env.VITE_SUPABASE_PROJECT_ID;
+const ENV_URL = import.meta.env.VITE_SUPABASE_URL || (PROJECT_ID ? `https://${PROJECT_ID}.supabase.co` : '');
+const ENV_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+
+/**
+ * هل ضُبطت متغيرات Supabase عند البناء؟ إن لم تُضبط (مثلاً نشر على Vercel بلا Environment Variables)
+ * لا نرمي خطأ يُبقي الصفحة سوداء: main.tsx يعرض رسالة واضحة بدل الموقع.
+ */
+export const SUPABASE_CONFIGURED = Boolean(ENV_URL && ENV_KEY);
+// قيم شكلية فقط حتى لا يتوقف تحميل الملفات قبل عرض الرسالة. لا تُرسل منها أي طلبات.
+const SUPABASE_URL = ENV_URL || 'https://not-configured.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = ENV_KEY || 'not-configured';
 
 // Import the supabase client like this:
 // import { supabase } from "@/integrations/supabase/client";

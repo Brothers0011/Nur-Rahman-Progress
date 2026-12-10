@@ -158,7 +158,7 @@ const Navbar = ({ systemTabs }: { systemTabs?: SystemTab[] } = {}) => {
               <Link
                 key={item.key}
                 to={item.href}
-                className={`${isActive(item.href) ? 'text-primary' : 'text-foreground hover:text-primary'
+                className={`${item.key === 'contact' ? 'nr-gold-link nr-gold-chip' : isActive(item.href) ? 'text-primary' : 'text-foreground hover:text-primary'
                   } transition-colors duration-200 whitespace-nowrap text-sm xl:text-base font-medium${item.key === 'jumaa' && !isActive(item.href) ? ' jumaa-glow-link' : ''}`}
               >
                 {t(item.key)}

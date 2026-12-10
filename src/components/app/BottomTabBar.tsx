@@ -10,6 +10,8 @@ export interface BottomTabItem {
   icon: LucideIcon | React.ComponentType<{ className?: string }>;
   active?: boolean;
   badge?: number;
+  /** يُلوَّن بالذهبي وحده للفت الانتباه (رابط "الحسابات") */
+  highlight?: boolean;
   /** رابط صفحة (الموقع العام) أو onSelect (أقسام النظام) */
   href?: string;
   onSelect?: () => void;
@@ -83,7 +85,7 @@ export const BottomTabBar = ({ items, label, className, 'data-testid': testId }:
               'transition-colors duration-200 [-webkit-tap-highlight-color:transparent] active:scale-[0.96] motion-safe:transition-transform',
               items.length > 5 ? 'text-[10.5px]' : 'text-[11.5px]',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
-              item.active ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
+              item.highlight ? 'nr-gold-link' : item.active ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
             );
             return (
               <li key={item.id} className="min-w-0">

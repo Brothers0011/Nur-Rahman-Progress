@@ -46,20 +46,19 @@ export const MoreMenu = ({ items, onOpen, onSettings, onEmail, onLogout }: Props
   return (
     <div className="space-y-4" data-testid="teacher-more">
       <PageHeader as="h1" icon={MoreHorizontal} title={t('tabMore')} />
+      {/* الهاتف: حلقاتي ثم الإدارة ثم حسابي (الخروج آخراً). الشاشة الكبيرة: الإدارة في عمود وحدها */}
       <div className="grid items-start gap-4 md:grid-cols-2">
-        <div className="space-y-4">
-          {mine.length > 0 && <Group title={t('moreGroupHalaqas')}>{mine.map(row)}</Group>}
-          <Group title={t('moreGroupAccount')}>
-            <MenuRow icon={Mail} title={t('moreEmail')} onClick={onEmail} />
-            <MenuRow icon={Settings} title={t('moreSettings')} onClick={onSettings} />
-            <MenuRow icon={LogOut} title={t('moreLogout')} onClick={onLogout} danger />
-          </Group>
-        </div>
+        {mine.length > 0 && <Group title={t('moreGroupHalaqas')}>{mine.map(row)}</Group>}
         {admin.length > 0 && (
-          <div data-testid="more-sections">
+          <div data-testid="more-sections" className="md:col-start-2 md:row-span-2 md:row-start-1">
             <Group title={t('moreGroupAdmin')}>{admin.map(row)}</Group>
           </div>
         )}
+        <Group title={t('moreGroupAccount')}>
+          <MenuRow icon={Mail} title={t('moreEmail')} onClick={onEmail} />
+          <MenuRow icon={Settings} title={t('moreSettings')} onClick={onSettings} />
+          <MenuRow icon={LogOut} title={t('moreLogout')} onClick={onLogout} danger />
+        </Group>
       </div>
     </div>
   );

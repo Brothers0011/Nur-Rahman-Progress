@@ -5,7 +5,7 @@ const site: FullDict<'site'> = {
   home: 'Home',
   about: 'About Us',
   services: 'Courses',
-  contact: 'Sign in',
+  contact: 'Accounts',
   radio: 'Radio',
   jumaa: 'Jumaa',
   projects: 'Institution Courses',
